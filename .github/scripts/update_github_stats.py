@@ -475,6 +475,150 @@ def render_svg(data: dict) -> str:
     return svg
 
 
+def _lerp_rgb(c1: tuple[int, int, int], c2: tuple[int, int, int], t: float) -> tuple[int, int, int]:
+    t = max(0.0, min(1.0, t))
+    return (
+        int(c1[0] + (c2[0] - c1[0]) * t),
+        int(c1[1] + (c2[1] - c1[1]) * t),
+        int(c1[2] + (c2[2] - c1[2]) * t),
+    )
+
+
+def render_snake_gif(weeks: list[list[dict]], out_path: Path) -> bool:
+    """Render an animated neon snake eating active contribution tiles into a compact GIF."""
+    try:
+        import math
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return False
+
+    grid: list[list[int]] = []
+    for week in weeks[-53:]:
+        col = [0] * 7
+        for day in week:
+            wd = int(day["weekday"])
+            if 0 <= wd < 7:
+                col[wd] = max(0, min(4, int(day["level"])))
+        grid.append(col)
+
+    if not grid:
+        return False
+
+    cols = len(grid)
+    rows = 7
+    active = {(c, r) for c in range(cols) for r in range(rows) if grid[c][r] > 0}
+    raw_path: list[tuple[int, int]] = [(0, 0)]
+    cur_c, cur_r = 0, 0
+
+    for c in range(cols):
+        col_targets = [r for r in range(rows) if (c, r) in active]
+        if not col_targets:
+            target_r = int(round(3 + 2.2 * math.sin(c * 0.28)))
+            while cur_c < c:
+                cur_c += 1
+                raw_path.append((cur_c, cur_r))
+            while cur_r != target_r:
+                cur_r += 1 if target_r > cur_r else -1
+                raw_path.append((cur_c, cur_r))
+            continue
+
+        if abs(col_targets[0] - cur_r) > abs(col_targets[-1] - cur_r):
+            col_targets.reverse()
+        while cur_c < c:
+            cur_c += 1
+            raw_path.append((cur_c, cur_r))
+        for tr in col_targets:
+            while cur_r != tr:
+                cur_r += 1 if tr > cur_r else -1
+                raw_path.append((cur_c, cur_r))
+
+    level_rgb = {
+        0: (21, 30, 46),
+        1: (14, 68, 41),
+        2: (0, 109, 50),
+        3: (38, 166, 65),
+        4: (57, 211, 83),
+    }
+
+    w, h = 820, 146
+    ox, oy = 39, 24
+    cell, step = 11, 14
+    total_steps = len(raw_path)
+    num_frames = 78
+    snake_len = 9
+
+    eaten_at: dict[tuple[int, int], int] = {}
+    for step_idx, pos in enumerate(raw_path):
+        if grid[pos[0]][pos[1]] > 0 and pos not in eaten_at:
+            eaten_at[pos] = step_idx
+
+    frames = []
+    bg_col = (7, 11, 20)
+    border_col = (30, 41, 59)
+
+    for f_idx in range(num_frames):
+        img = Image.new("RGB", (w, h), bg_col)
+        draw = ImageDraw.Draw(img)
+        draw.rounded_rectangle([0, 0, w - 1, h - 1], radius=14, outline=border_col, width=1)
+
+        progress = f_idx / max(1, num_frames - 8)
+        cur_step_f = min(total_steps - 1, progress * (total_steps - 1))
+        cur_step_i = int(cur_step_f)
+
+        for c in range(cols):
+            for r in range(rows):
+                x0 = ox + c * step
+                y0 = oy + r * step
+                lvl = grid[c][r]
+                base = level_rgb[lvl]
+                if lvl > 0 and (c, r) in eaten_at and cur_step_i >= eaten_at[(c, r)]:
+                    dt_eat = cur_step_i - eaten_at[(c, r)]
+                    col = _lerp_rgb((165, 243, 252), level_rgb[0], dt_eat / 3.0) if dt_eat < 3 else level_rgb[0]
+                    if f_idx >= num_frames - 6:
+                        fade = (f_idx - (num_frames - 6)) / 5.0
+                        col = _lerp_rgb(level_rgb[0], base, fade)
+                else:
+                    col = base
+                draw.rounded_rectangle([x0, y0, x0 + cell, y0 + cell], radius=2, fill=col)
+
+        for pos, eat_step in eaten_at.items():
+            delta = cur_step_f - eat_step
+            if 0.0 <= delta <= 4.5:
+                cx = ox + pos[0] * step + cell / 2.0
+                cy = oy + pos[1] * step + cell / 2.0
+                rad = 4.0 + delta * 3.8
+                fade = 1.0 - (delta / 4.5)
+                spark_col = _lerp_rgb(bg_col, (103, 232, 249), fade)
+                ring_col = _lerp_rgb(bg_col, (52, 211, 153), fade * 0.75)
+                draw.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], outline=ring_col, width=1)
+                for a_idx in range(6):
+                    ang = a_idx * (math.pi / 3.0) + delta * 0.3
+                    sx = cx + math.cos(ang) * (rad + 2)
+                    sy = cy + math.sin(ang) * (rad + 2)
+                    draw.rectangle([sx - 1, sy - 1, sx + 1, sy + 1], fill=spark_col)
+
+        if f_idx < num_frames - 4:
+            for seg in range(snake_len - 1, -1, -1):
+                s_idx = max(0, cur_step_i - seg)
+                sc, sr = raw_path[s_idx]
+                sx0 = ox + sc * step
+                sy0 = oy + sr * step
+                t_col = seg / max(1, snake_len - 1)
+                if seg == 0:
+                    draw.rounded_rectangle([sx0 - 2, sy0 - 2, sx0 + cell + 2, sy0 + cell + 2], radius=4, fill=(34, 211, 238))
+                    draw.rounded_rectangle([sx0, sy0, sx0 + cell, sy0 + cell], radius=3, fill=(224, 242, 254))
+                else:
+                    seg_col = _lerp_rgb((34, 211, 238), (168, 85, 247), t_col)
+                    pad = int(seg * 0.35)
+                    draw.rounded_rectangle([sx0 + pad, sy0 + pad, sx0 + cell - pad, sy0 + cell - pad], radius=3, fill=seg_col)
+
+        frames.append(img.quantize(colors=64, method=Image.Quantize.MEDIANCUT))
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    frames[0].save(out_path, save_all=True, append_images=frames[1:], duration=60, loop=0, optimize=True)
+    return True
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate GitHub activity SVG card.")
     parser.add_argument(
@@ -486,6 +630,11 @@ def main() -> int:
         "--output",
         default=os.environ.get("OUTPUT_PATH", "assets/github-activity.svg"),
         help="Output SVG file path",
+    )
+    parser.add_argument(
+        "--snake-output",
+        default=os.environ.get("SNAKE_OUTPUT_PATH", "assets/contrib-snake.gif"),
+        help="Output animated snake GIF file path",
     )
     args = parser.parse_args()
 
@@ -503,6 +652,10 @@ def main() -> int:
         f"for @{args.user}: {data['total_contributions']} contributions, "
         f"{data['public_repos']} public repos."
     )
+
+    snake_path = Path(args.snake_output)
+    if render_snake_gif(data["weeks"], snake_path):
+        print(f"Generated {snake_path} ({snake_path.stat().st_size} bytes)")
     return 0
 
 

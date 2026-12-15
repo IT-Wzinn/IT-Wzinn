@@ -4,6 +4,8 @@
 
 ## 👋 About Me
 
+<img align="right" width="360" src="./assets/ai-core.gif" alt="3D Holographic Neural Core" />
+
 I am an **AI Engineer** based in **Vietnam**, focused on building practical **Machine Learning**, **Deep Learning**, and **Retrieval-Augmented Generation (RAG)** systems backed by solid software engineering fundamentals.
 
 - 🔭 **Current Focus:** End-to-end **RAG pipelines**, **LLM workflows**, and **ML/DL experimentation**
@@ -11,32 +13,7 @@ I am an **AI Engineer** based in **Vietnam**, focused on building practical **Ma
 - 🧩 **Core Foundation:** Strong grounding in **Python**, **C / C++**, **Data Structures & Algorithms**, and **SQL**
 - 💬 **Open to Discussions On:** Applied AI, PyTorch/TensorFlow workflows, retrieval quality, and clean backend tooling
 
----
-
-## 🧠 Focus Areas
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🤖 RAG &amp; LLM Workflows</h3>
-      <p>Designing grounded retrieval pipelines, document chunking strategies, embedding search, and structured prompt orchestration.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🧠 Machine &amp; Deep Learning</h3>
-      <p>Building, training, and evaluating predictive and neural models using <code>PyTorch</code>, <code>TensorFlow</code>, <code>Keras</code>, and <code>scikit-learn</code>.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>📈 Data &amp; Quantitative Analysis</h3>
-      <p>Processing structured datasets, statistical exploration, and interactive visualization with <code>NumPy</code>, <code>Pandas</code>, <code>SciPy</code>, <code>Plotly</code>, and <code>SQL</code>.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>⚙️ Systems &amp; Reproducibility</h3>
-      <p>Writing disciplined algorithmic code in <code>C</code> / <code>C++</code> and containerizing reproducible environments with <code>Docker</code> and <code>Git</code>.</p>
-    </td>
-  </tr>
-</table>
+<br clear="right" />
 
 <p align="center">
   <img src="./assets/divider.svg" alt="" width="100%" />
@@ -46,6 +23,10 @@ I am an **AI Engineer** based in **Vietnam**, focused on building practical **Ma
 
 <p align="center">
   <img src="./assets/github-activity.svg" alt="IT-Wzinn GitHub Activity &amp; Engineering Metrics" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./assets/contrib-snake.gif" alt="IT-Wzinn Contribution Snake" width="100%" />
 </p>
 
 <p align="center">
@@ -95,16 +76,5 @@ I am an **AI Engineer** based in **Vietnam**, focused on building practical **Ma
 </p>
 
 <p align="center">
-  <img src="./assets/divider.svg" alt="" width="100%" />
-</p>
-
-## 📐 Engineering Principles
-
-- **Measure Before Optimizing:** Establish clear baselines and quantitative evaluation metrics before tuning models or retrieval strategies.
-- **Reproducible by Default:** Keep data pipelines, dependencies, and runtime configurations versioned and containerized.
-- **Clean System Boundaries:** Separate data preprocessing, model inference, and application logic for maintainable iteration.
-- **Fundamentals Matter:** Pair modern AI tooling with strong grounding in algorithms, data structures, and relational querying.
-
-<p align="center">
-  <sub>Thanks for stopping by · Explore my repositories to see what I'm building and learning.</sub>
+  <img src="./assets/footer-wave.gif" alt="Lu Quoc Vinh — AI Engineer" width="100%" />
 </p>
