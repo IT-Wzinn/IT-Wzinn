@@ -2,12 +2,41 @@
   <img src="./assets/banner.svg" alt="Lu Quoc Vinh (@IT-Wzinn) — AI Engineer" width="100%" />
 </p>
 
-## 👨‍💻 About Me
+## 👋 About Me
 
-- 🔭 Focused on **AI Engineering** — designing and building **Machine Learning**, **Deep Learning**, and **RAG** applications.
-- 🌱 Deepening my expertise in **LLM orchestration**, **vector retrieval**, **MLOps**, and **algorithmic problem-solving**.
-- 💬 Ask me about **Python, PyTorch, TensorFlow, RAG pipelines, C++, or SQL**.
-- 📍 Based in **Vietnam** — open to collaborating on impactful AI and software engineering projects.
+I am an **AI Engineer** based in **Vietnam**, focused on building practical **Machine Learning**, **Deep Learning**, and **Retrieval-Augmented Generation (RAG)** systems backed by solid software engineering fundamentals.
+
+- 🔭 **Current Focus:** End-to-end **RAG pipelines**, **LLM workflows**, and **ML/DL experimentation**
+- 🌱 **Exploring:** Vector retrieval optimization, evaluation frameworks, and **MLOps** best practices
+- 🧩 **Core Foundation:** Strong grounding in **Python**, **C / C++**, **Data Structures & Algorithms**, and **SQL**
+- 💬 **Open to Discussions On:** Applied AI, PyTorch/TensorFlow workflows, retrieval quality, and clean backend tooling
+
+---
+
+## 🧠 Focus Areas
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🤖 RAG &amp; LLM Workflows</h3>
+      <p>Designing grounded retrieval pipelines, document chunking strategies, embedding search, and structured prompt orchestration.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🧠 Machine &amp; Deep Learning</h3>
+      <p>Building, training, and evaluating predictive and neural models using <code>PyTorch</code>, <code>TensorFlow</code>, <code>Keras</code>, and <code>scikit-learn</code>.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>📈 Data &amp; Quantitative Analysis</h3>
+      <p>Processing structured datasets, statistical exploration, and interactive visualization with <code>NumPy</code>, <code>Pandas</code>, <code>SciPy</code>, <code>Plotly</code>, and <code>SQL</code>.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>⚙️ Systems &amp; Reproducibility</h3>
+      <p>Writing disciplined algorithmic code in <code>C</code> / <code>C++</code> and containerizing reproducible environments with <code>Docker</code> and <code>Git</code>.</p>
+    </td>
+  </tr>
+</table>
 
 <p align="center">
   <img src="./assets/divider.svg" alt="" width="100%" />
@@ -55,7 +84,7 @@
   <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
 </p>
 
-**DevOps & Workflow**
+**Infrastructure & Workflow**
 
 <p>
   <img src="https://img.shields.io/badge/Docker-0DB7ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
@@ -69,13 +98,13 @@
   <img src="./assets/divider.svg" alt="" width="100%" />
 </p>
 
-## 🌐 Socials
+## 📐 Engineering Principles
+
+- **Measure Before Optimizing:** Establish clear baselines and quantitative evaluation metrics before tuning models or retrieval strategies.
+- **Reproducible by Default:** Keep data pipelines, dependencies, and runtime configurations versioned and containerized.
+- **Clean System Boundaries:** Separate data preprocessing, model inference, and application logic for maintainable iteration.
+- **Fundamentals Matter:** Pair modern AI tooling with strong grounding in algorithms, data structures, and relational querying.
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/lu-quoc-vinh-25271b353/"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xOSAzYTIgMiAwIDAgMSAyIDJ2MTRhMiAyIDAgMCAxLTIgMkg1YTIgMiAwIDAgMS0yLTJWNWEyIDIgMCAwIDEgMi0yaDE0bS0uNSAxNS41di01LjNhMy4yNiAzLjI2IDAgMCAwLTMuMjYtMy4yNmMtLjg1IDAtMS44NC41Mi0yLjI4IDEuM3YtMS4xMWgtMi43OXY4LjM3aDIuNzl2LTQuOTNjMC0uNzcuNjItMS40IDEuMzktMS40YTEuNCAxLjQgMCAwIDEgMS40IDEuNHY0LjkzaDIuNzVNNi44OCA4LjU2YTEuNjggMS42OCAwIDAgMCAxLjY4LTEuNjhjMC0uOTMtLjc1LTEuNjktMS42OC0xLjY5YTEuNjkgMS42OSAwIDAgMC0xLjY5IDEuNjljMCAuOTMuNzYgMS42OCAxLjY5IDEuNjhtMS4zOSA5Ljk0di04LjM3SDUuNXY4LjM3aDIuNzd6Ii8%2BPC9zdmc%2B" alt="LinkedIn" /></a>
-  <a href="https://stackoverflow.com/users/28615717/qu%E1%BB%91c-vinh"><img src="https://img.shields.io/badge/Stack_Overflow-FE7A16?style=for-the-badge&logo=stackoverflow&logoColor=white" alt="Stack Overflow" /></a>
-  <a href="https://discord.gg/hBpbGhYf"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
-  <a href="https://www.facebook.com/quoc.vinh.785347"><img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook" /></a>
-  <a href="https://www.instagram.com/l19_wzinn/"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" /></a>
-  <a href="https://www.reddit.com/user/Disastrous_Plum_5842/"><img src="https://img.shields.io/badge/Reddit-FF4500?style=for-the-badge&logo=reddit&logoColor=white" alt="Reddit" /></a>
+  <sub>Thanks for stopping by · Explore my repositories to see what I'm building and learning.</sub>
 </p>
