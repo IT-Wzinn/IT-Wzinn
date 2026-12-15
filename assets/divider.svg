@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="18" viewBox="0 0 900 18" role="presentation">
+  <defs>
+    <linearGradient id="divLine" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#1e293b" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.9"/>
+      <stop offset="78%" stop-color="#6366f1" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="pulseBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#67e8f9" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="8.25" width="900" height="1.5" rx="0.75" fill="url(#divLine)"/>
+
+  <!-- Smooth gliding light pulse -->
+  <rect x="-140" y="8" width="140" height="2" rx="1" fill="url(#pulseBeam)">
+    <animate attributeName="x" from="-140" to="900" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Center node diamond -->
+  <g transform="translate(450 9)">
+    <polygon points="0,-4.5 4.5,0 0,4.5 -4.5,0" fill="#0f172a" stroke="#22d3ee" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="1.4" fill="#67e8f9">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>
