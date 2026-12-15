@@ -485,7 +485,7 @@ def _lerp_rgb(c1: tuple[int, int, int], c2: tuple[int, int, int], t: float) -> t
 
 
 def render_snake_gif(weeks: list[list[dict]], out_path: Path) -> bool:
-    """Render an animated neon snake eating active contribution tiles into a compact GIF."""
+    """Render an animated classic Snake-game snake eating active contribution tiles."""
     try:
         import math
         from PIL import Image, ImageDraw
@@ -540,31 +540,42 @@ def render_snake_gif(weeks: list[list[dict]], out_path: Path) -> bool:
         4: (57, 211, 83),
     }
 
+    # 2x supersampled canvas for crisp smooth snake & eyes
     w, h = 820, 146
-    ox, oy = 39, 24
-    cell, step = 11, 14
+    sw, sh = w * 2, h * 2
+    ox, oy = 39 * 2, 24 * 2
+    cell, step = 11 * 2, 14 * 2
     total_steps = len(raw_path)
-    num_frames = 78
-    snake_len = 9
+    num_frames = 82
 
     eaten_at: dict[tuple[int, int], int] = {}
     for step_idx, pos in enumerate(raw_path):
         if grid[pos[0]][pos[1]] > 0 and pos not in eaten_at:
             eaten_at[pos] = step_idx
 
+    def sample_pos(step_f: float) -> tuple[float, float]:
+        s = max(0.0, min(float(total_steps - 1), step_f))
+        i0 = int(s)
+        i1 = min(total_steps - 1, i0 + 1)
+        frac = s - i0
+        c = raw_path[i0][0] + (raw_path[i1][0] - raw_path[i0][0]) * frac
+        r = raw_path[i0][1] + (raw_path[i1][1] - raw_path[i0][1]) * frac
+        return (ox + c * step + cell / 2.0, oy + r * step + cell / 2.0)
+
     frames = []
     bg_col = (7, 11, 20)
     border_col = (30, 41, 59)
 
     for f_idx in range(num_frames):
-        img = Image.new("RGB", (w, h), bg_col)
+        img = Image.new("RGB", (sw, sh), bg_col)
         draw = ImageDraw.Draw(img)
-        draw.rounded_rectangle([0, 0, w - 1, h - 1], radius=14, outline=border_col, width=1)
+        draw.rounded_rectangle([0, 0, sw - 1, sh - 1], radius=28, outline=border_col, width=2)
 
-        progress = f_idx / max(1, num_frames - 8)
-        cur_step_f = min(total_steps - 1, progress * (total_steps - 1))
+        progress = f_idx / max(1, num_frames - 9)
+        cur_step_f = min(float(total_steps - 1), progress * (total_steps - 1))
         cur_step_i = int(cur_step_f)
 
+        # Draw contribution grid cells
         for c in range(cols):
             for r in range(rows):
                 x0 = ox + c * step
@@ -573,49 +584,106 @@ def render_snake_gif(weeks: list[list[dict]], out_path: Path) -> bool:
                 base = level_rgb[lvl]
                 if lvl > 0 and (c, r) in eaten_at and cur_step_i >= eaten_at[(c, r)]:
                     dt_eat = cur_step_i - eaten_at[(c, r)]
-                    col = _lerp_rgb((165, 243, 252), level_rgb[0], dt_eat / 3.0) if dt_eat < 3 else level_rgb[0]
+                    col = _lerp_rgb((254, 240, 138), level_rgb[0], dt_eat / 3.0) if dt_eat < 3 else level_rgb[0]
                     if f_idx >= num_frames - 6:
                         fade = (f_idx - (num_frames - 6)) / 5.0
                         col = _lerp_rgb(level_rgb[0], base, fade)
                 else:
                     col = base
-                draw.rounded_rectangle([x0, y0, x0 + cell, y0 + cell], radius=2, fill=col)
+                draw.rounded_rectangle([x0, y0, x0 + cell, y0 + cell], radius=5, fill=col)
 
+        # Golden-lime burst rings when eating tiles
         for pos, eat_step in eaten_at.items():
             delta = cur_step_f - eat_step
             if 0.0 <= delta <= 4.5:
                 cx = ox + pos[0] * step + cell / 2.0
                 cy = oy + pos[1] * step + cell / 2.0
-                rad = 4.0 + delta * 3.8
+                rad = 8.0 + delta * 7.0
                 fade = 1.0 - (delta / 4.5)
-                spark_col = _lerp_rgb(bg_col, (103, 232, 249), fade)
-                ring_col = _lerp_rgb(bg_col, (52, 211, 153), fade * 0.75)
-                draw.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], outline=ring_col, width=1)
+                ring_col = _lerp_rgb(bg_col, (253, 224, 71), fade * 0.9)
+                spark_col = _lerp_rgb(bg_col, (163, 230, 53), fade)
+                draw.ellipse([cx - rad, cy - rad, cx + rad, cy + rad], outline=ring_col, width=2)
                 for a_idx in range(6):
-                    ang = a_idx * (math.pi / 3.0) + delta * 0.3
-                    sx = cx + math.cos(ang) * (rad + 2)
-                    sy = cy + math.sin(ang) * (rad + 2)
-                    draw.rectangle([sx - 1, sy - 1, sx + 1, sy + 1], fill=spark_col)
+                    ang = a_idx * (math.pi / 3.0) + delta * 0.28
+                    sx = cx + math.cos(ang) * (rad + 4)
+                    sy = cy + math.sin(ang) * (rad + 4)
+                    draw.ellipse([sx - 2, sy - 2, sx + 2, sy + 2], fill=spark_col)
 
+        # Classic Snake-game connected body + directional head + eyes + forked tongue
         if f_idx < num_frames - 4:
-            for seg in range(snake_len - 1, -1, -1):
-                s_idx = max(0, cur_step_i - seg)
-                sc, sr = raw_path[s_idx]
-                sx0 = ox + sc * step
-                sy0 = oy + sr * step
-                t_col = seg / max(1, snake_len - 1)
-                if seg == 0:
-                    draw.rounded_rectangle([sx0 - 2, sy0 - 2, sx0 + cell + 2, sy0 + cell + 2], radius=4, fill=(34, 211, 238))
-                    draw.rounded_rectangle([sx0, sy0, sx0 + cell, sy0 + cell], radius=3, fill=(224, 242, 254))
-                else:
-                    seg_col = _lerp_rgb((34, 211, 238), (168, 85, 247), t_col)
-                    pad = int(seg * 0.35)
-                    draw.rounded_rectangle([sx0 + pad, sy0 + pad, sx0 + cell - pad, sy0 + cell - pad], radius=3, fill=seg_col)
+            eaten_count = sum(1 for st in eaten_at.values() if st <= cur_step_i)
+            snake_len = min(18.0, 4.5 + eaten_count * 0.35)
 
-        frames.append(img.quantize(colors=64, method=Image.Quantize.MEDIANCUT))
+            # Sample continuous spine points from tail -> head
+            num_samples = max(12, int(snake_len * 3))
+            spine: list[tuple[float, float, float]] = []
+            for k in range(num_samples + 1):
+                frac_body = k / num_samples  # 0.0 = tail, 1.0 = head
+                sf = cur_step_f - (1.0 - frac_body) * snake_len
+                px, py = sample_pos(sf)
+                spine.append((px, py, frac_body))
+
+            # 1) Dark outline pass along continuous body
+            for k in range(len(spine)):
+                px, py, fb = spine[k]
+                r = 4.5 + 9.5 * (fb ** 0.55)
+                draw.ellipse([px - r - 2.5, py - r - 2.5, px + r + 2.5, py + r + 2.5], fill=(5, 46, 22))
+
+            # 2) Vibrant Snake-game green-lime body with subtle stripe highlights
+            for k in range(len(spine)):
+                px, py, fb = spine[k]
+                r = 4.5 + 9.5 * (fb ** 0.55)
+                if k % 4 == 0:
+                    bcol = _lerp_rgb((21, 128, 61), (132, 204, 22), fb)
+                else:
+                    bcol = _lerp_rgb((34, 197, 94), (190, 242, 100), fb)
+                draw.ellipse([px - r, py - r, px + r, py + r], fill=bcol)
+
+            # 3) Head direction vector
+            hx, hy, _ = spine[-1]
+            bx, by, _ = spine[-2]
+            vx, vy = hx - bx, hy - by
+            vlen = math.hypot(vx, vy)
+            if vlen < 1e-4:
+                dx, dy = 1.0, 0.0
+            else:
+                dx, dy = vx / vlen, vy / vlen
+            nx, ny = -dy, dx  # Perpendicular left/right
+
+            # Forked red snake tongue flicking periodically
+            if (f_idx % 12) < 6:
+                ext = 15.0 + 4.0 * math.sin((f_idx % 6) * 0.5)
+                tx_base = hx + dx * 12.0
+                ty_base = hy + dy * 12.0
+                tx_mid = hx + dx * ext
+                ty_mid = hy + dy * ext
+                fork_l = (tx_mid + dx * 6.0 + nx * 5.0, ty_mid + dy * 6.0 + ny * 5.0)
+                fork_r = (tx_mid + dx * 6.0 - nx * 5.0, ty_mid + dy * 6.0 - ny * 5.0)
+                draw.line([(tx_base, ty_base), (tx_mid, ty_mid)], fill=(239, 68, 68), width=4)
+                draw.line([(tx_mid, ty_mid), fork_l], fill=(248, 113, 113), width=3)
+                draw.line([(tx_mid, ty_mid), fork_r], fill=(248, 113, 113), width=3)
+
+            # Distinct rounded Snake Head
+            hr = 15.5
+            draw.ellipse([hx - hr - 2.5, hy - hr - 2.5, hx + hr + 2.5, hy + hr + 2.5], fill=(5, 46, 22))
+            draw.ellipse([hx - hr, hy - hr, hx + hr, hy + hr], fill=(132, 204, 22))
+            # Subtle lighter snout highlight
+            draw.ellipse([hx + dx * 3 - 9, hy + dy * 3 - 9, hx + dx * 3 + 9, hy + dy * 3 + 9], fill=(163, 230, 53))
+
+            # Expressive Snake Eyes looking forward
+            for side in (1.0, -1.0):
+                ex = hx + dx * 5.0 + nx * (7.2 * side)
+                ey = hy + dy * 5.0 + ny * (7.2 * side)
+                draw.ellipse([ex - 5.2, ey - 5.2, ex + 5.2, ey + 5.2], fill=(255, 255, 255), outline=(5, 46, 22), width=1)
+                px_eye = ex + dx * 2.0
+                py_eye = ey + dy * 2.0
+                draw.ellipse([px_eye - 2.6, py_eye - 2.6, px_eye + 2.6, py_eye + 2.6], fill=(15, 23, 42))
+
+        down = img.resize((w, h), Image.Resampling.LANCZOS)
+        frames.append(down.quantize(colors=128, method=Image.Quantize.FASTOCTREE))
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    frames[0].save(out_path, save_all=True, append_images=frames[1:], duration=60, loop=0, optimize=True)
+    frames[0].save(out_path, save_all=True, append_images=frames[1:], duration=55, loop=0, optimize=True)
     return True
 
 
