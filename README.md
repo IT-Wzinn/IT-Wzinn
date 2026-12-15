@@ -4,11 +4,10 @@
 
 ## 👨‍💻 About Me
 
-- 🔭 Focused on **AI Engineering** — building practical **Machine Learning**, **Deep Learning**, and **RAG** applications.
-- 🛠️ Experienced in **Full-Stack & IoT** engineering across **Java / Spring Boot**, **React / TypeScript**, **Node.js / WebRTC**, and **ESP32-C3 / MQTTS**.
-- 🌱 Currently exploring **LLM orchestration**, **vector retrieval**, **MLOps**, and scalable backend systems.
-- 💬 Ask me about **Python, PyTorch, RAG pipelines, C++, SQL, or end-to-end software prototypes**.
-- 📍 Based in **Vietnam** — always open to collaborating on impactful AI and software projects.
+- 🔭 Focused on **AI Engineering** — designing and building **Machine Learning**, **Deep Learning**, and **RAG** applications.
+- 🌱 Deepening my expertise in **LLM orchestration**, **vector retrieval**, **MLOps**, and **algorithmic problem-solving**.
+- 💬 Ask me about **Python, PyTorch, TensorFlow, RAG pipelines, C++, or SQL**.
+- 📍 Based in **Vietnam** — open to collaborating on impactful AI and software engineering projects.
 
 <p align="center">
   <img src="./assets/divider.svg" alt="" width="100%" />
@@ -22,45 +21,6 @@
 
 <p align="center">
   <sub>Auto-updated daily via <a href="./.github/workflows/update-stats.yml">GitHub Actions</a> · Hosted directly in this repository for instant loading.</sub>
-</p>
-
-<p align="center">
-  <img src="./assets/divider.svg" alt="" width="100%" />
-</p>
-
-## 🚀 Featured Projects
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🌐 <a href="https://github.com/IT-Wzinn/Gather-Space">Gather-Space</a></h3>
-      <p>Real-time 2D/3D spatial collaboration workspace featuring an interactive pixel-art campus, proximity-based WebRTC calls, room-isolated whiteboards, and P2P file transfer.</p>
-      <p>
-        <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
-        <img src="https://img.shields.io/badge/Socket.IO-010101?style=flat-square&logo=socketdotio&logoColor=white" alt="Socket.IO" />
-        <img src="https://img.shields.io/badge/WebRTC-333333?style=flat-square&logo=webrtc&logoColor=white" alt="WebRTC" />
-        <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🛒 <a href="https://github.com/IT-Wzinn/Vending-Machine-Prototype">FreshVend — Smart IoT Vending</a></h3>
-      <p>Cashless, app-free smart vending machine powered by Dynamic VietQR, Spring Boot backend, React 19 UI, MQTTS over TLS, PostgreSQL, and ESP32-C3 hardware.</p>
-      <p>
-        <img src="https://img.shields.io/badge/Java_21-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 21" />
-        <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot" />
-        <img src="https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />
-        <img src="https://img.shields.io/badge/ESP32--C3-E7352C?style=flat-square&logo=espressif&logoColor=white" alt="ESP32-C3" />
-      </p>
-    </td>
-  </tr>
-</table>
-
-<p align="center">
-  <strong>Self-Study Foundations:</strong>
-  <a href="https://github.com/IT-Wzinn/Python">Python</a> ·
-  <a href="https://github.com/IT-Wzinn/C-">C++ &amp; DSA</a> ·
-  <a href="https://github.com/IT-Wzinn/NotesSQL">SQL Notes</a> ·
-  <a href="https://github.com/IT-Wzinn/Git-Github">Git &amp; GitHub</a>
 </p>
 
 <p align="center">
@@ -83,16 +43,14 @@
   <img src="https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&logo=plotly&logoColor=white" alt="Plotly" />
 </p>
 
-**Languages, Web & Databases**
+**Languages & Databases**
 
 <p>
   <img src="https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white" alt="C" />
   <img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++" />
   <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
-  <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot" />
   <img src="https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
   <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
   <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
 </p>

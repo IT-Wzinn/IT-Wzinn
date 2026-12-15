@@ -1,41 +1,170 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240" role="img" aria-label="Lu Quoc Vinh — AI Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" viewBox="0 0 1000 280" role="img" aria-label="Lu Quoc Vinh — AI Engineer">
   <title>Lu Quoc Vinh (@IT-Wzinn) — AI Engineer</title>
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070b14"/>
-      <stop offset="55%" stop-color="#0c1324"/>
-      <stop offset="100%" stop-color="#101a33"/>
+    <!-- Deep space obsidian canvas -->
+    <linearGradient id="stageBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020308"/>
+      <stop offset="52%" stop-color="#050915"/>
+      <stop offset="100%" stop-color="#090d20"/>
     </linearGradient>
 
-    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1e293b"/>
-      <stop offset="50%" stop-color="#0ea5e9" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.35"/>
+    <!-- Animated prismatic border -->
+    <linearGradient id="frameBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.75"/>
+      <stop offset="32%" stop-color="#0ea5e9" stop-opacity="0.65"/>
+      <stop offset="66%" stop-color="#a855f7" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.75"/>
+      <animateTransform attributeName="gradientTransform" type="rotate" from="0 0.5 0.5" to="360 0.5 0.5" dur="18s" repeatCount="indefinite"/>
     </linearGradient>
 
-    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22d3ee"/>
-      <stop offset="50%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#818cf8"/>
+    <!-- Morphing aurora plasma gradients -->
+    <linearGradient id="auroraCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#0ea5e9" stop-opacity="0.34"/>
+      <stop offset="68%" stop-color="#6366f1" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
     </linearGradient>
 
-    <radialGradient id="glowCyan" cx="82%" cy="30%" r="48%">
-      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.22"/>
-      <stop offset="65%" stop-color="#06b6d4" stop-opacity="0.04"/>
+    <linearGradient id="auroraMagenta" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0"/>
+      <stop offset="38%" stop-color="#9333ea" stop-opacity="0.26"/>
+      <stop offset="72%" stop-color="#ec4899" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="waveLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#22d3ee" stop-opacity="0.52"/>
+      <stop offset="72%" stop-color="#818cf8" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="waveLineSoft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="48%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="88%" stop-color="#a855f7" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Sculpted metallic title sheen -->
+    <linearGradient id="heroChrome" x1="0%" y1="0%" x2="200%" y2="20%">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="18%" stop-color="#f8fafc"/>
+      <stop offset="26%" stop-color="#67e8f9"/>
+      <stop offset="34%" stop-color="#ffffff"/>
+      <stop offset="52%" stop-color="#dbeafe"/>
+      <stop offset="70%" stop-color="#f8fafc"/>
+      <stop offset="85%" stop-color="#c7d2fe"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="-1 0" to="1 0" dur="5.2s" repeatCount="indefinite"/>
+    </linearGradient>
+
+    <!-- Diagonal spotlight sweep -->
+    <linearGradient id="lightSweep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.1"/>
+      <stop offset="55%" stop-color="#818cf8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Eclipse volumetric corona & sphere -->
+    <radialGradient id="eclipseCorona" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.9"/>
+      <stop offset="28%" stop-color="#0ea5e9" stop-opacity="0.46"/>
+      <stop offset="56%" stop-color="#6366f1" stop-opacity="0.22"/>
+      <stop offset="80%" stop-color="#9333ea" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#020308" stop-opacity="0"/>
     </radialGradient>
 
-    <radialGradient id="glowIndigo" cx="15%" cy="88%" r="45%">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    <radialGradient id="planetShade" cx="32%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#111c33"/>
+      <stop offset="52%" stop-color="#060a17"/>
+      <stop offset="88%" stop-color="#02040a"/>
+      <stop offset="100%" stop-color="#010205"/>
     </radialGradient>
 
-    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#334155" opacity="0.45"/>
-    </pattern>
+    <radialGradient id="planetRim" cx="76%" cy="28%" r="64%">
+      <stop offset="0%" stop-color="#a5f3fc" stop-opacity="0.95"/>
+      <stop offset="32%" stop-color="#38bdf8" stop-opacity="0.32"/>
+      <stop offset="70%" stop-color="#6366f1" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#020308" stop-opacity="0"/>
+    </radialGradient>
 
-    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+    <!-- Accretion disk ring gradient -->
+    <linearGradient id="diskGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.08"/>
+      <stop offset="22%" stop-color="#22d3ee" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.98"/>
+      <stop offset="78%" stop-color="#a855f7" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.08"/>
+    </linearGradient>
+
+    <!-- Anamorphic lens flare -->
+    <linearGradient id="lensFlare" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="32%" stop-color="#38bdf8" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.92"/>
+      <stop offset="68%" stop-color="#818cf8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Perspective grid fade mask -->
+    <linearGradient id="gridFade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.5"/>
+    </linearGradient>
+    <mask id="perspectiveMask">
+      <rect x="0" y="150" width="1000" height="130" fill="url(#gridFade)"/>
+    </mask>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="74%">
+      <stop offset="52%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#010205" stop-opacity="0.68"/>
+    </radialGradient>
+
+    <linearGradient id="accentLaser" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="55%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+    </linearGradient>
+
+    <clipPath id="stageClip">
+      <rect width="1000" height="280" rx="18"/>
+    </clipPath>
+
+    <!-- Clip for front accretion ring occlusion -->
+    <clipPath id="frontDiskClip">
+      <rect x="-240" y="-6" width="480" height="120"/>
+    </clipPath>
+    <clipPath id="backDiskClip">
+      <rect x="-240" y="-120" width="480" height="124"/>
+    </clipPath>
+
+    <!-- Filters -->
+    <filter id="auroraBlur" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+
+    <filter id="flareBlur" x="-40%" y="-150%" width="180%" height="400%">
+      <feGaussianBlur stdDeviation="2.8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softBloom" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="textBloom" x="-15%" y="-35%" width="130%" height="170%">
+      <feGaussianBlur stdDeviation="7.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -43,129 +172,224 @@
     </filter>
   </defs>
 
-  <!-- Canvas & Ambient Glow -->
-  <rect width="900" height="240" rx="16" fill="url(#bgGrad)"/>
-  <rect width="900" height="240" rx="16" fill="url(#dotGrid)"/>
-  <rect width="900" height="240" rx="16" fill="url(#glowCyan)"/>
-  <rect width="900" height="240" rx="16" fill="url(#glowIndigo)"/>
-  <rect x="0.75" y="0.75" width="898.5" height="238.5" rx="15.25" fill="none" stroke="url(#borderGrad)" stroke-width="1.5"/>
+  <g clip-path="url(#stageClip)">
+    <!-- Deep Obsidian Space Canvas -->
+    <rect width="1000" height="280" fill="url(#stageBg)"/>
 
-  <!-- Top-left accent rail -->
-  <rect x="44" y="0" width="120" height="3" rx="1.5" fill="url(#accentLine)"/>
-
-  <!-- Neural Network Constellation (Right Side) -->
-  <g opacity="0.92">
-    <!-- Decorative orbit ring -->
-    <circle cx="735" cy="126" r="88" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 6">
-      <animateTransform attributeName="transform" type="rotate" from="0 735 126" to="360 735 126" dur="42s" repeatCount="indefinite"/>
-    </circle>
-
-    <!-- Synaptic connections -->
-    <g stroke="#38bdf8" stroke-width="1.1" stroke-opacity="0.24" fill="none">
-      <path id="syn1" d="M625,70 L730,52 L835,92"/>
-      <path id="syn2" d="M625,126 L730,100 L835,92"/>
-      <path id="syn3" d="M625,126 L730,150 L835,156"/>
-      <path id="syn4" d="M625,182 L730,196 L835,156"/>
-      <line x1="625" y1="70" x2="730" y2="100"/>
-      <line x1="625" y1="70" x2="730" y2="150"/>
-      <line x1="625" y1="126" x2="730" y2="52"/>
-      <line x1="625" y1="182" x2="730" y2="100"/>
-      <line x1="625" y1="182" x2="730" y2="150"/>
-      <line x1="730" y1="52" x2="835" y2="156"/>
-      <line x1="730" y1="196" x2="835" y2="92"/>
-      <line x1="730" y1="100" x2="835" y2="156"/>
-      <line x1="730" y1="150" x2="835" y2="92"/>
+    <!-- Morphing Translucent Aurora Plasma -->
+    <g filter="url(#auroraBlur)">
+      <path fill="url(#auroraCyan)" d="M-40,188 C180,92 370,242 590,145 C770,68 890,185 1040,112 L1040,295 L-40,295 Z">
+        <animate attributeName="d"
+          values="M-40,188 C180,92 370,242 590,145 C770,68 890,185 1040,112 L1040,295 L-40,295 Z;
+                  M-40,154 C210,234 420,92 630,174 C800,236 905,86 1040,150 L1040,295 L-40,295 Z;
+                  M-40,188 C180,92 370,242 590,145 C770,68 890,185 1040,112 L1040,295 L-40,295 Z"
+          dur="12s" repeatCount="indefinite"/>
+      </path>
+      <path fill="url(#auroraMagenta)" d="M-40,108 C170,180 390,42 620,126 C795,190 900,52 1040,100 L1040,280 L-40,280 Z">
+        <animate attributeName="d"
+          values="M-40,108 C170,180 390,42 620,126 C795,190 900,52 1040,100 L1040,280 L-40,280 Z;
+                  M-40,140 C195,60 405,200 635,90 C810,20 915,160 1040,80 L1040,280 L-40,280 Z;
+                  M-40,108 C170,180 390,42 620,126 C795,190 900,52 1040,100 L1040,280 L-40,280 Z"
+          dur="16s" repeatCount="indefinite"/>
+      </path>
     </g>
 
-    <!-- Animated signal pulses -->
-    <circle r="2.6" fill="#22d3ee" filter="url(#softGlow)">
-      <animateMotion dur="3.4s" repeatCount="indefinite">
-        <mpath href="#syn1"/>
-      </animateMotion>
-    </circle>
-    <circle r="2.4" fill="#818cf8" filter="url(#softGlow)">
-      <animateMotion dur="2.9s" begin="0.8s" repeatCount="indefinite">
-        <mpath href="#syn2"/>
-      </animateMotion>
-    </circle>
-    <circle r="2.6" fill="#34d399" filter="url(#softGlow)">
-      <animateMotion dur="3.8s" begin="1.4s" repeatCount="indefinite">
-        <mpath href="#syn3"/>
-      </animateMotion>
-    </circle>
-    <circle r="2.4" fill="#38bdf8" filter="url(#softGlow)">
-      <animateMotion dur="3.2s" begin="0.4s" repeatCount="indefinite">
-        <mpath href="#syn4"/>
-      </animateMotion>
-    </circle>
-
-    <!-- Layer 1 Nodes -->
-    <g fill="#0f172a" stroke="#38bdf8" stroke-width="1.6">
-      <circle cx="625" cy="70" r="5"/>
-      <circle cx="625" cy="126" r="5.5"/>
-      <circle cx="625" cy="182" r="5"/>
+    <!-- Subtle Perspective Horizon Mesh -->
+    <g mask="url(#perspectiveMask)" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="0.7" fill="none">
+      <!-- Radial vanishing perspective rays from horizon center (780, 145) -->
+      <line x1="780" y1="145" x2="-120" y2="280"/>
+      <line x1="780" y1="145" x2="60" y2="280"/>
+      <line x1="780" y1="145" x2="230" y2="280"/>
+      <line x1="780" y1="145" x2="390" y2="280"/>
+      <line x1="780" y1="145" x2="540" y2="280"/>
+      <line x1="780" y1="145" x2="680" y2="280"/>
+      <line x1="780" y1="145" x2="820" y2="280"/>
+      <line x1="780" y1="145" x2="960" y2="280"/>
+      <line x1="780" y1="145" x2="1100" y2="280"/>
+      <!-- Perspective depth horizontal lines -->
+      <line x1="0" y1="186" x2="1000" y2="186" stroke-opacity="0.1"/>
+      <line x1="0" y1="208" x2="1000" y2="208" stroke-opacity="0.14"/>
+      <line x1="0" y1="234" x2="1000" y2="234" stroke-opacity="0.18"/>
+      <line x1="0" y1="264" x2="1000" y2="264" stroke-opacity="0.22"/>
     </g>
 
-    <!-- Layer 2 Nodes -->
-    <g fill="#0f172a" stroke="#818cf8" stroke-width="1.6">
-      <circle cx="730" cy="52" r="5"/>
-      <circle cx="730" cy="100" r="6"/>
-      <circle cx="730" cy="150" r="6"/>
-      <circle cx="730" cy="196" r="5"/>
+    <!-- Flowing Harmonic Contours + Racing Light Photons -->
+    <g fill="none">
+      <path stroke="url(#waveLine)" stroke-width="1.3"
+        d="M-20,234 C170,180 330,260 520,194 C700,132 835,230 1020,160">
+        <animate attributeName="d"
+          values="M-20,234 C170,180 330,260 520,194 C700,132 835,230 1020,160;
+                  M-20,218 C185,254 345,168 535,214 C715,254 845,146 1020,186;
+                  M-20,234 C170,180 330,260 520,194 C700,132 835,230 1020,160"
+          dur="10s" repeatCount="indefinite"/>
+      </path>
+      <path stroke="url(#waveLineSoft)" stroke-width="1.05"
+        d="M-20,250 C190,198 355,274 545,212 C725,154 855,246 1020,184">
+        <animate attributeName="d"
+          values="M-20,250 C190,198 355,274 545,212 C725,154 855,246 1020,184;
+                  M-20,236 C205,268 365,186 555,230 C735,270 865,166 1020,206;
+                  M-20,250 C190,198 355,274 545,212 C725,154 855,246 1020,184"
+          dur="10s" begin="-1.8s" repeatCount="indefinite"/>
+      </path>
+      <path stroke="url(#waveLineSoft)" stroke-width="0.9"
+        d="M-20,216 C150,162 310,246 495,180 C680,116 815,218 1020,142">
+        <animate attributeName="d"
+          values="M-20,216 C150,162 310,246 495,180 C680,116 815,218 1020,142;
+                  M-20,204 C165,242 325,156 510,202 C695,242 825,134 1020,168;
+                  M-20,216 C150,162 310,246 495,180 C680,116 815,218 1020,142"
+          dur="10s" begin="-4.2s" repeatCount="indefinite"/>
+      </path>
     </g>
 
-    <!-- Layer 3 Output Nodes -->
-    <g fill="#0f172a" stroke="#22d3ee" stroke-width="2" filter="url(#softGlow)">
-      <circle cx="835" cy="92" r="6.5">
-        <animate attributeName="r" values="6;7.5;6" dur="2.8s" repeatCount="indefinite"/>
+    <circle r="2.2" fill="#67e8f9" filter="url(#softBloom)">
+      <animateMotion dur="4s" repeatCount="indefinite" path="M-20,234 C170,180 330,260 520,194 C700,132 835,230 1020,160"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="1.9" fill="#c084fc" filter="url(#softBloom)">
+      <animateMotion dur="5.2s" begin="1.9s" repeatCount="indefinite" path="M-20,250 C190,198 355,274 545,212 C725,154 855,246 1020,184"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="5.2s" begin="1.9s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 3D-Occluded Singularity Eclipse & Accretion Horizon (Right Focal Composition) -->
+    <g transform="translate(782 138)">
+      <!-- Wide volumetric eclipse corona -->
+      <circle cx="0" cy="0" r="158" fill="url(#eclipseCorona)">
+        <animate attributeName="r" values="150;166;150" dur="6.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.82;1;0.82" dur="6.5s" repeatCount="indefinite"/>
       </circle>
-      <circle cx="835" cy="156" r="6.5">
-        <animate attributeName="r" values="6;7.5;6" dur="2.8s" begin="1.4s" repeatCount="indefinite"/>
+
+      <!-- Subtle outer astrolabe broken arcs -->
+      <circle cx="0" cy="0" r="126" fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="0.9" stroke-dasharray="42 26 8 26">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="52s" repeatCount="indefinite"/>
       </circle>
+      <circle cx="0" cy="0" r="96" fill="none" stroke="#a855f7" stroke-opacity="0.24" stroke-width="1.1" stroke-dasharray="64 28 14 28">
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="34s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- BACK half of tilted Accretion Disk (rendered BEHIND sphere) -->
+      <g transform="rotate(-17)" clip-path="url(#backDiskClip)">
+        <ellipse cx="0" cy="0" rx="164" ry="34" fill="none" stroke="url(#diskGlow)" stroke-width="11" opacity="0.28" filter="url(#flareBlur)"/>
+        <ellipse cx="0" cy="0" rx="154" ry="31" fill="none" stroke="url(#diskGlow)" stroke-width="2.2" opacity="0.72"/>
+        <ellipse cx="0" cy="0" rx="136" ry="26" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="0.9" stroke-dasharray="24 14"/>
+      </g>
+
+      <!-- Anamorphic Horizontal Cinema Lens Flare (behind dark sphere for crisp silhouette) -->
+      <g transform="rotate(-17)">
+        <rect x="-210" y="-1.5" width="420" height="3" rx="1.5" fill="url(#lensFlare)" filter="url(#flareBlur)">
+          <animate attributeName="opacity" values="0.65;1;0.65" dur="4.4s" repeatCount="indefinite"/>
+        </rect>
+      </g>
+
+      <!-- Dark Planetary / Eclipse Core -->
+      <circle cx="0" cy="0" r="60" fill="url(#planetShade)" stroke="#38bdf8" stroke-opacity="0.48" stroke-width="1.2"/>
+      <circle cx="0" cy="0" r="59.5" fill="url(#planetRim)"/>
+
+      <!-- Inner glowing crescent rim -->
+      <path d="M 22,-55 A 60,60 0 0,1 55,22" fill="none" stroke="#bae6fd" stroke-width="2.2" stroke-linecap="round" filter="url(#softBloom)">
+        <animate attributeName="stroke-opacity" values="0.65;1;0.65" dur="3.8s" repeatCount="indefinite"/>
+      </path>
+
+      <!-- FRONT half of tilted Accretion Disk (cuts IN FRONT OF sphere for 3D depth) -->
+      <g transform="rotate(-17)" clip-path="url(#frontDiskClip)">
+        <ellipse cx="0" cy="0" rx="164" ry="34" fill="none" stroke="url(#diskGlow)" stroke-width="12" opacity="0.34" filter="url(#flareBlur)"/>
+        <ellipse cx="0" cy="0" rx="154" ry="31" fill="none" stroke="url(#diskGlow)" stroke-width="2.6" filter="url(#softBloom)"/>
+        <ellipse cx="0" cy="0" rx="136" ry="26" fill="none" stroke="#a5f3fc" stroke-opacity="0.48" stroke-width="1" stroke-dasharray="30 16"/>
+        <!-- Orbiting luminous flare along front arc -->
+        <circle r="3.4" fill="#ffffff" filter="url(#softBloom)">
+          <animateMotion dur="5.8s" repeatCount="indefinite" path="M -154,0 A 154,31 0 1,0 154,0 A 154,31 0 1,0 -154,0"/>
+        </circle>
+      </g>
     </g>
 
-    <!-- Inner cores -->
-    <g fill="#22d3ee">
-      <circle cx="625" cy="70" r="2"/>
-      <circle cx="625" cy="126" r="2.2"/>
-      <circle cx="625" cy="182" r="2"/>
-      <circle cx="730" cy="100" r="2.2"/>
-      <circle cx="730" cy="150" r="2.2"/>
-      <circle cx="835" cy="92" r="2.5"/>
-      <circle cx="835" cy="156" r="2.5"/>
+    <!-- Depth-of-Field Starfield & Rising Luminous Dust -->
+    <g fill="#e0f2fe">
+      <path d="M135,34 L136.5,39.5 L142,41 L136.5,42.5 L135,48 L133.5,42.5 L128,41 L133.5,39.5 Z" opacity="0.68">
+        <animate attributeName="opacity" values="0.2;0.9;0.2" dur="4.2s" repeatCount="indefinite"/>
+      </path>
+      <path d="M558,42 L559.2,46.2 L563.5,47.4 L559.2,48.6 L558,53 L556.8,48.6 L552.5,47.4 L556.8,46.2 Z" fill="#a5b4fc" opacity="0.72">
+        <animate attributeName="opacity" values="0.2;0.95;0.2" dur="3.4s" begin="1.1s" repeatCount="indefinite"/>
+      </path>
+      <path d="M934,38 L935.5,43.5 L941,45 L935.5,46.5 L934,52 L932.5,46.5 L927,45 L932.5,43.5 Z" fill="#67e8f9" opacity="0.8">
+        <animate attributeName="opacity" values="0.25;0.98;0.25" dur="3.8s" begin="0.5s" repeatCount="indefinite"/>
+      </path>
+
+      <!-- Rising light motes -->
+      <circle cx="92" cy="245" r="1.4" fill="#38bdf8">
+        <animate attributeName="cy" values="268;135" dur="9s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.75;0" dur="9s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="242" cy="255" r="1.1" fill="#c084fc">
+        <animate attributeName="cy" values="272;115" dur="11.5s" begin="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.7;0" dur="11.5s" begin="2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="408" cy="240" r="1.6" fill="#67e8f9">
+        <animate attributeName="cy" values="270;95" dur="8.4s" begin="4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.82;0" dur="8.4s" begin="4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="535" cy="250" r="1.2" fill="#93c5fd">
+        <animate attributeName="cy" values="268;108" dur="10.2s" begin="1s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.68;0" dur="10.2s" begin="1s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="628" cy="248" r="1.5" fill="#22d3ee">
+        <animate attributeName="cy" values="272;90" dur="7.6s" begin="3.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.85;0" dur="7.6s" begin="3.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="922" cy="245" r="1.3" fill="#a855f7">
+        <animate attributeName="cy" values="266;118" dur="9.4s" begin="5.1s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.75;0" dur="9.4s" begin="5.1s" repeatCount="indefinite"/>
+      </circle>
+
+      <circle cx="48" cy="54" r="0.9" opacity="0.4"/>
+      <circle cx="320" cy="36" r="1" opacity="0.35"/>
+      <circle cx="452" cy="72" r="0.8" opacity="0.3"/>
+      <circle cx="678" cy="32" r="1.1" opacity="0.45"/>
+      <circle cx="888" cy="236" r="0.9" opacity="0.4"/>
+      <circle cx="962" cy="112" r="1" opacity="0.35"/>
+    </g>
+
+    <!-- Diagonal Cinematic Light Sweep -->
+    <rect x="-420" y="0" width="420" height="280" fill="url(#lightSweep)">
+      <animate attributeName="x" from="-420" to="1120" dur="7.5s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Vignette -->
+    <rect width="1000" height="280" fill="url(#vignette)"/>
+
+    <!-- Minimal Cinema Frame Crop Marks -->
+    <g stroke="#64748b" stroke-opacity="0.42" stroke-width="1.1" fill="none">
+      <path d="M22,34 L22,22 L34,22"/>
+      <path d="M966,22 L978,22 L978,34"/>
+      <path d="M22,246 L22,258 L34,258"/>
+      <path d="M966,258 L978,258 L978,246"/>
+    </g>
+
+    <!-- Hero Typography -->
+    <g transform="translate(64 0)">
+      <text x="2" y="82" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#7dd3fc" letter-spacing="4.2" opacity="0.9">AI ENGINEER  —  ML · DL · RAG</text>
+
+      <!-- Volumetric Glow + Subtle Chromatic Split + Sculpted Metallic Title -->
+      <text x="-1.5" y="146" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="56" font-weight="900" fill="#22d3ee" fill-opacity="0.24" letter-spacing="1.8" filter="url(#textBloom)">LU QUOC VINH</text>
+      <text x="1.5" y="146" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="56" font-weight="900" fill="#a855f7" fill-opacity="0.22" letter-spacing="1.8">LU QUOC VINH</text>
+      <text x="0" y="146" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="56" font-weight="900" fill="url(#heroChrome)" letter-spacing="1.8">LU QUOC VINH</text>
+
+      <!-- Laser Accent Line + Travelling Spark -->
+      <rect x="0" y="167" width="420" height="1.5" rx="0.75" fill="url(#accentLaser)"/>
+      <circle cx="0" cy="167.75" r="2.2" fill="#e0f2fe" filter="url(#softBloom)">
+        <animate attributeName="cx" values="0;410;0" dur="6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.95;0.15;0.95" dur="6s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Clean Grounded Identity Line -->
+      <text x="0" y="199" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="500" fill="#cbd5e1" letter-spacing="0.4">
+        <tspan fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="600">@IT-Wzinn</tspan>
+        <tspan fill="#475569">  ·  </tspan>
+        <tspan fill="#94a3b8">Vietnam</tspan>
+        <tspan fill="#475569">  ·  </tspan>
+        <tspan fill="#e2e8f0">Applied AI &amp; Software Engineering</tspan>
+      </text>
     </g>
   </g>
 
-  <!-- Corner label -->
-  <text x="856" y="34" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#64748b" letter-spacing="1.2">NEURAL.PROFILE // ONLINE</text>
-
-  <!-- Top Role Pill -->
-  <rect x="44" y="30" width="248" height="26" rx="13" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
-  <circle cx="60" cy="43" r="4" fill="#34d399">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
-  </circle>
-  <text x="73" y="47" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#a5f3fc" letter-spacing="1.3">AI ENGINEER  •  ML / DL / RAG</text>
-
-  <!-- Name & Handle -->
-  <text x="44" y="106" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="42" font-weight="800" fill="#f8fafc" letter-spacing="0.8">LU QUOC VINH</text>
-  <rect x="44" y="117" width="136" height="3" rx="1.5" fill="url(#accentLine)"/>
-
-  <text x="44" y="142" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#38bdf8">@IT-Wzinn<tspan fill="#64748b">  ·  </tspan><tspan fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">Vietnam</tspan></text>
-
-  <!-- Tagline with blinking vector cursor -->
-  <text x="44" y="172" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14.5" fill="#cbd5e1">
-    <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700" fill="#22d3ee">&gt;_ </tspan>Building intelligent AI systems, real-time apps &amp; IoT prototypes<tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#22d3ee"> ▌<animate attributeName="fill-opacity" values="1;0;1" dur="1.05s" calcMode="discrete" repeatCount="indefinite"/></tspan>
-  </text>
-
-  <!-- Focus Tags -->
-  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="600">
-    <rect x="44" y="191" width="124" height="24" rx="6" fill="#0f172a" stroke="#1e293b"/>
-    <text x="106" y="207" text-anchor="middle" fill="#93c5fd">Python · PyTorch</text>
-
-    <rect x="178" y="191" width="134" height="24" rx="6" fill="#0f172a" stroke="#1e293b"/>
-    <text x="245" y="207" text-anchor="middle" fill="#67e8f9">RAG &amp; LLM Workflows</text>
-
-    <rect x="322" y="191" width="128" height="24" rx="6" fill="#0f172a" stroke="#1e293b"/>
-    <text x="386" y="207" text-anchor="middle" fill="#a5b4fc">Full-Stack &amp; IoT</text>
-  </g>
+  <!-- Crisp Prismatic Border -->
+  <rect x="0.75" y="0.75" width="998.5" height="278.5" rx="17.25" fill="none" stroke="url(#frameBorder)" stroke-width="1.5"/>
 </svg>
