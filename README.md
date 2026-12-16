@@ -57,5 +57,35 @@
 </p>
 
 <p align="center">
+  <img src="./assets/divider.svg" alt="" width="100%" />
+</p>
+
+## 📌 Pinned Repositories
+
+<!-- PINNED_REPOS:START -->
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://github.com/IT-Wzinn/Gather-Space">
+        <img src="./assets/pins/Gather-Space.svg" alt="Gather-Space" width="100%" />
+      </a>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://github.com/IT-Wzinn/Vending-Machine-Prototype">
+        <img src="./assets/pins/Vending-Machine-Prototype.svg" alt="Vending-Machine-Prototype" width="100%" />
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <a href="https://github.com/IT-Wzinn/Git-Github">
+        <img src="./assets/pins/Git-Github.svg" alt="Git-Github" width="49%" />
+      </a>
+    </td>
+  </tr>
+</table>
+<!-- PINNED_REPOS:END -->
+
+<p align="center">
   <img src="./assets/footer-wave.gif" alt="Lu Quoc Vinh — AI Engineer" width="100%" />
 </p>

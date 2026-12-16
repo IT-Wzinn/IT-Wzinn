@@ -90,6 +90,21 @@ def fetch_via_graphql(username: str, token: str) -> dict | None:
             }
           }
         }
+        pinnedItems(first: 6, types: REPOSITORY) {
+          nodes {
+            ... on Repository {
+              name
+              description
+              url
+              stargazerCount
+              forkCount
+              primaryLanguage {
+                name
+                color
+              }
+            }
+          }
+        }
         contributionsCollection {
           contributionCalendar {
             totalContributions
@@ -149,6 +164,24 @@ def fetch_via_graphql(username: str, token: str) -> dict | None:
                 if edge["node"].get("color"):
                     lang_colors[name] = edge["node"]["color"]
 
+        pinned_repos = []
+        for node in (user.get("pinnedItems") or {}).get("nodes") or []:
+            if not node or not node.get("name"):
+                continue
+            lang = node.get("primaryLanguage") or {}
+            lang_name = lang.get("name") or ""
+            pinned_repos.append(
+                {
+                    "name": node["name"],
+                    "description": (node.get("description") or "").strip(),
+                    "url": node.get("url") or f"https://github.com/{username}/{node['name']}",
+                    "stars": int(node.get("stargazerCount", 0)),
+                    "forks": int(node.get("forkCount", 0)),
+                    "language": lang_name,
+                    "language_color": lang.get("color") or DEFAULT_LANG_COLORS.get(lang_name, "#64748b"),
+                }
+            )
+
         return {
             "username": username,
             "total_contributions": int(cal["totalContributions"]),
@@ -157,6 +190,7 @@ def fetch_via_graphql(username: str, token: str) -> dict | None:
             "total_stars": total_stars,
             "lang_bytes": dict(lang_bytes),
             "lang_colors": lang_colors,
+            "pinned_repos": pinned_repos,
         }
     except (urllib.error.URLError, KeyError, ValueError, TypeError):
         return None
@@ -239,6 +273,33 @@ def fetch_via_public(username: str) -> dict:
             for name, size in repo_langs.items():
                 lang_bytes[name] += int(size)
 
+    repo_by_name = {r["name"]: r for r in repos if r.get("name")}
+    pinned_repos = []
+    try:
+        profile_html = http_request(
+            f"https://github.com/{username}",
+            headers={"Accept": "text/html"},
+        )
+        pinned_names = re.findall(r'class="repo"[^>]*>\s*([^<\s]+)\s*</span>', profile_html)
+        for name in pinned_names[:6]:
+            r = repo_by_name.get(name)
+            if not r:
+                continue
+            lang_name = r.get("language") or ""
+            pinned_repos.append(
+                {
+                    "name": name,
+                    "description": (r.get("description") or "").strip(),
+                    "url": r.get("html_url") or f"https://github.com/{username}/{name}",
+                    "stars": int(r.get("stargazers_count", 0)),
+                    "forks": int(r.get("forks_count", 0)),
+                    "language": lang_name,
+                    "language_color": DEFAULT_LANG_COLORS.get(lang_name, "#64748b"),
+                }
+            )
+    except urllib.error.URLError:
+        pinned_repos = []
+
     return {
         "username": username,
         "total_contributions": total_contributions,
@@ -247,6 +308,7 @@ def fetch_via_public(username: str) -> dict:
         "total_stars": total_stars,
         "lang_bytes": dict(lang_bytes),
         "lang_colors": {},
+        "pinned_repos": pinned_repos,
     }
 
 
@@ -687,6 +749,198 @@ def render_snake_gif(weeks: list[list[dict]], out_path: Path) -> bool:
     return True
 
 
+PIN_THEMES = [
+    {  # Radical-inspired (pink / cyan / yellow)
+        "bg": "#141321",
+        "border": "#a9fef7",
+        "title": "#fe428e",
+        "icon": "#f8d847",
+        "text": "#a9fef7",
+        "meta": "#a9fef7",
+    },
+    {  # Merko-inspired (forest / lime / emerald)
+        "bg": "#0a0f0b",
+        "border": "#68b587",
+        "title": "#abd200",
+        "icon": "#b7d364",
+        "text": "#68b587",
+        "meta": "#68b587",
+    },
+    {  # Gruvbox-inspired (charcoal / amber / olive)
+        "bg": "#242424",
+        "border": "#fabd2f",
+        "title": "#fabd2f",
+        "icon": "#fe8019",
+        "text": "#b8bb26",
+        "meta": "#ebdbb2",
+    },
+    {  # Cobalt-inspired (navy / pink / mint)
+        "bg": "#132a3e",
+        "border": "#38bdf8",
+        "title": "#ff7eb6",
+        "icon": "#38bdf8",
+        "text": "#75eeb2",
+        "meta": "#7dd3fc",
+    },
+    {  # Aura-inspired (midnight / gold / violet)
+        "bg": "#15141b",
+        "border": "#a277ff",
+        "title": "#ffca85",
+        "icon": "#ff6767",
+        "text": "#a277ff",
+        "meta": "#edecee",
+    },
+    {  # TokyoNight-inspired (slate / coral / ice)
+        "bg": "#1a1b27",
+        "border": "#70a5fd",
+        "title": "#ff5572",
+        "icon": "#70a5fd",
+        "text": "#a9b1d6",
+        "meta": "#38bdae",
+    },
+]
+
+
+def _wrap_pin_description(text: str, max_chars: int = 50, max_lines: int = 2) -> list[str]:
+    clean = " ".join((text or "").split())
+    if not clean:
+        return ["No description provided."]
+    words = clean.split(" ")
+    lines: list[str] = []
+    cur = ""
+    for w in words:
+        cand = f"{cur} {w}".strip() if cur else w
+        if len(cand) <= max_chars:
+            cur = cand
+        else:
+            if cur:
+                lines.append(cur)
+                if len(lines) == max_lines:
+                    lines[-1] = lines[-1][: max_chars - 3].rstrip() + "..."
+                    return lines
+                cur = w
+            else:
+                lines.append(w[: max_chars - 3] + "...")
+                return lines
+    if cur:
+        lines.append(cur)
+    return lines[:max_lines]
+
+
+def _format_pin_count(n: int) -> str:
+    if n >= 1000:
+        return f"{n / 1000:.1f}k"
+    return str(n)
+
+
+def render_pin_svg(repo: dict, theme: dict) -> str:
+    name = repo["name"]
+    display_name = name if len(name) <= 30 else name[:27] + "..."
+    title_size = 17 if len(display_name) <= 24 else 15.5
+    desc_lines = _wrap_pin_description(repo.get("description", ""))
+    lang = repo.get("language") or ""
+    lang_color = repo.get("language_color") or DEFAULT_LANG_COLORS.get(lang, "#64748b")
+    stars_str = _format_pin_count(int(repo.get("stars", 0)))
+    forks_str = _format_pin_count(int(repo.get("forks", 0)))
+
+    desc_svg = "\n".join(
+        f'  <text x="25" y="{56 + i * 18}" font-family="\'Segoe UI\', Ubuntu, Sans-Serif" font-size="12.5" font-weight="400" fill="{theme["text"]}">{html.escape(line)}</text>'
+        for i, line in enumerate(desc_lines)
+    )
+
+    footer_parts: list[str] = []
+    cur_x = 25
+    if lang:
+        footer_parts.append(
+            f'  <circle cx="{cur_x + 5}" cy="97" r="5.5" fill="{html.escape(lang_color)}" />'
+        )
+        footer_parts.append(
+            f'  <text x="{cur_x + 16}" y="101" font-family="\'Segoe UI\', Ubuntu, Sans-Serif" font-size="12" font-weight="500" fill="{theme["meta"]}">{html.escape(lang)}</text>'
+        )
+        cur_x += 16 + max(44, len(lang) * 7 + 16)
+
+    # Star icon + count
+    footer_parts.append(
+        f'  <g transform="translate({cur_x}, 89)">'
+        f'<path fill="{theme["icon"]}" fill-rule="evenodd" d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/>'
+        f'</g>'
+    )
+    footer_parts.append(
+        f'  <text x="{cur_x + 20}" y="101" font-family="\'Segoe UI\', Ubuntu, Sans-Serif" font-size="12" font-weight="500" fill="{theme["meta"]}">{html.escape(stars_str)}</text>'
+    )
+    cur_x += 20 + max(28, len(stars_str) * 7 + 18)
+
+    # Fork icon + count
+    footer_parts.append(
+        f'  <g transform="translate({cur_x}, 89)">'
+        f'<path fill="{theme["icon"]}" fill-rule="evenodd" d="M5 3.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm0 2.122a2.25 2.25 0 10-1.5 0v.878A2.25 2.25 0 005.75 8.5h1.5v2.128a2.251 2.251 0 101.5 0V8.5h1.5a2.25 2.25 0 002.25-2.25v-.878a2.25 2.25 0 10-1.5 0v.878a.75.75 0 01-.75.75h-4.5A.75.75 0 015 6.25v-.878zm3.75 7.378a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm3-8.75a.75.75 0 100-1.5.75.75 0 000 1.5z"/>'
+        f'</g>'
+    )
+    footer_parts.append(
+        f'  <text x="{cur_x + 19}" y="101" font-family="\'Segoe UI\', Ubuntu, Sans-Serif" font-size="12" font-weight="500" fill="{theme["meta"]}">{html.escape(forks_str)}</text>'
+    )
+    footer_svg = "\n".join(footer_parts)
+
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120" role="img" aria-label="{html.escape(name)}">\n'
+        f'  <title>{html.escape(name)}</title>\n'
+        f'  <rect x="0.5" y="0.5" width="399" height="119" rx="4.5" fill="{theme["bg"]}" stroke="{theme["border"]}" stroke-opacity="0.45" />\n'
+        f'  <g transform="translate(25, 19)">\n'
+        f'    <path fill="{theme["icon"]}" fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/>\n'
+        f'  </g>\n'
+        f'  <text x="48" y="32" font-family="\'Segoe UI\', Ubuntu, Sans-Serif" font-size="{title_size}" font-weight="700" fill="{theme["title"]}">{html.escape(display_name)}</text>\n'
+        f'{desc_svg}\n'
+        f'{footer_svg}\n'
+        f'</svg>\n'
+    )
+
+
+def render_pins_readme_block(pinned_repos: list[dict], pins_rel_dir: str = "./assets/pins") -> str:
+    if not pinned_repos:
+        return ""
+    rows: list[str] = []
+    for i in range(0, len(pinned_repos), 2):
+        pair = pinned_repos[i : i + 2]
+        if len(pair) == 2:
+            cells = "\n".join(
+                f'    <td width="50%" align="center">\n'
+                f'      <a href="{html.escape(r["url"])}">\n'
+                f'        <img src="{pins_rel_dir}/{html.escape(r["name"])}.svg" alt="{html.escape(r["name"])}" width="100%" />\n'
+                f'      </a>\n'
+                f'    </td>'
+                for r in pair
+            )
+            rows.append(f"  <tr>\n{cells}\n  </tr>")
+        else:
+            r = pair[0]
+            rows.append(
+                f'  <tr>\n'
+                f'    <td colspan="2" align="center">\n'
+                f'      <a href="{html.escape(r["url"])}">\n'
+                f'        <img src="{pins_rel_dir}/{html.escape(r["name"])}.svg" alt="{html.escape(r["name"])}" width="49%" />\n'
+                f'      </a>\n'
+                f'    </td>\n'
+                f'  </tr>'
+            )
+    table = "<table>\n" + "\n".join(rows) + "\n</table>"
+    return f"<!-- PINNED_REPOS:START -->\n{table}\n<!-- PINNED_REPOS:END -->"
+
+
+def update_readme_pins(readme_path: Path, pinned_repos: list[dict], pins_rel_dir: str = "./assets/pins") -> bool:
+    if not readme_path.exists() or not pinned_repos:
+        return False
+    content = readme_path.read_text(encoding="utf-8")
+    block = render_pins_readme_block(pinned_repos, pins_rel_dir=pins_rel_dir)
+    pattern = re.compile(r"<!-- PINNED_REPOS:START -->.*?<!-- PINNED_REPOS:END -->", re.DOTALL)
+    if not pattern.search(content):
+        return False
+    updated = pattern.sub(lambda _: block, content)
+    if updated == content:
+        return False
+    readme_path.write_text(updated, encoding="utf-8")
+    return True
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate GitHub activity SVG card.")
     parser.add_argument(
@@ -703,6 +957,16 @@ def main() -> int:
         "--snake-output",
         default=os.environ.get("SNAKE_OUTPUT_PATH", "assets/contrib-snake.gif"),
         help="Output animated snake GIF file path",
+    )
+    parser.add_argument(
+        "--pins-dir",
+        default=os.environ.get("PINS_DIR", "assets/pins"),
+        help="Output directory for pinned repository SVG cards",
+    )
+    parser.add_argument(
+        "--readme",
+        default=os.environ.get("README_PATH", "README.md"),
+        help="README.md path for updating pinned repository grid",
     )
     args = parser.parse_args()
 
@@ -724,6 +988,23 @@ def main() -> int:
     snake_path = Path(args.snake_output)
     if render_snake_gif(data["weeks"], snake_path):
         print(f"Generated {snake_path} ({snake_path.stat().st_size} bytes)")
+
+    pinned_repos = data.get("pinned_repos") or []
+    if pinned_repos:
+        pins_dir = Path(args.pins_dir)
+        pins_dir.mkdir(parents=True, exist_ok=True)
+        expected = set()
+        for idx, repo in enumerate(pinned_repos):
+            theme = PIN_THEMES[idx % len(PIN_THEMES)]
+            card_svg = render_pin_svg(repo, theme)
+            card_path = pins_dir / f"{repo['name']}.svg"
+            card_path.write_text(card_svg, encoding="utf-8")
+            expected.add(card_path.name)
+        for stale in pins_dir.glob("*.svg"):
+            if stale.name not in expected:
+                stale.unlink()
+        update_readme_pins(Path(args.readme), pinned_repos)
+        print(f"Generated {len(pinned_repos)} pinned repo cards in {pins_dir}")
     return 0
 
 
