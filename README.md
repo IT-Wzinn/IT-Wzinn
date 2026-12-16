@@ -1,22 +1,7 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="Lu Quoc Vinh (@IT-Wzinn) — AI Engineer" width="100%" />
-</p>
-
-## 👋 About Me
-
-<img align="right" width="360" src="./assets/ai-core.gif" alt="3D Holographic Neural Core" />
-
-I am an **AI Engineer** based in **Vietnam**, focused on building practical **Machine Learning**, **Deep Learning**, and **Retrieval-Augmented Generation (RAG)** systems backed by solid software engineering fundamentals.
-
-- 🔭 **Current Focus:** End-to-end **RAG pipelines**, **LLM workflows**, and **ML/DL experimentation**
-- 🌱 **Exploring:** Vector retrieval optimization, evaluation frameworks, and **MLOps** best practices
-- 🧩 **Core Foundation:** Strong grounding in **Python**, **C / C++**, **Data Structures & Algorithms**, and **SQL**
-- 💬 **Open to Discussions On:** Applied AI, PyTorch/TensorFlow workflows, retrieval quality, and clean backend tooling
-
-<br clear="right" />
-
-<p align="center">
-  <img src="./assets/divider.svg" alt="" width="100%" />
+  <a href="https://profilyze.vercel.app/?u=2hjaito&c=nZJLb6MwFIX_SnS6dRHmFfBuVEVtpFHmIXU2oy4cMMENxQx20qAo_31kB0iqaWdRFlzJuj7n87n3iD0YJdhp0YEhqJ65NAoE6w3YEVvZFGBoO6GFAUHDXwQYtkp-V00BgvIAFvsEZW-rl5wIKrDAHhXyBcwn6Nxf1Brs9xHS6jkZggPYbZAGHiXowaI48zICDZZEBKZvrZMRB-vrCsPXx9mPx293s1_L1YM1V409lY0RHQhewVLfJ8hVrexjbkr3gcB6-ycyuHeqHt0pDb3IucdJ4KXOPfjI_ctytljdL1eLxc_l6v5d_-SNfxqKdUlHf49OBEbk1ZmAUn8kuKVB6sUOgUb-xCBz1YCcCwNnz3zPMSnpraxrPWgFsTc_R5lQK6rBwohAWfP0jaAeFO1MsNe5KmwibW8qZ9YqbTad0H9qPBFseAtGL_lp0wm-HRKc-8P44iwZxhdc4LXhNkBXri4Ojynr8x7UfC1qMBS8n009_4Y7f3-4PM-Fa70pyyyJ_Es4eyle9TjpeeiFDjQJqJf8H3S8OIW-kabara9Qx45PUA5bMVHmqjGdXI-gUWbpLGcUD-vwIefV1RE1N3IvTX-FOjTtjDzP_RPIYVaEcYjT0-kv">
+    <img src="./assets/banner.svg" alt="LU QUOC VINH banner" width="100%" />
+  </a>
 </p>
 
 ## 📊 GitHub Activity
@@ -27,10 +12,6 @@ I am an **AI Engineer** based in **Vietnam**, focused on building practical **Ma
 
 <p align="center">
   <img src="./assets/contrib-snake.gif" alt="IT-Wzinn Contribution Snake" width="100%" />
-</p>
-
-<p align="center">
-  <sub>Auto-updated daily via <a href="./.github/workflows/update-stats.yml">GitHub Actions</a> · Hosted directly in this repository for instant loading.</sub>
 </p>
 
 <p align="center">
