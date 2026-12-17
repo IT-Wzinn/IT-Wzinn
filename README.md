@@ -76,13 +76,6 @@
       </a>
     </td>
   </tr>
-  <tr>
-    <td colspan="2" align="center">
-      <a href="https://github.com/IT-Wzinn/Git-Github">
-        <img src="./assets/pins/Git-Github.svg" alt="Git-Github" width="49%" />
-      </a>
-    </td>
-  </tr>
 </table>
 <!-- PINNED_REPOS:END -->
 

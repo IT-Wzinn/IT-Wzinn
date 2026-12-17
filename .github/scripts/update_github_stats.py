@@ -749,54 +749,104 @@ def render_snake_gif(weeks: list[list[dict]], out_path: Path) -> bool:
     return True
 
 
+EXCLUDED_PINNED_REPOS = {"Git-Github"}
+
 PIN_THEMES = [
-    {  # Radical-inspired (pink / cyan / yellow)
-        "bg": "#141321",
-        "border": "#a9fef7",
-        "title": "#fe428e",
-        "icon": "#f8d847",
-        "text": "#a9fef7",
-        "meta": "#a9fef7",
+    {  # Cyber Magenta / Cyan (Gather-Space)
+        "name": "cyber",
+        "bg1": "#0f1021",
+        "bg2": "#1c1538",
+        "glow": "#fe428e",
+        "accent1": "#fe428e",
+        "accent2": "#38bdf8",
+        "border": "#fe428e",
+        "title": "#ff5c9e",
+        "icon": "#facc15",
+        "icon_bg": "#fe428e",
+        "text": "#bae6fd",
+        "meta": "#e2e8f0",
+        "pill_bg": "#1e1b3a",
+        "badge_text": "#a5f3fc",
     },
-    {  # Merko-inspired (forest / lime / emerald)
-        "bg": "#0a0f0b",
-        "border": "#68b587",
-        "title": "#abd200",
-        "icon": "#b7d364",
-        "text": "#68b587",
-        "meta": "#68b587",
+    {  # Emerald / Neon Lime (Vending-Machine-Prototype)
+        "name": "emerald",
+        "bg1": "#08120d",
+        "bg2": "#0e2318",
+        "glow": "#22c55e",
+        "accent1": "#a3e635",
+        "accent2": "#10b981",
+        "border": "#34d399",
+        "title": "#bef264",
+        "icon": "#4ade80",
+        "icon_bg": "#22c55e",
+        "text": "#a7f3d0",
+        "meta": "#e2e8f0",
+        "pill_bg": "#10281c",
+        "badge_text": "#bbf7d0",
     },
-    {  # Gruvbox-inspired (charcoal / amber / olive)
-        "bg": "#242424",
-        "border": "#fabd2f",
-        "title": "#fabd2f",
-        "icon": "#fe8019",
-        "text": "#b8bb26",
-        "meta": "#ebdbb2",
+    {  # Warm Amber / Gold
+        "name": "amber",
+        "bg1": "#171411",
+        "bg2": "#281e14",
+        "glow": "#f59e0b",
+        "accent1": "#fbbf24",
+        "accent2": "#fb7185",
+        "border": "#f59e0b",
+        "title": "#fcd34d",
+        "icon": "#fb923c",
+        "icon_bg": "#f59e0b",
+        "text": "#fde68a",
+        "meta": "#f3f4f6",
+        "pill_bg": "#2a2117",
+        "badge_text": "#fed7aa",
     },
-    {  # Cobalt-inspired (navy / pink / mint)
-        "bg": "#132a3e",
+    {  # Cobalt / Ocean Cyan
+        "name": "cobalt",
+        "bg1": "#0c1b2e",
+        "bg2": "#132d4a",
+        "glow": "#38bdf8",
+        "accent1": "#38bdf8",
+        "accent2": "#818cf8",
         "border": "#38bdf8",
-        "title": "#ff7eb6",
+        "title": "#7dd3fc",
         "icon": "#38bdf8",
-        "text": "#75eeb2",
-        "meta": "#7dd3fc",
+        "icon_bg": "#0ea5e9",
+        "text": "#a7f3d0",
+        "meta": "#e2e8f0",
+        "pill_bg": "#152c46",
+        "badge_text": "#bae6fd",
     },
-    {  # Aura-inspired (midnight / gold / violet)
-        "bg": "#15141b",
-        "border": "#a277ff",
-        "title": "#ffca85",
-        "icon": "#ff6767",
-        "text": "#a277ff",
-        "meta": "#edecee",
+    {  # Aura / Violet Coral
+        "name": "aura",
+        "bg1": "#13111c",
+        "bg2": "#211936",
+        "glow": "#a855f7",
+        "accent1": "#c084fc",
+        "accent2": "#fb7185",
+        "border": "#a855f7",
+        "title": "#ffd18c",
+        "icon": "#f472b6",
+        "icon_bg": "#a855f7",
+        "text": "#ddd6fe",
+        "meta": "#f1f5f9",
+        "pill_bg": "#231c38",
+        "badge_text": "#e9d5ff",
     },
-    {  # TokyoNight-inspired (slate / coral / ice)
-        "bg": "#1a1b27",
-        "border": "#70a5fd",
-        "title": "#ff5572",
-        "icon": "#70a5fd",
-        "text": "#a9b1d6",
-        "meta": "#38bdae",
+    {  # TokyoNight / Electric Blue
+        "name": "tokyo",
+        "bg1": "#131624",
+        "bg2": "#1b2238",
+        "glow": "#60a5fa",
+        "accent1": "#60a5fa",
+        "accent2": "#2dd4bf",
+        "border": "#60a5fa",
+        "title": "#ff6b8b",
+        "icon": "#60a5fa",
+        "icon_bg": "#3b82f6",
+        "text": "#cbd5e1",
+        "meta": "#99f6e4",
+        "pill_bg": "#1c243b",
+        "badge_text": "#bfdbfe",
     },
 ]
 
@@ -833,64 +883,104 @@ def _format_pin_count(n: int) -> str:
     return str(n)
 
 
-def render_pin_svg(repo: dict, theme: dict) -> str:
+def render_pin_svg(repo: dict, theme: dict, idx: int = 0) -> str:
     name = repo["name"]
-    display_name = name if len(name) <= 30 else name[:27] + "..."
-    title_size = 17 if len(display_name) <= 24 else 15.5
-    desc_lines = _wrap_pin_description(repo.get("description", ""))
+    display_name = name if len(name) <= 26 else name[:23] + "..."
+    title_size = 18 if len(display_name) <= 20 else 15.5
+    desc_lines = _wrap_pin_description(repo.get("description", ""), max_chars=46, max_lines=2)
     lang = repo.get("language") or ""
     lang_color = repo.get("language_color") or DEFAULT_LANG_COLORS.get(lang, "#64748b")
     stars_str = _format_pin_count(int(repo.get("stars", 0)))
     forks_str = _format_pin_count(int(repo.get("forks", 0)))
+    uid = f"pin{idx}"
 
     desc_svg = "\n".join(
-        f'  <text x="25" y="{56 + i * 18}" font-family="\'Segoe UI\', Ubuntu, Sans-Serif" font-size="12.5" font-weight="400" fill="{theme["text"]}">{html.escape(line)}</text>'
+        f'  <text x="24" y="{70 + i * 19}" font-family="\'Segoe UI\', Ubuntu, Sans-Serif" font-size="13" font-weight="400" fill="{theme["text"]}" opacity="0.92">{html.escape(line)}</text>'
         for i, line in enumerate(desc_lines)
     )
 
     footer_parts: list[str] = []
-    cur_x = 25
+    cur_x = 24
     if lang:
+        pill_w = max(62, len(lang) * 7.2 + 28)
         footer_parts.append(
-            f'  <circle cx="{cur_x + 5}" cy="97" r="5.5" fill="{html.escape(lang_color)}" />'
+            f'  <rect x="{cur_x}" y="108" width="{pill_w:.0f}" height="24" rx="12" fill="{theme["pill_bg"]}" stroke="{theme["border"]}" stroke-opacity="0.28" />'
         )
         footer_parts.append(
-            f'  <text x="{cur_x + 16}" y="101" font-family="\'Segoe UI\', Ubuntu, Sans-Serif" font-size="12" font-weight="500" fill="{theme["meta"]}">{html.escape(lang)}</text>'
+            f'  <circle cx="{cur_x + 13}" cy="120" r="4.8" fill="{html.escape(lang_color)}" />'
         )
-        cur_x += 16 + max(44, len(lang) * 7 + 16)
+        footer_parts.append(
+            f'  <text x="{cur_x + 23}" y="124" font-family="\'Segoe UI\', Ubuntu, Sans-Serif" font-size="11.5" font-weight="600" fill="{theme["meta"]}">{html.escape(lang)}</text>'
+        )
+        cur_x += int(pill_w) + 12
 
-    # Star icon + count
+    # Star chip
+    star_w = max(46, len(stars_str) * 7 + 34)
     footer_parts.append(
-        f'  <g transform="translate({cur_x}, 89)">'
+        f'  <rect x="{cur_x}" y="108" width="{star_w}" height="24" rx="12" fill="{theme["pill_bg"]}" stroke="{theme["border"]}" stroke-opacity="0.22" />'
+    )
+    footer_parts.append(
+        f'  <g transform="translate({cur_x + 10}, 113) scale(0.88)">'
         f'<path fill="{theme["icon"]}" fill-rule="evenodd" d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/>'
         f'</g>'
     )
     footer_parts.append(
-        f'  <text x="{cur_x + 20}" y="101" font-family="\'Segoe UI\', Ubuntu, Sans-Serif" font-size="12" font-weight="500" fill="{theme["meta"]}">{html.escape(stars_str)}</text>'
+        f'  <text x="{cur_x + 27}" y="124" font-family="\'Segoe UI\', Ubuntu, Sans-Serif" font-size="11.5" font-weight="600" fill="{theme["meta"]}">{html.escape(stars_str)}</text>'
     )
-    cur_x += 20 + max(28, len(stars_str) * 7 + 18)
+    cur_x += star_w + 10
 
-    # Fork icon + count
+    # Fork chip
+    fork_w = max(46, len(forks_str) * 7 + 34)
     footer_parts.append(
-        f'  <g transform="translate({cur_x}, 89)">'
+        f'  <rect x="{cur_x}" y="108" width="{fork_w}" height="24" rx="12" fill="{theme["pill_bg"]}" stroke="{theme["border"]}" stroke-opacity="0.22" />'
+    )
+    footer_parts.append(
+        f'  <g transform="translate({cur_x + 10}, 113) scale(0.88)">'
         f'<path fill="{theme["icon"]}" fill-rule="evenodd" d="M5 3.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm0 2.122a2.25 2.25 0 10-1.5 0v.878A2.25 2.25 0 005.75 8.5h1.5v2.128a2.251 2.251 0 101.5 0V8.5h1.5a2.25 2.25 0 002.25-2.25v-.878a2.25 2.25 0 10-1.5 0v.878a.75.75 0 01-.75.75h-4.5A.75.75 0 015 6.25v-.878zm3.75 7.378a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm3-8.75a.75.75 0 100-1.5.75.75 0 000 1.5z"/>'
         f'</g>'
     )
     footer_parts.append(
-        f'  <text x="{cur_x + 19}" y="101" font-family="\'Segoe UI\', Ubuntu, Sans-Serif" font-size="12" font-weight="500" fill="{theme["meta"]}">{html.escape(forks_str)}</text>'
+        f'  <text x="{cur_x + 26}" y="124" font-family="\'Segoe UI\', Ubuntu, Sans-Serif" font-size="11.5" font-weight="600" fill="{theme["meta"]}">{html.escape(forks_str)}</text>'
     )
     footer_svg = "\n".join(footer_parts)
 
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120" role="img" aria-label="{html.escape(name)}">\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="440" height="150" viewBox="0 0 440 150" role="img" aria-label="{html.escape(name)}">\n'
         f'  <title>{html.escape(name)}</title>\n'
-        f'  <rect x="0.5" y="0.5" width="399" height="119" rx="4.5" fill="{theme["bg"]}" stroke="{theme["border"]}" stroke-opacity="0.45" />\n'
-        f'  <g transform="translate(25, 19)">\n'
+        f'  <defs>\n'
+        f'    <linearGradient id="{uid}-bg" x1="0%" y1="0%" x2="100%" y2="100%">\n'
+        f'      <stop offset="0%" stop-color="{theme["bg1"]}" />\n'
+        f'      <stop offset="100%" stop-color="{theme["bg2"]}" />\n'
+        f'    </linearGradient>\n'
+        f'    <linearGradient id="{uid}-accent" x1="0%" y1="0%" x2="100%" y2="0%">\n'
+        f'      <stop offset="0%" stop-color="{theme["accent1"]}" />\n'
+        f'      <stop offset="100%" stop-color="{theme["accent2"]}" />\n'
+        f'    </linearGradient>\n'
+        f'    <radialGradient id="{uid}-orb" cx="88%" cy="15%" r="48%">\n'
+        f'      <stop offset="0%" stop-color="{theme["glow"]}" stop-opacity="0.18" />\n'
+        f'      <stop offset="100%" stop-color="{theme["glow"]}" stop-opacity="0" />\n'
+        f'    </radialGradient>\n'
+        f'    <clipPath id="{uid}-clip">\n'
+        f'      <rect x="0.5" y="0.5" width="439" height="149" rx="12" />\n'
+        f'    </clipPath>\n'
+        f'  </defs>\n'
+        f'  <g clip-path="url(#{uid}-clip)">\n'
+        f'    <rect x="0" y="0" width="440" height="150" fill="url(#{uid}-bg)" />\n'
+        f'    <rect x="0" y="0" width="440" height="150" fill="url(#{uid}-orb)" />\n'
+        f'    <rect x="0" y="0" width="440" height="3.5" fill="url(#{uid}-accent)" />\n'
+        f'  </g>\n'
+        f'  <rect x="0.5" y="0.5" width="439" height="149" rx="12" fill="none" stroke="{theme["border"]}" stroke-opacity="0.48" />\n'
+        f'  <rect x="24" y="20" width="28" height="28" rx="8" fill="{theme["icon_bg"]}" fill-opacity="0.16" stroke="{theme["border"]}" stroke-opacity="0.35" />\n'
+        f'  <g transform="translate(30, 26)">\n'
         f'    <path fill="{theme["icon"]}" fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/>\n'
         f'  </g>\n'
-        f'  <text x="48" y="32" font-family="\'Segoe UI\', Ubuntu, Sans-Serif" font-size="{title_size}" font-weight="700" fill="{theme["title"]}">{html.escape(display_name)}</text>\n'
+        f'  <text x="62" y="40" font-family="\'Segoe UI\', Ubuntu, Sans-Serif" font-size="{title_size}" font-weight="700" fill="{theme["title"]}">{html.escape(display_name)}</text>\n'
+        f'  <rect x="358" y="23" width="58" height="20" rx="10" fill="{theme["pill_bg"]}" stroke="{theme["border"]}" stroke-opacity="0.32" />\n'
+        f'  <text x="387" y="36.5" text-anchor="middle" font-family="\'Segoe UI\', Ubuntu, Sans-Serif" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="{theme["badge_text"]}">PUBLIC</text>\n'
         f'{desc_svg}\n'
+        f'  <line x1="24" y1="98" x2="416" y2="98" stroke="{theme["border"]}" stroke-opacity="0.16" />\n'
         f'{footer_svg}\n'
+        f'  <text x="416" y="124" text-anchor="end" font-family="\'Segoe UI\', Ubuntu, Sans-Serif" font-size="11.5" font-weight="600" fill="{theme["title"]}" opacity="0.9">Open &#8594;</text>\n'
         f'</svg>\n'
     )
 
@@ -989,14 +1079,17 @@ def main() -> int:
     if render_snake_gif(data["weeks"], snake_path):
         print(f"Generated {snake_path} ({snake_path.stat().st_size} bytes)")
 
-    pinned_repos = data.get("pinned_repos") or []
+    pinned_repos = [
+        r for r in (data.get("pinned_repos") or [])
+        if r.get("name") not in EXCLUDED_PINNED_REPOS
+    ]
     if pinned_repos:
         pins_dir = Path(args.pins_dir)
         pins_dir.mkdir(parents=True, exist_ok=True)
         expected = set()
         for idx, repo in enumerate(pinned_repos):
             theme = PIN_THEMES[idx % len(PIN_THEMES)]
-            card_svg = render_pin_svg(repo, theme)
+            card_svg = render_pin_svg(repo, theme, idx=idx)
             card_path = pins_dir / f"{repo['name']}.svg"
             card_path.write_text(card_svg, encoding="utf-8")
             expected.add(card_path.name)
