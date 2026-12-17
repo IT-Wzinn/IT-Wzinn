@@ -381,28 +381,28 @@ def render_svg(data: dict) -> str:
             "Contributions",
             f"{total_contribs:,}",
             "Last 365 days",
-            "#3fb950",
-            "M1 8h2.8l2-5 2.8 10 2.2-5H15",  # activity pulse
+            "#39d353",
+            "M1 8h2.8l2-5 2.8 10 2.2-5H15",
         ),
         (
             "Current streak",
             f"{current_streak}d",
             "Ongoing run",
-            "#d29922",
+            "#4ade80",
             "M8 1.5c1 2.7 3.2 4.1 3.2 6.8a3.2 3.2 0 11-6.4 0c0-1.5.6-2.5 1.4-3.4.1 1 .7 1.6 1.3 1.6.7 0 1.1-.7.9-1.8-.2-1.1-.2-2.2-.4-3.2z",
         ),
         (
             "Longest streak",
             f"{longest_streak}d",
             "Past 12 months",
-            "#a371f7",
+            "#22c55e",
             "M4.5 2.5h7v2.8a3.5 3.5 0 01-7 0V2.5zm-2 .8h2v2.2A1.8 1.8 0 012.5 3.7v-.4zm11 0h-2v2.2a1.8 1.8 0 002-1.8v-.4zM8 9v2.8m-2.8 1.7h5.6",
         ),
         (
             "Public repos",
             f"{public_repos}",
             f"{active_days} active days",
-            "#58a6ff",
+            "#86efac",
             "M2.2 3.2A1.4 1.4 0 013.6 1.8h3l1.2 1.4h4.6a1.4 1.4 0 011.4 1.4v6.8a1.4 1.4 0 01-1.4 1.4H3.6a1.4 1.4 0 01-1.4-1.4V3.2z",
         ),
     ]
@@ -410,13 +410,39 @@ def render_svg(data: dict) -> str:
     kpi_svg = []
     for i, (label, value, sub, accent, icon_path) in enumerate(kpis):
         x = 24 + i * 216
+        delay = f"{i * 0.6:.2f}s"
+        offset_start = i * 135
         kpi_svg.append(
             f'<g transform="translate({x} 54)">'
             f'<rect width="204" height="72" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>'
-            f'<g transform="translate(174 14)"><path d="{icon_path}" fill="none" stroke="{accent}" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></g>'
+            # Orbiting green perimeter micro-tracer around each KPI card (perimeter ~542)
+            f'<rect x="0.5" y="0.5" width="203" height="71" rx="5.5" fill="none" stroke="{accent}" stroke-width="1.2" stroke-dasharray="46 496" stroke-linecap="round" opacity="0.85">'
+            f'<animate attributeName="stroke-dashoffset" from="{offset_start}" to="{offset_start - 542}" dur="4.2s" repeatCount="indefinite"/>'
+            f'</rect>'
+            # Corner green micro-ticks
+            f'<path d="M1 8 V2.5 Q1 1 2.5 1 H8" fill="none" stroke="{accent}" stroke-width="1.2" opacity="0.6"/>'
+            f'<path d="M196 71 H201.5 Q203 71 203 69.5 V64" fill="none" stroke="{accent}" stroke-width="1.2" opacity="0.6"/>'
+            # Animated icon + pulsing halo
+            f'<circle cx="182" cy="21" r="11" fill="#0e4429" fill-opacity="0.45" stroke="{accent}" stroke-opacity="0.35" stroke-width="0.8">'
+            f'<animate attributeName="r" values="10;12.5;10" dur="2.8s" begin="{delay}" repeatCount="indefinite"/>'
+            f'</circle>'
+            f'<g transform="translate(174 13)"><path d="{icon_path}" fill="none" stroke="{accent}" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></g>'
             f'<text x="16" y="24" font-size="11.5" font-weight="500" fill="#8b949e">{html.escape(label)}</text>'
             f'<text x="16" y="48" font-size="21" font-weight="700" fill="#f0f6fc">{html.escape(value)}</text>'
             f'<text x="16" y="63" font-size="10.5" fill="#7d8590">{html.escape(sub)}</text>'
+            # Live mini green equalizer bars bottom-right of KPI card
+            f'<rect x="168" y="55" width="2.5" height="8" rx="1" fill="{accent}" opacity="0.75">'
+            f'<animate attributeName="height" values="3;9;4;8;3" dur="1.6s" begin="{delay}" repeatCount="indefinite"/>'
+            f'<animate attributeName="y" values="60;54;59;55;60" dur="1.6s" begin="{delay}" repeatCount="indefinite"/>'
+            f'</rect>'
+            f'<rect x="173" y="53" width="2.5" height="10" rx="1" fill="{accent}" opacity="0.85">'
+            f'<animate attributeName="height" values="8;3;10;5;8" dur="1.3s" begin="{delay}" repeatCount="indefinite"/>'
+            f'<animate attributeName="y" values="55;60;53;58;55" dur="1.3s" begin="{delay}" repeatCount="indefinite"/>'
+            f'</rect>'
+            f'<rect x="178" y="56" width="2.5" height="7" rx="1" fill="{accent}" opacity="0.75">'
+            f'<animate attributeName="height" values="5;9;3;7;5" dur="1.9s" begin="{delay}" repeatCount="indefinite"/>'
+            f'<animate attributeName="y" values="58;54;60;56;58" dur="1.9s" begin="{delay}" repeatCount="indefinite"/>'
+            f'</rect>'
             f'</g>'
         )
 
@@ -454,16 +480,29 @@ def render_svg(data: dict) -> str:
         for day in week:
             cy = grid_y + day["weekday"] * step
             lvl = day["level"] if day["level"] in HEATMAP_PALETTE else 0
+            diag_dly = f"{((w_idx + day['weekday'] * 2) % 16) * 0.16:.2f}s"
             if lvl == 4:
-                dly = f"{((w_idx * 3 + day['weekday']) % 10) * 0.25:.2f}s"
                 tiles_svg.append(
-                    f'<rect class="c4" x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="2">'
-                    f'<animate attributeName="opacity" values="0.78;1;0.78" dur="3.0s" begin="{dly}" repeatCount="indefinite"/>'
+                    f'<rect class="c4" x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="2" filter="url(#greenGlow)">'
+                    f'<animate attributeName="opacity" values="0.65;1;0.65" dur="2.2s" begin="{diag_dly}" repeatCount="indefinite"/>'
+                    f'<animate attributeName="stroke-opacity" values="0.2;0.95;0.2" dur="2.2s" begin="{diag_dly}" repeatCount="indefinite"/>'
+                    f'</rect>'
+                )
+            elif lvl == 3:
+                tiles_svg.append(
+                    f'<rect class="c3" x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="2">'
+                    f'<animate attributeName="opacity" values="0.72;1;0.72" dur="2.8s" begin="{diag_dly}" repeatCount="indefinite"/>'
+                    f'</rect>'
+                )
+            elif lvl in (1, 2):
+                tiles_svg.append(
+                    f'<rect class="c{lvl}" x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="2">'
+                    f'<animate attributeName="opacity" values="0.82;1;0.82" dur="3.4s" begin="{diag_dly}" repeatCount="indefinite"/>'
                     f'</rect>'
                 )
             else:
                 tiles_svg.append(
-                    f'<rect class="c{lvl}" x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="2"/>'
+                    f'<rect class="c0" x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="2"/>'
                 )
 
     legend_x = 736
@@ -523,6 +562,20 @@ def render_svg(data: dict) -> str:
     <clipPath id="langBarClip">
       <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="8" rx="4"/>
     </clipPath>
+    <clipPath id="heatmapClip">
+      <rect x="24" y="138" width="852" height="158" rx="6"/>
+    </clipPath>
+    <filter id="greenGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="1.9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Circuit data-bus paths for green telemetry packets -->
+    <path id="busTop" d="M 24 44 H 876"/>
+    <path id="busMid" d="M 24 132 H 876"/>
+    <path id="busBot" d="M 876 302 H 24"/>
   </defs>
 
   <style>
@@ -532,36 +585,96 @@ def render_svg(data: dict) -> str:
     .c1 {{ fill: {HEATMAP_PALETTE[1]}; }}
     .c2 {{ fill: {HEATMAP_PALETTE[2]}; }}
     .c3 {{ fill: {HEATMAP_PALETTE[3]}; }}
-    .c4 {{ fill: {HEATMAP_PALETTE[4]}; }}
+    .c4 {{ fill: {HEATMAP_PALETTE[4]}; stroke: #bbf7d0; stroke-width: 0.7; }}
   </style>
 
   <!-- Flat GitHub Dark Primer Outer Surface -->
   <rect width="900" height="384" rx="8" fill="#0d1117"/>
   <rect x="0.5" y="0.5" width="899" height="383" rx="7.5" fill="none" stroke="#30363d" stroke-width="1"/>
 
-  <!-- Editorial Header -->
+  <!-- Dual Orbiting Green Perimeter Tracers (perimeter ~2552) -->
+  <rect x="0.5" y="0.5" width="899" height="383" rx="7.5" fill="none" stroke="#39d353" stroke-width="1.5" stroke-dasharray="120 2432" stroke-linecap="round" filter="url(#greenGlow)">
+    <animate attributeName="stroke-dashoffset" from="0" to="-2552" dur="7.2s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="0.5" y="0.5" width="899" height="383" rx="7.5" fill="none" stroke="#86efac" stroke-width="1.2" stroke-dasharray="70 2482" stroke-linecap="round" opacity="0.85">
+    <animate attributeName="stroke-dashoffset" from="-1276" to="-3828" dur="7.2s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Green Tactical Corner Reticles -->
+  <path d="M10 22 V10 H22" fill="none" stroke="#39d353" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M878 10 H890 V22" fill="none" stroke="#39d353" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M10 362 V374 H22" fill="none" stroke="#39d353" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M878 374 H890 V362" fill="none" stroke="#39d353" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Internal Circuit Bus Traces + Streaming Green Data Packets -->
+  <use href="#busTop" fill="none" stroke="#1f2937" stroke-width="0.9"/>
+  <use href="#busMid" fill="none" stroke="#1f2937" stroke-width="0.9"/>
+  <use href="#busBot" fill="none" stroke="#1f2937" stroke-width="0.9"/>
+  <circle r="2.2" fill="#86efac" filter="url(#greenGlow)">
+    <animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#busTop"/></animateMotion>
+  </circle>
+  <circle r="1.8" fill="#39d353" opacity="0.85">
+    <animateMotion dur="3.4s" begin="1.7s" repeatCount="indefinite"><mpath href="#busTop"/></animateMotion>
+  </circle>
+  <circle r="2.2" fill="#4ade80" filter="url(#greenGlow)">
+    <animateMotion dur="4.0s" repeatCount="indefinite"><mpath href="#busMid"/></animateMotion>
+  </circle>
+  <circle r="2.2" fill="#86efac" filter="url(#greenGlow)">
+    <animateMotion dur="3.8s" repeatCount="indefinite"><mpath href="#busBot"/></animateMotion>
+  </circle>
+
+  <!-- Editorial Header + Multi-Ring Green Radar & Equalizer -->
   <g transform="translate(24 19)">
-    <path d="M1.5 8h2.6l1.7-4.5L8.2 12l1.8-4h4.5" fill="none" stroke="#3fb950" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1.5 8h2.6l1.7-4.5L8.2 12l1.8-4h4.5" fill="none" stroke="#39d353" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="48" y="31.5" font-size="14" font-weight="600" fill="#e6edf3">Activity &amp; Engineering Metrics</text>
-  <circle cx="652" cy="27" r="3.5" fill="#3fb950">
-    <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" repeatCount="indefinite"/>
+
+  <!-- 5-bar Green Live Telemetry Equalizer -->
+  <g transform="translate(282 21)">
+    <rect x="0" y="6" width="2.2" height="5" rx="1" fill="#26a641"><animate attributeName="height" values="3;10;4;9;3" dur="1.2s" repeatCount="indefinite"/><animate attributeName="y" values="8;1;7;2;8" dur="1.2s" repeatCount="indefinite"/></rect>
+    <rect x="4.5" y="2" width="2.2" height="9" rx="1" fill="#39d353"><animate attributeName="height" values="9;3;11;5;9" dur="1.0s" repeatCount="indefinite"/><animate attributeName="y" values="2;8;0;6;2" dur="1.0s" repeatCount="indefinite"/></rect>
+    <rect x="9" y="4" width="2.2" height="7" rx="1" fill="#86efac"><animate attributeName="height" values="5;11;3;8;5" dur="1.4s" repeatCount="indefinite"/><animate attributeName="y" values="6;0;8;3;6" dur="1.4s" repeatCount="indefinite"/></rect>
+    <rect x="13.5" y="1" width="2.2" height="10" rx="1" fill="#39d353"><animate attributeName="height" values="10;4;9;3;10" dur="1.1s" repeatCount="indefinite"/><animate attributeName="y" values="1;7;2;8;1" dur="1.1s" repeatCount="indefinite"/></rect>
+    <rect x="18" y="5" width="2.2" height="6" rx="1" fill="#26a641"><animate attributeName="height" values="4;9;2;10;4" dur="1.3s" repeatCount="indefinite"/><animate attributeName="y" values="7;2;9;1;7" dur="1.3s" repeatCount="indefinite"/></rect>
+  </g>
+
+  <!-- Radar Ping + Updated Timestamp -->
+  <circle cx="652" cy="27" r="3.5" fill="none" stroke="#39d353" stroke-width="1.2">
+    <animate attributeName="r" values="3.5;9.5;3.5" dur="2.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.85;0;0.85" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="652" cy="27" r="3.5" fill="#39d353">
+    <animate attributeName="opacity" values="1;0.45;1" dur="2.2s" repeatCount="indefinite"/>
   </circle>
   <text x="876" y="31" text-anchor="end" class="mono" font-size="11" fill="#7d8590">@{username} · Updated {updated_str} UTC</text>
 
   <!-- KPI Row -->
   {''.join(kpi_svg)}
 
-  <!-- Heatmap Card -->
+  <!-- Heatmap Card + Sweeping Vertical Green Scanner -->
   <rect x="24" y="138" width="852" height="158" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <g clip-path="url(#heatmapClip)">
+    <rect x="74" y="160" width="2" height="106" fill="#39d353" opacity="0.55" filter="url(#greenGlow)">
+      <animate attributeName="x" values="74;846;74" dur="6.4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="64" y="160" width="12" height="106" fill="#39d353" opacity="0.09">
+      <animate attributeName="x" values="64;836;64" dur="6.4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="24.5" y="138.5" width="851" height="157" rx="5.5" fill="none" stroke="#39d353" stroke-width="1.2" stroke-dasharray="85 1931" stroke-linecap="round" opacity="0.75">
+    <animate attributeName="stroke-dashoffset" from="0" to="-2016" dur="6.0s" repeatCount="indefinite"/>
+  </rect>
   {''.join(month_labels_svg)}
   {''.join(weekday_svg)}
   {''.join(tiles_svg)}
   <text x="40" y="286" font-size="10.5" fill="#7d8590">Public contributions over the past year</text>
   {''.join(legend_svg)}
 
-  <!-- Top Languages Card -->
+  <!-- Top Languages Card + Green Perimeter Tracer -->
   <rect x="24" y="308" width="852" height="62" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <rect x="24.5" y="308.5" width="851" height="61" rx="5.5" fill="none" stroke="#4ade80" stroke-width="1.2" stroke-dasharray="70 1754" stroke-linecap="round" opacity="0.75">
+    <animate attributeName="stroke-dashoffset" from="-912" to="-2736" dur="5.4s" repeatCount="indefinite"/>
+  </rect>
   <text x="40" y="323" font-size="10.5" font-weight="600" fill="#8b949e">Top repository languages</text>
   <g clip-path="url(#langBarClip)">
     <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="8" fill="#21262d"/>
