@@ -36,7 +36,7 @@ DEFAULT_LANG_COLORS = {
 }
 
 HEATMAP_PALETTE = {
-    0: "#151e2e",
+    0: "#161b22",
     1: "#0e4429",
     2: "#006d32",
     3: "#26a641",
@@ -375,88 +375,76 @@ def render_svg(data: dict) -> str:
     languages = format_languages(data["lang_bytes"], data["lang_colors"], max_langs=5)
     updated_str = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
 
-    # KPI card geometry: 4 cards across x=36..864 (width 828, gap 12 => 198 each)
+    # KPI card geometry: 4 flat Primer bento cards across x=24..876 (width 852, gap 12 => 204 each)
     kpis = [
         (
-            "TOTAL CONTRIBUTIONS",
+            "Contributions",
             f"{total_contribs:,}",
             "Last 365 days",
-            "#22d3ee",
-            "#0ea5e9",
-            "M1 8h3l2-5 3 10 2-5h4",  # pulse icon
+            "#3fb950",
+            "M1 8h2.8l2-5 2.8 10 2.2-5H15",  # activity pulse
         ),
         (
-            "CURRENT STREAK",
+            "Current streak",
             f"{current_streak}d",
-            "Active run",
-            "#34d399",
-            "#10b981",
-            "M8 1c1 3 3.5 4.5 3.5 7.5a3.5 3.5 0 11-7 0c0-1.6.7-2.8 1.5-3.8.1 1.1.8 1.8 1.5 1.8.8 0 1.2-.8 1-2-.2-1.2-.2-2.4-.5-3.5z",  # flame
+            "Ongoing run",
+            "#d29922",
+            "M8 1.5c1 2.7 3.2 4.1 3.2 6.8a3.2 3.2 0 11-6.4 0c0-1.5.6-2.5 1.4-3.4.1 1 .7 1.6 1.3 1.6.7 0 1.1-.7.9-1.8-.2-1.1-.2-2.2-.4-3.2z",
         ),
         (
-            "LONGEST STREAK",
+            "Longest streak",
             f"{longest_streak}d",
-            "Best in last year",
-            "#a78bfa",
-            "#818cf8",
-            "M4 2h8v3a4 4 0 01-8 0V2zm-2 1h2v2.5A2 2 0 012 3.5V3zm12 0h-2v2.5a2 2 0 002-2V3zM8 9v3m-3 2h6",  # trophy
+            "Past 12 months",
+            "#a371f7",
+            "M4.5 2.5h7v2.8a3.5 3.5 0 01-7 0V2.5zm-2 .8h2v2.2A1.8 1.8 0 012.5 3.7v-.4zm11 0h-2v2.2a1.8 1.8 0 002-1.8v-.4zM8 9v2.8m-2.8 1.7h5.6",
         ),
         (
-            "REPOS & ACTIVE DAYS",
-            f"{public_repos} repos",
+            "Public repos",
+            f"{public_repos}",
             f"{active_days} active days",
-            "#38bdf8",
-            "#f59e0b",
-            "M2 3a1.5 1.5 0 011.5-1.5h3.2l1.3 1.5h4.5A1.5 1.5 0 0114 4.5v7A1.5 1.5 0 0112.5 13h-9A1.5 1.5 0 012 11.5V3z",  # repo folder
+            "#58a6ff",
+            "M2.2 3.2A1.4 1.4 0 013.6 1.8h3l1.2 1.4h4.6a1.4 1.4 0 011.4 1.4v6.8a1.4 1.4 0 01-1.4 1.4H3.6a1.4 1.4 0 01-1.4-1.4V3.2z",
         ),
     ]
 
     kpi_svg = []
-    for i, (label, value, sub, accent, accent2, icon_path) in enumerate(kpis):
-        x = 36 + i * 210
-        delay = f"{i * 0.45:.2f}s"
+    for i, (label, value, sub, accent, icon_path) in enumerate(kpis):
+        x = 24 + i * 216
         kpi_svg.append(
-            f'<g transform="translate({x} 58)">'
-            f'<rect width="198" height="66" rx="11" fill="url(#kpiCardBg)" stroke="{accent}" stroke-opacity="0.32" stroke-width="1"/>'
-            f'<rect x="14" y="0" width="170" height="2" rx="1" fill="{accent}" opacity="0.85">'
-            f'<animate attributeName="opacity" values="0.45;1;0.45" dur="3.2s" begin="{delay}" repeatCount="indefinite"/>'
-            f'</rect>'
-            f'<rect x="12" y="14" width="3.5" height="38" rx="1.75" fill="{accent}">'
-            f'<animate attributeName="opacity" values="0.65;1;0.65" dur="2.6s" begin="{delay}" repeatCount="indefinite"/>'
-            f'</rect>'
-            f'<circle cx="176" cy="21" r="11" fill="{accent}" fill-opacity="0.12" stroke="{accent}" stroke-opacity="0.3" stroke-width="0.8"/>'
-            f'<g transform="translate(168 13)"><path d="{icon_path}" fill="none" stroke="{accent}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>'
-            f'<text x="24" y="24" font-size="9.5" font-weight="700" fill="#94a3b8" letter-spacing="0.9">{html.escape(label)}</text>'
-            f'<text x="24" y="44" font-size="18.5" font-weight="800" fill="#f8fafc">{html.escape(value)}</text>'
-            f'<text x="24" y="58" font-size="10" fill="{accent2}" opacity="0.88">{html.escape(sub)}</text>'
+            f'<g transform="translate({x} 54)">'
+            f'<rect width="204" height="72" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>'
+            f'<g transform="translate(174 14)"><path d="{icon_path}" fill="none" stroke="{accent}" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></g>'
+            f'<text x="16" y="24" font-size="11.5" font-weight="500" fill="#8b949e">{html.escape(label)}</text>'
+            f'<text x="16" y="48" font-size="21" font-weight="700" fill="#f0f6fc">{html.escape(value)}</text>'
+            f'<text x="16" y="63" font-size="10.5" fill="#7d8590">{html.escape(sub)}</text>'
             f'</g>'
         )
 
-    # Heatmap geometry inside card x=36..864, y=136..292
-    grid_x = 84
-    grid_y = 166
+    # Heatmap geometry inside card x=24..876, y=138..296
+    grid_x = 76
+    grid_y = 168
     cell = 11
-    step = 14  # 53 * 14 = 742 -> ends at 826
+    step = 14.5  # 53 * 14.5 = 768.5 -> ends at 844.5
 
     month_labels_svg = []
     last_month = None
-    last_label_x = -100
+    last_label_x = -100.0
     for w_idx, week in enumerate(weeks):
         if not week:
             continue
         first_day = dt.date.fromisoformat(week[0]["date"])
         if first_day.month != last_month:
             lx = grid_x + w_idx * step
-            if lx - last_label_x >= 36 and lx <= 812:
+            if lx - last_label_x >= 38 and lx <= 828:
                 month_labels_svg.append(
-                    f'<text x="{lx}" y="{grid_y - 9}" font-size="10" fill="#64748b">{first_day.strftime("%b")}</text>'
+                    f'<text x="{lx:.1f}" y="{grid_y - 9}" font-size="10.5" fill="#7d8590">{first_day.strftime("%b")}</text>'
                 )
                 last_label_x = lx
             last_month = first_day.month
 
     weekday_labels = [(1, "Mon"), (3, "Wed"), (5, "Fri")]
     weekday_svg = [
-        f'<text x="{grid_x - 10}" y="{grid_y + wd * step + 9}" text-anchor="end" font-size="9.5" fill="#64748b">{lbl}</text>'
+        f'<text x="{grid_x - 10}" y="{grid_y + wd * step + 9:.1f}" text-anchor="end" font-size="10" fill="#7d8590">{lbl}</text>'
         for wd, lbl in weekday_labels
     ]
 
@@ -467,188 +455,117 @@ def render_svg(data: dict) -> str:
             cy = grid_y + day["weekday"] * step
             lvl = day["level"] if day["level"] in HEATMAP_PALETTE else 0
             if lvl == 4:
-                dly = f"{((w_idx * 3 + day['weekday']) % 12) * 0.22:.2f}s"
+                dly = f"{((w_idx * 3 + day['weekday']) % 10) * 0.25:.2f}s"
                 tiles_svg.append(
-                    f'<rect class="c4" x="{cx}" y="{cy}" width="{cell}" height="{cell}" rx="2.5" filter="url(#cellGlow)">'
-                    f'<animate attributeName="opacity" values="0.72;1;0.72" dur="2.6s" begin="{dly}" repeatCount="indefinite"/>'
-                    f'</rect>'
-                )
-            elif lvl == 3:
-                dly = f"{((w_idx * 2 + day['weekday']) % 10) * 0.28:.2f}s"
-                tiles_svg.append(
-                    f'<rect class="c3" x="{cx}" y="{cy}" width="{cell}" height="{cell}" rx="2.5">'
-                    f'<animate attributeName="opacity" values="0.80;1;0.80" dur="3.4s" begin="{dly}" repeatCount="indefinite"/>'
+                    f'<rect class="c4" x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="2">'
+                    f'<animate attributeName="opacity" values="0.78;1;0.78" dur="3.0s" begin="{dly}" repeatCount="indefinite"/>'
                     f'</rect>'
                 )
             else:
                 tiles_svg.append(
-                    f'<rect class="c{lvl}" x="{cx}" y="{cy}" width="{cell}" height="{cell}" rx="2.5"/>'
+                    f'<rect class="c{lvl}" x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="2"/>'
                 )
 
-    legend_x = 716
-    legend_y = 272
-    legend_svg = [f'<text x="{legend_x - 8}" y="{legend_y + 8.5}" text-anchor="end" font-size="9.5" fill="#64748b">Less</text>']
+    legend_x = 736
+    legend_y = 277
+    legend_svg = [f'<text x="{legend_x - 8}" y="{legend_y + 9}" text-anchor="end" font-size="10" fill="#7d8590">Less</text>']
     for lvl in range(5):
         lx = legend_x + lvl * 14
+        stroke_attr = ' stroke="#30363d" stroke-width="0.6"' if lvl == 0 else ""
         legend_svg.append(
-            f'<rect x="{lx}" y="{legend_y}" width="10" height="10" rx="2" fill="{HEATMAP_PALETTE[lvl]}"/>'
+            f'<rect x="{lx}" y="{legend_y}" width="10" height="10" rx="2" fill="{HEATMAP_PALETTE[lvl]}"{stroke_attr}/>'
         )
     legend_svg.append(
-        f'<text x="{legend_x + 5 * 14 + 4}" y="{legend_y + 8.5}" font-size="9.5" fill="#64748b">More</text>'
+        f'<text x="{legend_x + 5 * 14 + 4}" y="{legend_y + 9}" font-size="10" fill="#7d8590">More</text>'
     )
 
-    # Language bar & legend inside bottom card y=302..362
-    bar_x = 50
-    bar_y = 326
-    bar_w = 800
+    # Segmented flat language bar inside bottom card y=308..366
+    bar_x = 40
+    bar_y = 330
+    bar_w = 820
+    seg_gap = 2.0
     lang_segments_svg = []
     lang_legend_svg = []
     if languages:
         total_pct = sum(item["pct"] for item in languages)
+        usable_w = bar_w - seg_gap * max(0, len(languages) - 1)
         cursor_x = float(bar_x)
         for idx, item in enumerate(languages):
             seg_w = (
                 (bar_x + bar_w - cursor_x)
                 if idx == len(languages) - 1
-                else (item["pct"] / total_pct) * bar_w
+                else (item["pct"] / total_pct) * usable_w
             )
-            seg_w = max(2.0, seg_w)
+            seg_w = max(3.0, seg_w)
             lang_segments_svg.append(
-                f'<rect x="{cursor_x:.1f}" y="{bar_y}" width="{seg_w:.1f}" height="9" fill="{item["color"]}"/>'
+                f'<rect x="{cursor_x:.1f}" y="{bar_y}" width="{seg_w:.1f}" height="8" rx="1.5" fill="{item["color"]}"/>'
             )
-            cursor_x += seg_w
+            cursor_x += seg_w + seg_gap
 
         legend_step = bar_w / len(languages)
         for idx, item in enumerate(languages):
             lx = bar_x + idx * legend_step
-            label = html.escape(f'{item["name"]} {item["pct"]:.1f}%')
-            dly = f"{idx * 0.35:.2f}s"
+            name_esc = html.escape(item["name"])
+            pct_esc = html.escape(f'{item["pct"]:.1f}%')
             lang_legend_svg.append(
-                f'<circle cx="{lx + 4:.1f}" cy="349" r="4.2" fill="{item["color"]}">'
-                f'<animate attributeName="r" values="3.8;4.8;3.8" dur="2.8s" begin="{dly}" repeatCount="indefinite"/>'
-                f'</circle>'
-                f'<text x="{lx + 14:.1f}" y="352.5" font-size="11" font-weight="500" fill="#cbd5e1">{label}</text>'
+                f'<circle cx="{lx + 4:.1f}" cy="353" r="4" fill="{item["color"]}"/>'
+                f'<text x="{lx + 13:.1f}" y="356.5" font-size="11.5" font-weight="600" fill="#e6edf3">{name_esc} '
+                f'<tspan font-weight="400" fill="#7d8590">{pct_esc}</tspan></text>'
             )
     else:
         lang_legend_svg.append(
-            f'<text x="{bar_x}" y="348" font-size="11" fill="#64748b">No public repository language data available</text>'
+            f'<text x="{bar_x}" y="354" font-size="11.5" fill="#7d8590">No public repository language data available</text>'
         )
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" role="img" aria-label="{username} GitHub Activity and Metrics">
-  <title>{username} — GitHub Activity &amp; Engineering Metrics</title>
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="384" viewBox="0 0 900 384" role="img" aria-label="{username} GitHub Activity and Metrics">
+  <title>{username} — Activity &amp; Engineering Metrics</title>
   <defs>
-    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050811"/>
-      <stop offset="50%" stop-color="#0a1020"/>
-      <stop offset="100%" stop-color="#0d1629"/>
-    </linearGradient>
-    <linearGradient id="kpiCardBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0d1527"/>
-      <stop offset="100%" stop-color="#111d35"/>
-    </linearGradient>
-    <radialGradient id="glowTL" cx="10%" cy="10%" r="45%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowBR" cx="90%" cy="90%" r="45%">
-      <stop offset="0%" stop-color="#34d399" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="topBeam" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
-      <stop offset="35%" stop-color="#22d3ee"/>
-      <stop offset="55%" stop-color="#34d399"/>
-      <stop offset="75%" stop-color="#818cf8"/>
-      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="barSheen" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.42"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="12" cy="12" r="0.8" fill="#334155" fill-opacity="0.35"/>
-    </pattern>
-    <filter id="cellGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="1.8" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <clipPath id="outerClip">
-      <rect width="900" height="380" rx="16"/>
-    </clipPath>
     <clipPath id="langBarClip">
-      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="9" rx="4.5"/>
+      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="8" rx="4"/>
     </clipPath>
   </defs>
 
   <style>
-    text {{ font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }}
+    text {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }}
     .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
-    .c0 {{ fill: {HEATMAP_PALETTE[0]}; }}
+    .c0 {{ fill: #21262d; stroke: #30363d; stroke-opacity: 0.45; stroke-width: 0.6; }}
     .c1 {{ fill: {HEATMAP_PALETTE[1]}; }}
     .c2 {{ fill: {HEATMAP_PALETTE[2]}; }}
     .c3 {{ fill: {HEATMAP_PALETTE[3]}; }}
-    .c4 {{ fill: {HEATMAP_PALETTE[4]}; stroke: #a7f3d0; stroke-opacity: 0.7; stroke-width: 0.7; }}
+    .c4 {{ fill: {HEATMAP_PALETTE[4]}; }}
   </style>
 
-  <!-- Outer Card & Ambient Effects -->
-  <g clip-path="url(#outerClip)">
-    <rect width="900" height="380" fill="url(#cardBg)"/>
-    <rect width="900" height="380" fill="url(#dotGrid)"/>
-    <rect width="900" height="380" fill="url(#glowTL)"/>
-    <rect width="900" height="380" fill="url(#glowBR)"/>
+  <!-- Flat GitHub Dark Primer Outer Surface -->
+  <rect width="900" height="384" rx="8" fill="#0d1117"/>
+  <rect x="0.5" y="0.5" width="899" height="383" rx="7.5" fill="none" stroke="#30363d" stroke-width="1"/>
 
-    <!-- Gliding Neon Laser Sweep on Top & Bottom Edges -->
-    <rect x="-260" y="0" width="260" height="2.5" fill="url(#topBeam)">
-      <animate attributeName="x" values="-260;900" dur="4.8s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="900" y="377.5" width="260" height="2.5" fill="url(#topBeam)">
-      <animate attributeName="x" values="900;-260" dur="4.8s" repeatCount="indefinite"/>
-    </rect>
+  <!-- Editorial Header -->
+  <g transform="translate(24 19)">
+    <path d="M1.5 8h2.6l1.7-4.5L8.2 12l1.8-4h4.5" fill="none" stroke="#3fb950" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <rect x="0.75" y="0.75" width="898.5" height="378.5" rx="15.25" fill="none" stroke="#1e293b" stroke-width="1.5"/>
-
-  <!-- Tech Corner Brackets -->
-  <path d="M16 28 V16 H28" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
-  <path d="M872 16 H884 V28" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
-  <path d="M16 352 V364 H28" fill="none" stroke="#818cf8" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
-  <path d="M872 364 H884 V352" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
-
-  <!-- Header with Radar Ping -->
-  <circle cx="44" cy="32" r="4.5" fill="none" stroke="#34d399" stroke-width="1.5">
-    <animate attributeName="r" values="4.5;11;4.5" dur="2.4s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.85;0;0.85" dur="2.4s" repeatCount="indefinite"/>
+  <text x="48" y="31.5" font-size="14" font-weight="600" fill="#e6edf3">Activity &amp; Engineering Metrics</text>
+  <circle cx="652" cy="27" r="3.5" fill="#3fb950">
+    <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="44" cy="32" r="4.5" fill="#34d399">
-    <animate attributeName="opacity" values="1;0.45;1" dur="2.4s" repeatCount="indefinite"/>
-  </circle>
-  <text x="60" y="36" font-size="13" font-weight="800" fill="#f1f5f9" letter-spacing="1.2">GITHUB ACTIVITY &amp; ENGINEERING METRICS</text>
-  <rect x="676" y="20" width="188" height="22" rx="11" fill="#0d1527" stroke="#1e293b" stroke-width="1"/>
-  <text x="770" y="34.5" text-anchor="middle" class="mono" font-size="10.5" fill="#94a3b8">@{username} · {updated_str} UTC</text>
+  <text x="876" y="31" text-anchor="end" class="mono" font-size="11" fill="#7d8590">@{username} · Updated {updated_str} UTC</text>
 
   <!-- KPI Row -->
   {''.join(kpi_svg)}
 
-  <!-- Heatmap Container -->
-  <rect x="36" y="136" width="828" height="156" rx="11" fill="#090f1d" stroke="#1e293b" stroke-width="1"/>
+  <!-- Heatmap Card -->
+  <rect x="24" y="138" width="852" height="158" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
   {''.join(month_labels_svg)}
   {''.join(weekday_svg)}
   {''.join(tiles_svg)}
-  <text x="50" y="280.5" font-size="10" fill="#64748b">Public contributions over the past year</text>
+  <text x="40" y="286" font-size="10.5" fill="#7d8590">Public contributions over the past year</text>
   {''.join(legend_svg)}
 
-  <!-- Top Languages Container -->
-  <rect x="36" y="302" width="828" height="62" rx="11" fill="#090f1d" stroke="#1e293b" stroke-width="1"/>
-  <text x="50" y="318" font-size="9.5" font-weight="700" fill="#94a3b8" letter-spacing="0.9">TOP REPOSITORY LANGUAGES</text>
+  <!-- Top Languages Card -->
+  <rect x="24" y="308" width="852" height="62" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="40" y="323" font-size="10.5" font-weight="600" fill="#8b949e">Top repository languages</text>
   <g clip-path="url(#langBarClip)">
-    <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="9" fill="#151e2e"/>
+    <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="8" fill="#21262d"/>
     {''.join(lang_segments_svg)}
-    <rect x="{bar_x - 160}" y="{bar_y}" width="160" height="9" fill="url(#barSheen)">
-      <animate attributeName="x" values="{bar_x - 160};{bar_x + bar_w}" dur="3.8s" repeatCount="indefinite"/>
-    </rect>
   </g>
   {''.join(lang_legend_svg)}
 </svg>
