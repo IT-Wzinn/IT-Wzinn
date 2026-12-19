@@ -830,6 +830,13 @@ def render_svg(data: dict) -> str:
     <rect x="652" y="6" width="5" height="5" fill="#fbbf24" filter="url(#fireflyGlow)" shape-rendering="crispEdges">
       <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite"/>
     </rect>
+    <!-- Soft drifting night pixel cloud in open header sky -->
+    <g shape-rendering="crispEdges" opacity="0.42">
+      <animateTransform attributeName="transform" type="translate" values="300 4;480 4;300 4" dur="22.0s" repeatCount="indefinite"/>
+      <rect x="6" y="0" width="16" height="3" fill="#38bdf8"/>
+      <rect x="2" y="3" width="26" height="4" fill="#2a6b65"/>
+      <rect x="0" y="7" width="30" height="3" fill="#1b4b54"/>
+    </g>
     <!-- Tiny Flying Pixel Songbird gliding across open starry sky -->
     <g>
       <animateTransform attributeName="transform" type="translate" values="236 6;430 1;600 7;430 12;236 6" keyTimes="0;0.25;0.5;0.75;1" dur="16.0s" repeatCount="indefinite"/>
