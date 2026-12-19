@@ -662,11 +662,11 @@ def render_svg(data: dict) -> str:
     lang_path = _pixel_box_path(24, 308, 852, 62, step=3)
 
     stars_svg = "".join([
-        _pixel_star(255, 13, "#fef08a", "3.6s", "0.0s"),
+        _pixel_star(255, 13, "#fde047", "3.4s", "0.0s"),
         _pixel_star(360, 10, "#86efac", "4.2s", "0.9s"),
-        _pixel_star(470, 12, "#bae6fd", "3.3s", "1.4s"),
-        _pixel_star(585, 15, "#fef08a", "4.6s", "2.1s"),
-        _pixel_star(700, 10, "#7dd3fc", "3.8s", "0.5s"),
+        _pixel_star(470, 12, "#fbbf24", "3.2s", "1.4s"),
+        _pixel_star(585, 15, "#fef08a", "4.4s", "2.1s"),
+        _pixel_star(700, 10, "#fde047", "3.7s", "0.5s"),
         _pixel_star(835, 12, "#86efac", "3.5s", "1.7s"),
     ])
 
@@ -680,13 +680,15 @@ def render_svg(data: dict) -> str:
     </linearGradient>
     <linearGradient id="pondWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#4ade80" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#86efac" stop-opacity="0.16"/>
+      <stop offset="35%" stop-color="#86efac" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#fde047" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="barShine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#fef08a" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="outerClip">
       <path d="{outer_path}"/>
@@ -708,6 +710,8 @@ def render_svg(data: dict) -> str:
     <path id="ffPath2" d="M 790 302 Q 540 295 310 304 T 70 300"/>
     <path id="ffPath3" d="M 90 132 Q 300 126 500 133 T 840 131"/>
     <path id="ffPath4" d="M 850 375 Q 600 371 380 376 T 55 374"/>
+    <path id="ffGold1" d="M 240 130 Q 430 123 620 132 T 855 129"/>
+    <path id="ffGold2" d="M 740 45 Q 530 37 320 46 T 115 44"/>
   </defs>
 
   <style>
@@ -722,39 +726,50 @@ def render_svg(data: dict) -> str:
 
   <!-- Cozy Pixel Koi Pond Frame -->
   <path d="{outer_path}" fill="url(#pondBg)" stroke="#24584e" stroke-width="1" shape-rendering="crispEdges"/>
-  <!-- Soft Firefly-Light Perimeter Shimmer -->
+  <!-- Soft Firefly-Light Perimeter Shimmer (Emerald + Warm Gold) -->
   <path d="{outer_path}" fill="none" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="95 2471" stroke-linecap="square" opacity="0.72" filter="url(#fireflyGlow)">
     <animate attributeName="stroke-dashoffset" from="0" to="-2566" dur="10.5s" repeatCount="indefinite"/>
   </path>
-  <path d="{outer_path}" fill="none" stroke="#fef08a" stroke-width="1.2" stroke-dasharray="55 2511" stroke-linecap="square" opacity="0.65">
+  <path d="{outer_path}" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="78 2488" stroke-linecap="square" opacity="0.88" filter="url(#fireflyGlow)">
     <animate attributeName="stroke-dashoffset" from="-1283" to="-3849" dur="10.5s" repeatCount="indefinite"/>
   </path>
 
   <g clip-path="url(#outerClip)" shape-rendering="crispEdges">
     <rect x="12" y="1" width="876" height="2" fill="#34d399" opacity="0.32"/>
     <rect x="12" y="381" width="876" height="2" fill="#040d14" opacity="0.65"/>
-    <!-- Animated pixel pond water ripples -->
+    <!-- Animated pixel pond water ripples + warm golden reflections -->
     <g fill="#225f6a" opacity="0.55">
       <rect x="44" y="374" width="28" height="2"><animate attributeName="x" values="44;62;44" dur="6.0s" repeatCount="indefinite"/></rect>
       <rect x="88" y="374" width="12" height="2" opacity="0.7"><animate attributeName="x" values="88;74;88" dur="5.2s" repeatCount="indefinite"/></rect>
       <rect x="780" y="374" width="34" height="2"><animate attributeName="x" values="780;760;780" dur="6.4s" repeatCount="indefinite"/></rect>
       <rect x="824" y="374" width="14" height="2" opacity="0.7"><animate attributeName="x" values="824;838;824" dur="5.4s" repeatCount="indefinite"/></rect>
     </g>
+    <g fill="#fbbf24" opacity="0.55">
+      <rect x="130" y="374" width="10" height="2"><animate attributeName="opacity" values="0.15;0.7;0.15" dur="3.4s" repeatCount="indefinite"/></rect>
+      <rect x="440" y="374" width="14" height="2"><animate attributeName="opacity" values="0.15;0.65;0.15" dur="4.2s" begin="1.0s" repeatCount="indefinite"/></rect>
+      <rect x="720" y="374" width="10" height="2"><animate attributeName="opacity" values="0.15;0.7;0.15" dur="3.8s" begin="0.5s" repeatCount="indefinite"/></rect>
+    </g>
     {stars_svg}
   </g>
 
-  <!-- Pixel Corner L-Brackets -->
+  <!-- Pixel Corner L-Brackets + Warm Golden Corner Beads -->
   <g fill="#4ade80" opacity="0.75" shape-rendering="crispEdges">
     <rect x="8" y="12" width="3" height="10"/><rect x="12" y="8" width="10" height="3"/>
     <rect x="889" y="12" width="3" height="10"/><rect x="878" y="8" width="10" height="3"/>
     <rect x="8" y="362" width="3" height="10"/><rect x="12" y="373" width="10" height="3"/>
     <rect x="889" y="362" width="3" height="10"/><rect x="878" y="373" width="10" height="3"/>
   </g>
+  <g fill="#fbbf24" filter="url(#fireflyGlow)" shape-rendering="crispEdges">
+    <rect x="13" y="13" width="3" height="3"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.6s" begin="0.0s" repeatCount="indefinite"/></rect>
+    <rect x="884" y="13" width="3" height="3"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.6s" begin="0.65s" repeatCount="indefinite"/></rect>
+    <rect x="13" y="368" width="3" height="3"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.6s" begin="1.3s" repeatCount="indefinite"/></rect>
+    <rect x="884" y="368" width="3" height="3"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.6s" begin="1.95s" repeatCount="indefinite"/></rect>
+  </g>
 
-  <!-- Gentle Drifting Pixel Fireflies -->
-  <rect x="-2" y="-2" width="4" height="4" fill="#fef08a" filter="url(#fireflyGlow)">
+  <!-- Gentle Drifting Pixel Fireflies (Mint + Warm Gold) -->
+  <rect x="-2" y="-2" width="4" height="4" fill="#fde047" filter="url(#fireflyGlow)">
     <animateMotion dur="11.5s" repeatCount="indefinite"><mpath href="#ffPath1"/></animateMotion>
-    <animate attributeName="opacity" values="0.25;0.95;0.35;0.9;0.25" dur="3.8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.3;1;0.4;0.95;0.3" dur="3.6s" repeatCount="indefinite"/>
   </rect>
   <rect x="-2" y="-2" width="4" height="4" fill="#86efac" filter="url(#fireflyGlow)">
     <animateMotion dur="13.0s" repeatCount="indefinite"><mpath href="#ffPath2"/></animateMotion>
@@ -764,9 +779,17 @@ def render_svg(data: dict) -> str:
     <animateMotion dur="14.5s" repeatCount="indefinite"><mpath href="#ffPath3"/></animateMotion>
     <animate attributeName="opacity" values="0.2;0.85;0.3;0.8;0.2" dur="4.0s" repeatCount="indefinite"/>
   </rect>
-  <rect x="-1.5" y="-1.5" width="3" height="3" fill="#fef08a" filter="url(#fireflyGlow)">
-    <animateMotion dur="16.0s" repeatCount="indefinite"><mpath href="#ffPath4"/></animateMotion>
-    <animate attributeName="opacity" values="0.25;0.85;0.2;0.9;0.25" dur="4.6s" repeatCount="indefinite"/>
+  <rect x="-2" y="-2" width="4" height="4" fill="#fbbf24" filter="url(#fireflyGlow)">
+    <animateMotion dur="15.0s" repeatCount="indefinite"><mpath href="#ffPath4"/></animateMotion>
+    <animate attributeName="opacity" values="0.3;0.95;0.25;1;0.3" dur="4.2s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="-1.5" y="-1.5" width="3" height="3" fill="#fde047" filter="url(#fireflyGlow)">
+    <animateMotion dur="12.5s" repeatCount="indefinite"><mpath href="#ffGold1"/></animateMotion>
+    <animate attributeName="opacity" values="0.25;0.95;0.3;0.85;0.25" dur="3.4s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="-1.5" y="-1.5" width="3" height="3" fill="#fbbf24" filter="url(#fireflyGlow)">
+    <animateMotion dur="13.8s" repeatCount="indefinite"><mpath href="#ffGold2"/></animateMotion>
+    <animate attributeName="opacity" values="0.25;0.95;0.2;0.9;0.25" dur="3.8s" repeatCount="indefinite"/>
   </rect>
 
   <!-- Pixel Pond Header -->
@@ -792,16 +815,19 @@ def render_svg(data: dict) -> str:
       <animate attributeName="y" values="6;-3" dur="2.2s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0.85;0" dur="2.2s" repeatCount="indefinite"/>
     </rect>
-    <rect x="24" y="8" width="2" height="2" fill="#7dd3fc" shape-rendering="crispEdges">
+    <rect x="24" y="8" width="2" height="2" fill="#fef08a" shape-rendering="crispEdges">
       <animate attributeName="y" values="8;-2" dur="2.6s" begin="1.1s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.75;0" dur="2.6s" begin="1.1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.85;0" dur="2.6s" begin="1.1s" repeatCount="indefinite"/>
     </rect>
 
     <text x="31" y="13" font-size="15" font-weight="700" fill="#ecfdf5" letter-spacing="0.2">GitHub Activity</text>
     <rect x="153" y="0" width="68" height="17" rx="2" fill="#0e2a33" stroke="#28665b" stroke-width="1" shape-rendering="crispEdges"/>
     <text x="187" y="12" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#86efac">pond log</text>
+    <rect x="226" y="7" width="3" height="3" fill="#fbbf24" filter="url(#fireflyGlow)" shape-rendering="crispEdges">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="2.4s" repeatCount="indefinite"/>
+    </rect>
 
-    <rect x="652" y="6" width="5" height="5" fill="#4ade80" filter="url(#fireflyGlow)" shape-rendering="crispEdges">
+    <rect x="652" y="6" width="5" height="5" fill="#fbbf24" filter="url(#fireflyGlow)" shape-rendering="crispEdges">
       <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite"/>
     </rect>
     <text x="852" y="12.5" text-anchor="end" class="mono" font-size="10.5" fill="#8fb3aa">@{username} · Updated {updated_str} UTC</text>
@@ -814,13 +840,16 @@ def render_svg(data: dict) -> str:
   <path d="{hm_path}" fill="#0d222d" stroke="#1e4d4b" stroke-width="1" shape-rendering="crispEdges"/>
   <rect x="30" y="139" width="840" height="2" fill="#2a6b65" opacity="0.45" shape-rendering="crispEdges"/>
   <rect x="30" y="293" width="840" height="2" fill="#051017" opacity="0.55" shape-rendering="crispEdges"/>
-  <!-- Traveling mint shimmer along Heatmap top bevel -->
+  <!-- Traveling mint & golden shimmer along Heatmap top bevel -->
   <rect x="40" y="139" width="44" height="2" fill="#4ade80" opacity="0.55" shape-rendering="crispEdges">
     <animate attributeName="x" values="40;816;40" dur="9.0s" repeatCount="indefinite"/>
   </rect>
+  <rect x="780" y="139" width="30" height="2" fill="#fbbf24" opacity="0.7" shape-rendering="crispEdges">
+    <animate attributeName="x" values="816;40;816" dur="10.5s" repeatCount="indefinite"/>
+  </rect>
   <g clip-path="url(#hmClip)">
     <!-- Soft Tranquil Pond Water Shimmer Wave across the 53-week grid -->
-    <rect x="40" y="164" width="38" height="106" fill="url(#pondWaveGrad)">
+    <rect x="40" y="164" width="42" height="106" fill="url(#pondWaveGrad)">
       <animate attributeName="x" values="40;850;40" dur="10.0s" repeatCount="indefinite"/>
     </rect>
   </g>
@@ -828,10 +857,14 @@ def render_svg(data: dict) -> str:
   {''.join(weekday_svg)}
   {''.join(tiles_svg)}
   <text x="40" y="286" class="mono" font-size="10" fill="#8fb3aa">53-week contribution pond</text>
-  <!-- Cute Pixel Pond Skimmer / Firefly gliding near footer of heatmap -->
-  <rect x="220" y="281" width="4" height="3" fill="#4ade80" opacity="0.7" filter="url(#fireflyGlow)" shape-rendering="crispEdges">
+  <!-- Mint + Golden Pond Skimmer Fireflies gliding near footer of heatmap -->
+  <rect x="220" y="281" width="4" height="3" fill="#4ade80" opacity="0.75" filter="url(#fireflyGlow)" shape-rendering="crispEdges">
     <animate attributeName="x" values="220;670;220" dur="11.0s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0.35;0.9;0.35" dur="2.8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.35;0.95;0.35" dur="2.8s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="640" y="281" width="4" height="3" fill="#fbbf24" opacity="0.85" filter="url(#fireflyGlow)" shape-rendering="crispEdges">
+    <animate attributeName="x" values="660;240;660" dur="12.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" repeatCount="indefinite"/>
   </rect>
   {''.join(legend_svg)}
 
@@ -839,7 +872,7 @@ def render_svg(data: dict) -> str:
   <path d="{lang_path}" fill="#0d222d" stroke="#1e4d4b" stroke-width="1" shape-rendering="crispEdges"/>
   <rect x="30" y="309" width="840" height="2" fill="#2a6b65" opacity="0.45" shape-rendering="crispEdges"/>
   <rect x="30" y="367" width="840" height="2" fill="#051017" opacity="0.55" shape-rendering="crispEdges"/>
-  <rect x="780" y="309" width="36" height="2" fill="#7dd3fc" opacity="0.55" shape-rendering="crispEdges">
+  <rect x="780" y="309" width="36" height="2" fill="#fbbf24" opacity="0.72" shape-rendering="crispEdges">
     <animate attributeName="x" values="820;40;820" dur="8.5s" repeatCount="indefinite"/>
   </rect>
   <text x="40" y="323" class="mono" font-size="10.5" font-weight="700" fill="#86efac">Top Languages</text>

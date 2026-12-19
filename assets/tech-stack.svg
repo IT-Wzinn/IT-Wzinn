@@ -20,6 +20,8 @@
     <path id="ffBot" d="M 820 322 Q 560 316 320 324 T 65 320"/>
     <path id="ffMid1" d="M 304 90 Q 308 160 302 230 T 306 298"/>
     <path id="ffMid2" d="M 594 295 Q 589 220 595 150 T 591 82"/>
+    <path id="ffGold1" d="M 85 45 Q 310 38 520 46 T 770 44"/>
+    <path id="ffGold2" d="M 760 315 Q 520 323 290 316 T 95 321"/>
   </defs>
 
   <style>
@@ -29,56 +31,75 @@
 
   <!-- Cozy Pixel Koi Pond Frame -->
   <path d="M 8.5 0.5 H 891.5 V 4.5 H 895.5 V 8.5 H 899.5 V 323.5 H 895.5 V 327.5 H 891.5 V 331.5 H 8.5 V 327.5 H 4.5 V 323.5 H 0.5 V 8.5 H 4.5 V 4.5 H 8.5 Z" fill="url(#pondBg)" stroke="#24584e" stroke-width="1" shape-rendering="crispEdges"/>
-  <!-- Soft Firefly-Light Perimeter Shimmer -->
+  <!-- Soft Firefly-Light Perimeter Shimmer (Emerald + Warm Gold) -->
   <path d="M 8.5 0.5 H 891.5 V 4.5 H 895.5 V 8.5 H 899.5 V 323.5 H 895.5 V 327.5 H 891.5 V 331.5 H 8.5 V 327.5 H 4.5 V 323.5 H 0.5 V 8.5 H 4.5 V 4.5 H 8.5 Z" fill="none" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="90 2370" stroke-linecap="square" opacity="0.72" filter="url(#fireflyGlow)">
     <animate attributeName="stroke-dashoffset" from="0" to="-2460" dur="10.5s" repeatCount="indefinite"/>
   </path>
-  <path d="M 8.5 0.5 H 891.5 V 4.5 H 895.5 V 8.5 H 899.5 V 323.5 H 895.5 V 327.5 H 891.5 V 331.5 H 8.5 V 327.5 H 4.5 V 323.5 H 0.5 V 8.5 H 4.5 V 4.5 H 8.5 Z" fill="none" stroke="#fef08a" stroke-width="1.2" stroke-dasharray="50 2410" stroke-linecap="square" opacity="0.65">
+  <path d="M 8.5 0.5 H 891.5 V 4.5 H 895.5 V 8.5 H 899.5 V 323.5 H 895.5 V 327.5 H 891.5 V 331.5 H 8.5 V 327.5 H 4.5 V 323.5 H 0.5 V 8.5 H 4.5 V 4.5 H 8.5 Z" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="74 2386" stroke-linecap="square" opacity="0.88" filter="url(#fireflyGlow)">
     <animate attributeName="stroke-dashoffset" from="-1230" to="-3690" dur="10.5s" repeatCount="indefinite"/>
   </path>
 
   <g clip-path="url(#outerClip)" shape-rendering="crispEdges">
     <rect x="12" y="1" width="876" height="2" fill="#34d399" opacity="0.32"/>
     <rect x="12" y="329" width="876" height="2" fill="#040d14" opacity="0.65"/>
-    <!-- Animated pixel pond water ripples -->
+    <!-- Animated pixel pond water ripples + warm golden reflections -->
     <g fill="#225f6a" opacity="0.55">
       <rect x="44" y="322" width="28" height="2"><animate attributeName="x" values="44;62;44" dur="6.0s" repeatCount="indefinite"/></rect>
       <rect x="88" y="322" width="12" height="2" opacity="0.7"><animate attributeName="x" values="88;74;88" dur="5.2s" repeatCount="indefinite"/></rect>
       <rect x="780" y="322" width="34" height="2"><animate attributeName="x" values="780;760;780" dur="6.4s" repeatCount="indefinite"/></rect>
       <rect x="824" y="322" width="14" height="2" opacity="0.7"><animate attributeName="x" values="824;838;824" dur="5.4s" repeatCount="indefinite"/></rect>
     </g>
+    <g fill="#fbbf24" opacity="0.55">
+      <rect x="140" y="322" width="10" height="2"><animate attributeName="opacity" values="0.15;0.7;0.15" dur="3.4s" repeatCount="indefinite"/></rect>
+      <rect x="440" y="322" width="14" height="2"><animate attributeName="opacity" values="0.15;0.65;0.15" dur="4.2s" begin="1.0s" repeatCount="indefinite"/></rect>
+      <rect x="710" y="322" width="10" height="2"><animate attributeName="opacity" values="0.15;0.7;0.15" dur="3.8s" begin="0.5s" repeatCount="indefinite"/></rect>
+    </g>
     <!-- Twinkling 4-point pixel stars -->
-    <g><rect x="219" y="10" width="2" height="6" fill="#fef08a"/><rect x="217" y="12" width="6" height="2" fill="#fef08a"/><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.6s" repeatCount="indefinite"/></g>
+    <g><rect x="219" y="10" width="2" height="6" fill="#fde047"/><rect x="217" y="12" width="6" height="2" fill="#fde047"/><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.6s" repeatCount="indefinite"/></g>
     <g><rect x="339" y="13" width="2" height="6" fill="#86efac"/><rect x="337" y="15" width="6" height="2" fill="#86efac"/><animate attributeName="opacity" values="0.25;0.95;0.25" dur="4.4s" begin="0.8s" repeatCount="indefinite"/></g>
-    <g><rect x="459" y="8" width="2" height="6" fill="#bae6fd"/><rect x="457" y="10" width="6" height="2" fill="#bae6fd"/><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.3s" begin="1.4s" repeatCount="indefinite"/></g>
+    <g><rect x="459" y="8" width="2" height="6" fill="#fbbf24"/><rect x="457" y="10" width="6" height="2" fill="#fbbf24"/><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.3s" begin="1.4s" repeatCount="indefinite"/></g>
     <g><rect x="579" y="12" width="2" height="6" fill="#fef08a"/><rect x="577" y="14" width="6" height="2" fill="#fef08a"/><animate attributeName="opacity" values="0.25;0.95;0.25" dur="4.7s" begin="2.1s" repeatCount="indefinite"/></g>
-    <g><rect x="687" y="10" width="2" height="6" fill="#86efac"/><rect x="685" y="12" width="6" height="2" fill="#86efac"/><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="0.5s" repeatCount="indefinite"/></g>
+    <g><rect x="687" y="10" width="2" height="6" fill="#fde047"/><rect x="685" y="12" width="6" height="2" fill="#fde047"/><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="0.5s" repeatCount="indefinite"/></g>
   </g>
 
-  <!-- Pixel Corner L-Brackets -->
+  <!-- Pixel Corner L-Brackets + Warm Golden Corner Beads -->
   <g fill="#4ade80" opacity="0.75" shape-rendering="crispEdges">
     <rect x="8" y="12" width="3" height="10"/><rect x="12" y="8" width="10" height="3"/>
     <rect x="889" y="12" width="3" height="10"/><rect x="878" y="8" width="10" height="3"/>
     <rect x="8" y="310" width="3" height="10"/><rect x="12" y="321" width="10" height="3"/>
     <rect x="889" y="310" width="3" height="10"/><rect x="878" y="321" width="10" height="3"/>
   </g>
+  <g fill="#fbbf24" filter="url(#fireflyGlow)" shape-rendering="crispEdges">
+    <rect x="13" y="13" width="3" height="3"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.6s" begin="0.0s" repeatCount="indefinite"/></rect>
+    <rect x="884" y="13" width="3" height="3"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.6s" begin="0.65s" repeatCount="indefinite"/></rect>
+    <rect x="13" y="316" width="3" height="3"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.6s" begin="1.3s" repeatCount="indefinite"/></rect>
+    <rect x="884" y="316" width="3" height="3"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.6s" begin="1.95s" repeatCount="indefinite"/></rect>
+  </g>
 
-  <!-- Gentle Drifting Pixel Fireflies -->
-  <rect x="-2" y="-2" width="4" height="4" fill="#fef08a" filter="url(#fireflyGlow)">
+  <!-- Gentle Drifting Pixel Fireflies (Mint + Warm Gold) -->
+  <rect x="-2" y="-2" width="4" height="4" fill="#fde047" filter="url(#fireflyGlow)">
     <animateMotion dur="11.5s" repeatCount="indefinite"><mpath href="#ffTop"/></animateMotion>
-    <animate attributeName="opacity" values="0.25;0.95;0.35;0.9;0.25" dur="3.8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.3;1;0.4;0.95;0.3" dur="3.6s" repeatCount="indefinite"/>
   </rect>
   <rect x="-2" y="-2" width="4" height="4" fill="#86efac" filter="url(#fireflyGlow)">
     <animateMotion dur="13.5s" repeatCount="indefinite"><mpath href="#ffBot"/></animateMotion>
     <animate attributeName="opacity" values="0.3;0.9;0.25;0.95;0.3" dur="4.2s" repeatCount="indefinite"/>
   </rect>
-  <rect x="-1.5" y="-1.5" width="3" height="3" fill="#7dd3fc" filter="url(#fireflyGlow)">
+  <rect x="-1.5" y="-1.5" width="3" height="3" fill="#fbbf24" filter="url(#fireflyGlow)">
     <animateMotion dur="12.0s" repeatCount="indefinite"><mpath href="#ffMid1"/></animateMotion>
-    <animate attributeName="opacity" values="0.2;0.9;0.25;0.85;0.2" dur="3.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.25;0.95;0.3;0.9;0.25" dur="3.4s" repeatCount="indefinite"/>
   </rect>
-  <rect x="-1.5" y="-1.5" width="3" height="3" fill="#fef08a" filter="url(#fireflyGlow)">
+  <rect x="-1.5" y="-1.5" width="3" height="3" fill="#fde047" filter="url(#fireflyGlow)">
     <animateMotion dur="12.8s" repeatCount="indefinite"><mpath href="#ffMid2"/></animateMotion>
-    <animate attributeName="opacity" values="0.25;0.9;0.2;0.9;0.25" dur="4.0s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.25;0.95;0.25;0.95;0.25" dur="3.8s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="-1.5" y="-1.5" width="3" height="3" fill="#fbbf24" filter="url(#fireflyGlow)">
+    <animateMotion dur="14.0s" repeatCount="indefinite"><mpath href="#ffGold1"/></animateMotion>
+    <animate attributeName="opacity" values="0.25;0.95;0.25;0.9;0.25" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="-2" y="-2" width="4" height="4" fill="#fbbf24" filter="url(#fireflyGlow)">
+    <animateMotion dur="15.0s" repeatCount="indefinite"><mpath href="#ffGold2"/></animateMotion>
+    <animate attributeName="opacity" values="0.3;0.95;0.3;1;0.3" dur="4.0s" repeatCount="indefinite"/>
   </rect>
 
   <!-- Pixel Pond Header -->
@@ -103,8 +124,11 @@
     <text x="28" y="13" font-size="15" font-weight="700" fill="#ecfdf5" letter-spacing="0.2">Tech Stack</text>
     <rect x="116" y="0" width="66" height="17" rx="2" fill="#0e2a33" stroke="#28665b" stroke-width="1" shape-rendering="crispEdges"/>
     <text x="149" y="12" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#86efac">toolkit</text>
+    <rect x="187" y="7" width="3" height="3" fill="#fbbf24" filter="url(#fireflyGlow)" shape-rendering="crispEdges">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="2.4s" repeatCount="indefinite"/>
+    </rect>
 
-    <rect x="706" y="6" width="5" height="5" fill="#4ade80" filter="url(#fireflyGlow)" shape-rendering="crispEdges">
+    <rect x="706" y="6" width="5" height="5" fill="#fbbf24" filter="url(#fireflyGlow)" shape-rendering="crispEdges">
       <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite"/>
     </rect>
     <text x="852" y="12.5" text-anchor="end" class="mono" font-size="10.5" fill="#8fb3aa">21 tools · 3 areas</text>
@@ -116,6 +140,7 @@
     <rect x="6" y="1" width="264" height="2" fill="#2a6b65" opacity="0.5" shape-rendering="crispEdges"/>
     <rect x="6" y="253" width="264" height="2" fill="#051017" opacity="0.55" shape-rendering="crispEdges"/>
     <rect x="14" y="1" width="26" height="2" fill="#4ade80" opacity="0.65" shape-rendering="crispEdges"><animate attributeName="x" values="14;236;14" dur="7.5s" repeatCount="indefinite"/></rect>
+    <rect x="236" y="1" width="18" height="2" fill="#fbbf24" opacity="0.65" shape-rendering="crispEdges"><animate attributeName="x" values="244;14;244" dur="9.2s" repeatCount="indefinite"/></rect>
     <rect x="5" y="5" width="2" height="2" fill="#4ade80" opacity="0.7" shape-rendering="crispEdges"/>
     <rect x="269" y="5" width="2" height="2" fill="#4ade80" opacity="0.7" shape-rendering="crispEdges"/>
 
@@ -241,6 +266,7 @@
     <rect x="6" y="1" width="264" height="2" fill="#2a6b65" opacity="0.5" shape-rendering="crispEdges"/>
     <rect x="6" y="253" width="264" height="2" fill="#051017" opacity="0.55" shape-rendering="crispEdges"/>
     <rect x="236" y="1" width="26" height="2" fill="#38bdf8" opacity="0.65" shape-rendering="crispEdges"><animate attributeName="x" values="236;14;236" dur="7.5s" begin="0.8s" repeatCount="indefinite"/></rect>
+    <rect x="14" y="1" width="18" height="2" fill="#fbbf24" opacity="0.65" shape-rendering="crispEdges"><animate attributeName="x" values="14;244;14" dur="9.2s" begin="0.8s" repeatCount="indefinite"/></rect>
     <rect x="5" y="5" width="2" height="2" fill="#38bdf8" opacity="0.7" shape-rendering="crispEdges"/>
     <rect x="269" y="5" width="2" height="2" fill="#38bdf8" opacity="0.7" shape-rendering="crispEdges"/>
 
@@ -336,9 +362,12 @@
         <rect x="118" y="3" width="6" height="4" fill="#f9a8d4"/>
         <rect x="120" y="1" width="2" height="3" fill="#fdf2f8"/>
       </g>
-      <rect x="192" y="5" width="3" height="3" fill="#fef08a" filter="url(#fireflyGlow)">
+      <rect x="192" y="5" width="3" height="3" fill="#fbbf24" filter="url(#fireflyGlow)">
         <animate attributeName="y" values="6;1;6" dur="3.4s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.25;0.95;0.25" dur="2.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.3;1;0.3" dur="2.6s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="114" y="15" width="12" height="2" fill="#fbbf24" opacity="0.45">
+        <animate attributeName="opacity" values="0.15;0.65;0.15" dur="3.8s" repeatCount="indefinite"/>
       </rect>
     </g>
   </g>
@@ -461,8 +490,8 @@
           <animate attributeName="opacity" values="0.85;0" dur="1.8s" repeatCount="indefinite"/>
         </rect>
       </g>
-      <!-- Swimming Koi Fish #2 (golden) gliding calmly below -->
-      <g shape-rendering="crispEdges">
+      <!-- Swimming Koi Fish #2 (golden) with warm glow & golden bubble -->
+      <g shape-rendering="crispEdges" filter="url(#fireflyGlow)">
         <animateTransform attributeName="transform" type="translate" values="148 42;84 44;148 42" dur="9.2s" repeatCount="indefinite"/>
         <rect x="0" y="2" width="2" height="3" fill="#f8fafc"/>
         <rect x="1" y="2" width="2" height="1" fill="#071722"/>
@@ -471,16 +500,20 @@
         <rect x="11" y="2" width="3" height="3" fill="#fde68a">
           <animate attributeName="y" values="2;1.5;2.5;2" dur="0.8s" repeatCount="indefinite"/>
         </rect>
+        <rect x="-2" y="1" width="2" height="2" fill="#fef08a">
+          <animate attributeName="y" values="1;-5" dur="2.0s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.9;0" dur="2.0s" repeatCount="indefinite"/>
+        </rect>
       </g>
       <!-- Soft dancing fireflies inside mini pond -->
-      <rect x="150" y="14" width="3" height="3" fill="#fef08a" filter="url(#fireflyGlow)">
+      <rect x="150" y="14" width="3" height="3" fill="#fde047" filter="url(#fireflyGlow)">
         <animate attributeName="x" values="150;166;150" dur="5.5s" repeatCount="indefinite"/>
         <animate attributeName="y" values="14;10;14" dur="3.5s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.2;0.95;0.2" dur="2.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.25;1;0.25" dur="2.6s" repeatCount="indefinite"/>
       </rect>
-      <rect x="58" y="18" width="2" height="2" fill="#86efac" filter="url(#fireflyGlow)">
+      <rect x="58" y="18" width="3" height="3" fill="#fbbf24" filter="url(#fireflyGlow)">
         <animate attributeName="y" values="22;12;22" dur="4.2s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.25;0.9;0.25" dur="3.0s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.25;0.95;0.25" dur="2.9s" repeatCount="indefinite"/>
       </rect>
     </g>
   </g>
