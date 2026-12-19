@@ -4,6 +4,10 @@
   </a>
 </p>
 
+<p align="center">
+  <img src="./assets/pixel-pets.svg" alt="Pixel Pets Playground" width="100%" />
+</p>
+
 ## 📊 GitHub Activity
 
 <p align="center">
