@@ -16,8 +16,10 @@
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <path id="ffTop" d="M 210 47 Q 410 39 590 48 T 845 46"/>
-    <path id="ffBot" d="M 790 322 Q 540 317 310 323 T 70 321"/>
+    <path id="ffTop" d="M 190 47 Q 390 38 590 48 T 855 45"/>
+    <path id="ffBot" d="M 820 322 Q 560 316 320 324 T 65 320"/>
+    <path id="ffMid1" d="M 304 90 Q 308 160 302 230 T 306 298"/>
+    <path id="ffMid2" d="M 594 295 Q 589 220 595 150 T 591 82"/>
   </defs>
 
   <style>
@@ -27,22 +29,34 @@
 
   <!-- Cozy Pixel Koi Pond Frame -->
   <path d="M 8.5 0.5 H 891.5 V 4.5 H 895.5 V 8.5 H 899.5 V 323.5 H 895.5 V 327.5 H 891.5 V 331.5 H 8.5 V 327.5 H 4.5 V 323.5 H 0.5 V 8.5 H 4.5 V 4.5 H 8.5 Z" fill="url(#pondBg)" stroke="#24584e" stroke-width="1" shape-rendering="crispEdges"/>
+  <!-- Soft Firefly-Light Perimeter Shimmer -->
+  <path d="M 8.5 0.5 H 891.5 V 4.5 H 895.5 V 8.5 H 899.5 V 323.5 H 895.5 V 327.5 H 891.5 V 331.5 H 8.5 V 327.5 H 4.5 V 323.5 H 0.5 V 8.5 H 4.5 V 4.5 H 8.5 Z" fill="none" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="90 2370" stroke-linecap="square" opacity="0.72" filter="url(#fireflyGlow)">
+    <animate attributeName="stroke-dashoffset" from="0" to="-2460" dur="10.5s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 8.5 0.5 H 891.5 V 4.5 H 895.5 V 8.5 H 899.5 V 323.5 H 895.5 V 327.5 H 891.5 V 331.5 H 8.5 V 327.5 H 4.5 V 323.5 H 0.5 V 8.5 H 4.5 V 4.5 H 8.5 Z" fill="none" stroke="#fef08a" stroke-width="1.2" stroke-dasharray="50 2410" stroke-linecap="square" opacity="0.65">
+    <animate attributeName="stroke-dashoffset" from="-1230" to="-3690" dur="10.5s" repeatCount="indefinite"/>
+  </path>
+
   <g clip-path="url(#outerClip)" shape-rendering="crispEdges">
     <rect x="12" y="1" width="876" height="2" fill="#34d399" opacity="0.32"/>
     <rect x="12" y="329" width="876" height="2" fill="#040d14" opacity="0.65"/>
-    <!-- Subtle pixel pond water ripples -->
-    <rect x="44" y="322" width="28" height="2" fill="#1b4b54" opacity="0.5"/>
-    <rect x="88" y="322" width="12" height="2" fill="#1b4b54" opacity="0.35"/>
-    <rect x="780" y="322" width="34" height="2" fill="#1b4b54" opacity="0.5"/>
-    <rect x="824" y="322" width="14" height="2" fill="#1b4b54" opacity="0.35"/>
+    <!-- Animated pixel pond water ripples -->
+    <g fill="#225f6a" opacity="0.55">
+      <rect x="44" y="322" width="28" height="2"><animate attributeName="x" values="44;62;44" dur="6.0s" repeatCount="indefinite"/></rect>
+      <rect x="88" y="322" width="12" height="2" opacity="0.7"><animate attributeName="x" values="88;74;88" dur="5.2s" repeatCount="indefinite"/></rect>
+      <rect x="780" y="322" width="34" height="2"><animate attributeName="x" values="780;760;780" dur="6.4s" repeatCount="indefinite"/></rect>
+      <rect x="824" y="322" width="14" height="2" opacity="0.7"><animate attributeName="x" values="824;838;824" dur="5.4s" repeatCount="indefinite"/></rect>
+    </g>
     <!-- Twinkling 4-point pixel stars -->
-    <g><rect x="257" y="10" width="2" height="6" fill="#fef08a"/><rect x="255" y="12" width="6" height="2" fill="#fef08a"/><animate attributeName="opacity" values="0.25;0.95;0.25" dur="4.1s" repeatCount="indefinite"/></g>
-    <g><rect x="459" y="8" width="2" height="6" fill="#bae6fd"/><rect x="457" y="10" width="6" height="2" fill="#bae6fd"/><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.7s" begin="1.2s" repeatCount="indefinite"/></g>
-    <g><rect x="647" y="11" width="2" height="6" fill="#86efac"/><rect x="645" y="13" width="6" height="2" fill="#86efac"/><animate attributeName="opacity" values="0.25;0.95;0.25" dur="4.6s" begin="2.1s" repeatCount="indefinite"/></g>
+    <g><rect x="219" y="10" width="2" height="6" fill="#fef08a"/><rect x="217" y="12" width="6" height="2" fill="#fef08a"/><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.6s" repeatCount="indefinite"/></g>
+    <g><rect x="339" y="13" width="2" height="6" fill="#86efac"/><rect x="337" y="15" width="6" height="2" fill="#86efac"/><animate attributeName="opacity" values="0.25;0.95;0.25" dur="4.4s" begin="0.8s" repeatCount="indefinite"/></g>
+    <g><rect x="459" y="8" width="2" height="6" fill="#bae6fd"/><rect x="457" y="10" width="6" height="2" fill="#bae6fd"/><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.3s" begin="1.4s" repeatCount="indefinite"/></g>
+    <g><rect x="579" y="12" width="2" height="6" fill="#fef08a"/><rect x="577" y="14" width="6" height="2" fill="#fef08a"/><animate attributeName="opacity" values="0.25;0.95;0.25" dur="4.7s" begin="2.1s" repeatCount="indefinite"/></g>
+    <g><rect x="687" y="10" width="2" height="6" fill="#86efac"/><rect x="685" y="12" width="6" height="2" fill="#86efac"/><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="0.5s" repeatCount="indefinite"/></g>
   </g>
 
   <!-- Pixel Corner L-Brackets -->
-  <g fill="#4ade80" opacity="0.72" shape-rendering="crispEdges">
+  <g fill="#4ade80" opacity="0.75" shape-rendering="crispEdges">
     <rect x="8" y="12" width="3" height="10"/><rect x="12" y="8" width="10" height="3"/>
     <rect x="889" y="12" width="3" height="10"/><rect x="878" y="8" width="10" height="3"/>
     <rect x="8" y="310" width="3" height="10"/><rect x="12" y="321" width="10" height="3"/>
@@ -50,20 +64,28 @@
   </g>
 
   <!-- Gentle Drifting Pixel Fireflies -->
-  <rect x="-2" y="-2" width="4" height="4" fill="#fef08a" filter="url(#fireflyGlow)" opacity="0.85">
-    <animateMotion dur="14.0s" repeatCount="indefinite"><mpath href="#ffTop"/></animateMotion>
-    <animate attributeName="opacity" values="0.25;0.9;0.35;0.85;0.25" dur="4.6s" repeatCount="indefinite"/>
+  <rect x="-2" y="-2" width="4" height="4" fill="#fef08a" filter="url(#fireflyGlow)">
+    <animateMotion dur="11.5s" repeatCount="indefinite"><mpath href="#ffTop"/></animateMotion>
+    <animate attributeName="opacity" values="0.25;0.95;0.35;0.9;0.25" dur="3.8s" repeatCount="indefinite"/>
   </rect>
-  <rect x="-2" y="-2" width="4" height="4" fill="#86efac" filter="url(#fireflyGlow)" opacity="0.8">
-    <animateMotion dur="15.5s" repeatCount="indefinite"><mpath href="#ffBot"/></animateMotion>
-    <animate attributeName="opacity" values="0.3;0.85;0.25;0.9;0.3" dur="5.0s" repeatCount="indefinite"/>
+  <rect x="-2" y="-2" width="4" height="4" fill="#86efac" filter="url(#fireflyGlow)">
+    <animateMotion dur="13.5s" repeatCount="indefinite"><mpath href="#ffBot"/></animateMotion>
+    <animate attributeName="opacity" values="0.3;0.9;0.25;0.95;0.3" dur="4.2s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="-1.5" y="-1.5" width="3" height="3" fill="#7dd3fc" filter="url(#fireflyGlow)">
+    <animateMotion dur="12.0s" repeatCount="indefinite"><mpath href="#ffMid1"/></animateMotion>
+    <animate attributeName="opacity" values="0.2;0.9;0.25;0.85;0.2" dur="3.6s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="-1.5" y="-1.5" width="3" height="3" fill="#fef08a" filter="url(#fireflyGlow)">
+    <animateMotion dur="12.8s" repeatCount="indefinite"><mpath href="#ffMid2"/></animateMotion>
+    <animate attributeName="opacity" values="0.25;0.9;0.2;0.9;0.25" dur="4.0s" repeatCount="indefinite"/>
   </rect>
 
   <!-- Pixel Pond Header -->
   <g transform="translate(24 18)">
-    <!-- Cute Pixel Lily Pad & Lotus Sprite (2px grid) -->
+    <!-- Bobbing Pixel Lily Pad & Lotus + Fluttering Sparkle -->
     <g shape-rendering="crispEdges">
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 -1.5;0 0" dur="3.8s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -1.5;0 0;0 1;0 0" dur="3.8s" repeatCount="indefinite"/>
       <rect x="2" y="9" width="16" height="5" fill="#15803d"/>
       <rect x="4" y="8" width="12" height="4" fill="#22c55e"/>
       <rect x="14" y="10" width="4" height="2" fill="#071722"/>
@@ -73,12 +95,17 @@
       <rect x="8" y="2" width="4" height="4" fill="#fdf2f8"/>
       <rect x="9" y="5" width="2" height="2" fill="#fef08a"/>
     </g>
+    <rect x="19" y="1" width="2" height="2" fill="#fef08a" shape-rendering="crispEdges">
+      <animate attributeName="x" values="18;22;19;16;18" dur="3.2s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="2;0;3;1;2" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;1;0.4;0.9;0.3" dur="2.6s" repeatCount="indefinite"/>
+    </rect>
     <text x="28" y="13" font-size="15" font-weight="700" fill="#ecfdf5" letter-spacing="0.2">Tech Stack</text>
     <rect x="116" y="0" width="66" height="17" rx="2" fill="#0e2a33" stroke="#28665b" stroke-width="1" shape-rendering="crispEdges"/>
     <text x="149" y="12" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#86efac">toolkit</text>
 
     <rect x="706" y="6" width="5" height="5" fill="#4ade80" filter="url(#fireflyGlow)" shape-rendering="crispEdges">
-      <animate attributeName="opacity" values="0.4;1;0.4" dur="2.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite"/>
     </rect>
     <text x="852" y="12.5" text-anchor="end" class="mono" font-size="10.5" fill="#8fb3aa">21 tools · 3 areas</text>
   </g>
@@ -88,102 +115,123 @@
     <path d="M 6 0 H 270 V 3 H 273 V 6 H 276 V 250 H 273 V 253 H 270 V 256 H 6 V 253 H 3 V 250 H 0 V 6 H 3 V 3 H 6 Z" fill="#0d222d" stroke="#1e4d4b" stroke-width="1" shape-rendering="crispEdges"/>
     <rect x="6" y="1" width="264" height="2" fill="#2a6b65" opacity="0.5" shape-rendering="crispEdges"/>
     <rect x="6" y="253" width="264" height="2" fill="#051017" opacity="0.55" shape-rendering="crispEdges"/>
-    <rect x="5" y="5" width="2" height="2" fill="#4ade80" opacity="0.6" shape-rendering="crispEdges"/>
-    <rect x="269" y="5" width="2" height="2" fill="#4ade80" opacity="0.6" shape-rendering="crispEdges"/>
+    <rect x="14" y="1" width="26" height="2" fill="#4ade80" opacity="0.65" shape-rendering="crispEdges"><animate attributeName="x" values="14;236;14" dur="7.5s" repeatCount="indefinite"/></rect>
+    <rect x="5" y="5" width="2" height="2" fill="#4ade80" opacity="0.7" shape-rendering="crispEdges"/>
+    <rect x="269" y="5" width="2" height="2" fill="#4ade80" opacity="0.7" shape-rendering="crispEdges"/>
 
-    <!-- Pixel Sprout Icon -->
+    <!-- Animated Pixel Sprout Icon -->
     <g transform="translate(14 13)" shape-rendering="crispEdges">
       <rect x="6" y="10" width="4" height="4" fill="#15803d"/>
       <rect x="4" y="12" width="8" height="2" fill="#22c55e"/>
       <rect x="6" y="6" width="2" height="4" fill="#4ade80"/>
-      <rect x="2" y="4" width="4" height="4" fill="#22c55e"/>
-      <rect x="4" y="2" width="4" height="4" fill="#86efac"/>
-      <rect x="8" y="4" width="4" height="4" fill="#4ade80"/>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0.8 -0.6;0 0;-0.6 0;0 0" dur="3.4s" repeatCount="indefinite"/>
+        <rect x="2" y="4" width="4" height="4" fill="#22c55e"/>
+        <rect x="4" y="2" width="4" height="4" fill="#86efac"/>
+        <rect x="8" y="4" width="4" height="4" fill="#4ade80"/>
+      </g>
+      <rect x="12" y="1" width="2" height="2" fill="#fef08a"><animate attributeName="y" values="3;0;3" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;1;0.2" dur="2.8s" repeatCount="indefinite"/></rect>
     </g>
     <text x="36" y="24.5" font-size="12.5" font-weight="700" fill="#ecfdf5">AI &amp; Machine Learning</text>
     <rect x="238" y="12" width="24" height="18" rx="2" fill="#081720" stroke="#28665b" stroke-width="1" shape-rendering="crispEdges"/>
     <text x="250" y="24.5" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#86efac">9</text>
     <line x1="14" y1="40" x2="262" y2="40" stroke="#1b4346" stroke-width="1" stroke-dasharray="4 4"/>
 
-    <!-- 9 AI/ML Pixel Tiles -->
+    <!-- 9 AI/ML Pixel Tiles with cascading glow wave -->
     <g transform="translate(14 52)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#4ade80" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="0.00s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#3572A5" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.18" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#ffdd54">Py</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">Python</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#4ade80" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="0.0s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#4ade80" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="0.00s" repeatCount="indefinite"/></rect>
     </g>
     <g transform="translate(142 52)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#4ade80" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="0.22s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#EE4C2C" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.18" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#ffffff">PT</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">PyTorch</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#4ade80" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="0.25s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#4ade80" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="0.22s" repeatCount="indefinite"/></rect>
     </g>
     <g transform="translate(14 92)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#4ade80" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="0.44s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#FF6F00" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.18" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#ffffff">TF</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">TensorFlow</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#4ade80" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="0.5s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#4ade80" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="0.44s" repeatCount="indefinite"/></rect>
     </g>
     <g transform="translate(142 92)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#4ade80" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="0.66s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#D00000" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.18" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#ffffff">K</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">Keras</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#4ade80" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="0.75s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#4ade80" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="0.66s" repeatCount="indefinite"/></rect>
     </g>
     <g transform="translate(14 132)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#4ade80" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="0.88s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#F7931E" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.22" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#071722">sk</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">scikit-learn</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#4ade80" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="1.0s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#4ade80" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="0.88s" repeatCount="indefinite"/></rect>
     </g>
     <g transform="translate(142 132)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#4ade80" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="1.10s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#4DABCF" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.22" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#071722">Np</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">NumPy</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#4ade80" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="1.25s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#4ade80" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="1.10s" repeatCount="indefinite"/></rect>
     </g>
     <g transform="translate(14 172)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#4ade80" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="1.32s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#1e296b" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.18" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#ecfdf5">Pd</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">Pandas</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#4ade80" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="1.5s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#4ade80" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="1.32s" repeatCount="indefinite"/></rect>
     </g>
     <g transform="translate(142 172)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#4ade80" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="1.54s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#0C55A5" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.18" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#ffffff">Sp</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">SciPy</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#4ade80" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="1.75s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#4ade80" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="1.54s" repeatCount="indefinite"/></rect>
     </g>
     <g transform="translate(14 212)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#4ade80" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="1.76s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#3F4F75" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.18" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#7dd3fc">Pl</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">Plotly</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#4ade80" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="2.0s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#4ade80" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="1.76s" repeatCount="indefinite"/></rect>
     </g>
-    <!-- Cute pixel sprout leaf filling bottom-right slot of Col 1 -->
-    <g transform="translate(192 220)" shape-rendering="crispEdges" opacity="0.75">
-      <rect x="0" y="8" width="22" height="2" fill="#18434a"/>
-      <rect x="6" y="4" width="10" height="4" fill="#15803d"/>
-      <rect x="8" y="2" width="6" height="4" fill="#22c55e"/>
-      <rect x="10" y="0" width="2" height="2" fill="#86efac"/>
+    <!-- Animated pixel sprout & rising dewdrop filling bottom-right slot of Col 1 -->
+    <g transform="translate(190 220)" shape-rendering="crispEdges" opacity="0.85">
+      <rect x="0" y="9" width="24" height="2" fill="#18434a"/>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 0;1 -0.5;0 0;-0.5 0;0 0" dur="3.6s" repeatCount="indefinite"/>
+        <rect x="7" y="5" width="10" height="4" fill="#15803d"/>
+        <rect x="9" y="3" width="6" height="4" fill="#22c55e"/>
+        <rect x="11" y="1" width="2" height="2" fill="#86efac"/>
+      </g>
+      <rect x="17" y="2" width="2" height="2" fill="#fef08a">
+        <animate attributeName="y" values="4;-2;4" dur="3.0s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.2;0.95;0.2" dur="3.0s" repeatCount="indefinite"/>
+      </rect>
     </g>
   </g>
 
@@ -192,17 +240,20 @@
     <path d="M 6 0 H 270 V 3 H 273 V 6 H 276 V 250 H 273 V 253 H 270 V 256 H 6 V 253 H 3 V 250 H 0 V 6 H 3 V 3 H 6 Z" fill="#0d222d" stroke="#1e4d4b" stroke-width="1" shape-rendering="crispEdges"/>
     <rect x="6" y="1" width="264" height="2" fill="#2a6b65" opacity="0.5" shape-rendering="crispEdges"/>
     <rect x="6" y="253" width="264" height="2" fill="#051017" opacity="0.55" shape-rendering="crispEdges"/>
-    <rect x="5" y="5" width="2" height="2" fill="#38bdf8" opacity="0.6" shape-rendering="crispEdges"/>
-    <rect x="269" y="5" width="2" height="2" fill="#38bdf8" opacity="0.6" shape-rendering="crispEdges"/>
+    <rect x="236" y="1" width="26" height="2" fill="#38bdf8" opacity="0.65" shape-rendering="crispEdges"><animate attributeName="x" values="236;14;236" dur="7.5s" begin="0.8s" repeatCount="indefinite"/></rect>
+    <rect x="5" y="5" width="2" height="2" fill="#38bdf8" opacity="0.7" shape-rendering="crispEdges"/>
+    <rect x="269" y="5" width="2" height="2" fill="#38bdf8" opacity="0.7" shape-rendering="crispEdges"/>
 
-    <!-- Pixel Crystal/Scroll Icon -->
+    <!-- Animated Pixel Crystal Icon -->
     <g transform="translate(14 13)" shape-rendering="crispEdges">
+      <animateTransform attributeName="transform" type="translate" values="14 13;14 11.5;14 13" dur="3.4s" repeatCount="indefinite"/>
       <rect x="6" y="2" width="4" height="2" fill="#bae6fd"/>
       <rect x="4" y="4" width="8" height="6" fill="#38bdf8"/>
-      <rect x="6" y="5" width="4" height="4" fill="#7dd3fc"/>
+      <rect x="6" y="5" width="4" height="4" fill="#7dd3fc"><animate attributeName="opacity" values="0.6;1;0.6" dur="2.0s" repeatCount="indefinite"/></rect>
       <rect x="6" y="10" width="4" height="3" fill="#0284c7"/>
       <rect x="2" y="6" width="2" height="3" fill="#0284c7"/>
       <rect x="12" y="6" width="2" height="3" fill="#0284c7"/>
+      <rect x="1" y="1" width="2" height="2" fill="#fef08a"><animate attributeName="opacity" values="0;1;0" dur="2.6s" begin="0.5s" repeatCount="indefinite"/></rect>
     </g>
     <text x="36" y="24.5" font-size="12.5" font-weight="700" fill="#ecfdf5">Languages &amp; Databases</text>
     <rect x="238" y="12" width="24" height="18" rx="2" fill="#081720" stroke="#28665b" stroke-width="1" shape-rendering="crispEdges"/>
@@ -212,70 +263,83 @@
     <!-- 7 Lang/DB Pixel Tiles -->
     <g transform="translate(14 52)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="1.10s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#00599C" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.18" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#ffffff">C</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">C</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#38bdf8" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="0.3s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#38bdf8" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="1.10s" repeatCount="indefinite"/></rect>
     </g>
     <g transform="translate(142 52)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="1.32s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#00599C" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.18" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#ffffff">C+</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">C++</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#38bdf8" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="0.55s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#38bdf8" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="1.32s" repeatCount="indefinite"/></rect>
     </g>
     <g transform="translate(14 92)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="1.54s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#ED8B00" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.18" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#ffffff">Jv</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">Java</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#38bdf8" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="0.8s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#38bdf8" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="1.54s" repeatCount="indefinite"/></rect>
     </g>
     <g transform="translate(142 92)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="1.76s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#F7DF1E" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.25" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#071722">JS</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">JavaScript</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#38bdf8" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="1.05s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#38bdf8" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="1.76s" repeatCount="indefinite"/></rect>
     </g>
     <g transform="translate(14 132)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="1.98s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#3178C6" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.18" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#ffffff">TS</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">TypeScript</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#38bdf8" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="1.3s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#38bdf8" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="1.98s" repeatCount="indefinite"/></rect>
     </g>
     <g transform="translate(142 132)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="2.20s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#4479A1" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.18" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#ffffff">My</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">MySQL</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#38bdf8" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="1.55s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#38bdf8" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="2.20s" repeatCount="indefinite"/></rect>
     </g>
     <g transform="translate(14 172)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="2.42s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#336791" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.18" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#ffffff">Pg</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">PostgreSQL</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#38bdf8" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="1.8s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#38bdf8" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="2.42s" repeatCount="indefinite"/></rect>
     </g>
-    <!-- Cozy pixel pond water ripple & floating lotus bud in lower Col 2 -->
-    <g transform="translate(16 218)" shape-rendering="crispEdges" opacity="0.82">
-      <rect x="14" y="12" width="44" height="2" fill="#18434a"/>
-      <rect x="66" y="12" width="16" height="2" fill="#18434a" opacity="0.6"/>
-      <rect x="174" y="12" width="52" height="2" fill="#18434a"/>
-      <rect x="108" y="8" width="24" height="6" fill="#15803d"/>
-      <rect x="110" y="6" width="20" height="4" fill="#22c55e"/>
-      <rect x="118" y="3" width="6" height="4" fill="#f9a8d4"/>
-      <rect x="120" y="1" width="2" height="3" fill="#fdf2f8"/>
-      <rect x="192" y="5" width="3" height="3" fill="#fef08a"><animate attributeName="opacity" values="0.3;0.95;0.3" dur="3.4s" repeatCount="indefinite"/></rect>
+    <!-- Animated pixel pond water ripples & bobbing lotus bud in lower Col 2 -->
+    <g transform="translate(16 218)" shape-rendering="crispEdges" opacity="0.88">
+      <rect x="14" y="12" width="44" height="2" fill="#1d525b"><animate attributeName="x" values="14;32;14" dur="5.6s" repeatCount="indefinite"/></rect>
+      <rect x="66" y="12" width="16" height="2" fill="#1d525b" opacity="0.6"><animate attributeName="x" values="66;50;66" dur="4.8s" repeatCount="indefinite"/></rect>
+      <rect x="174" y="12" width="52" height="2" fill="#1d525b"><animate attributeName="x" values="174;156;174" dur="6.2s" repeatCount="indefinite"/></rect>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="3.6s" repeatCount="indefinite"/>
+        <rect x="108" y="8" width="24" height="6" fill="#15803d"/>
+        <rect x="110" y="6" width="20" height="4" fill="#22c55e"/>
+        <rect x="118" y="3" width="6" height="4" fill="#f9a8d4"/>
+        <rect x="120" y="1" width="2" height="3" fill="#fdf2f8"/>
+      </g>
+      <rect x="192" y="5" width="3" height="3" fill="#fef08a" filter="url(#fireflyGlow)">
+        <animate attributeName="y" values="6;1;6" dur="3.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.25;0.95;0.25" dur="2.8s" repeatCount="indefinite"/>
+      </rect>
     </g>
   </g>
 
@@ -284,16 +348,17 @@
     <path d="M 6 0 H 270 V 3 H 273 V 6 H 276 V 250 H 273 V 253 H 270 V 256 H 6 V 253 H 3 V 250 H 0 V 6 H 3 V 3 H 6 Z" fill="#0d222d" stroke="#1e4d4b" stroke-width="1" shape-rendering="crispEdges"/>
     <rect x="6" y="1" width="264" height="2" fill="#2a6b65" opacity="0.5" shape-rendering="crispEdges"/>
     <rect x="6" y="253" width="264" height="2" fill="#051017" opacity="0.55" shape-rendering="crispEdges"/>
-    <rect x="5" y="5" width="2" height="2" fill="#fbbf24" opacity="0.6" shape-rendering="crispEdges"/>
-    <rect x="269" y="5" width="2" height="2" fill="#fbbf24" opacity="0.6" shape-rendering="crispEdges"/>
+    <rect x="120" y="1" width="26" height="2" fill="#fbbf24" opacity="0.65" shape-rendering="crispEdges"><animate attributeName="x" values="14;236;14" dur="7.5s" begin="1.6s" repeatCount="indefinite"/></rect>
+    <rect x="5" y="5" width="2" height="2" fill="#fbbf24" opacity="0.7" shape-rendering="crispEdges"/>
+    <rect x="269" y="5" width="2" height="2" fill="#fbbf24" opacity="0.7" shape-rendering="crispEdges"/>
 
-    <!-- Pixel Lantern Icon -->
+    <!-- Animated Pixel Lantern Icon -->
     <g transform="translate(14 13)" shape-rendering="crispEdges">
       <rect x="6" y="1" width="4" height="2" fill="#8fb3aa"/>
       <rect x="4" y="3" width="8" height="2" fill="#fb923c"/>
       <rect x="3" y="5" width="10" height="7" fill="#fbbf24"/>
-      <rect x="5" y="6" width="6" height="5" fill="#fef08a"/>
-      <rect x="7" y="7" width="2" height="3" fill="#ffffff"/>
+      <rect x="5" y="6" width="6" height="5" fill="#fef08a"><animate attributeName="opacity" values="0.72;1;0.65;1;0.72" dur="1.6s" repeatCount="indefinite"/></rect>
+      <rect x="7" y="7" width="2" height="3" fill="#ffffff"><animate attributeName="height" values="3;2;4;3" dur="1.2s" repeatCount="indefinite"/><animate attributeName="y" values="7;8;6;7" dur="1.2s" repeatCount="indefinite"/></rect>
       <rect x="4" y="12" width="8" height="2" fill="#ea580c"/>
     </g>
     <text x="36" y="24.5" font-size="12.5" font-weight="700" fill="#ecfdf5">Infra &amp; Workflow</text>
@@ -304,80 +369,118 @@
     <!-- 5 Infra/Workflow Pixel Tiles -->
     <g transform="translate(14 52)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#fbbf24" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="2.64s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#0DB7ED" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.22" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#071722">Dk</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">Docker</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#fbbf24" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="0.4s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#fbbf24" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="2.64s" repeatCount="indefinite"/></rect>
     </g>
     <g transform="translate(142 52)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#fbbf24" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="2.86s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#F05032" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.18" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#ffffff">Gt</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">Git</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#fbbf24" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="0.7s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#fbbf24" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="2.86s" repeatCount="indefinite"/></rect>
     </g>
     <g transform="translate(14 92)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#fbbf24" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="3.08s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#1e2d38" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.18" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#ecfdf5">N</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">Notion</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#fbbf24" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="1.0s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#fbbf24" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="3.08s" repeatCount="indefinite"/></rect>
     </g>
     <g transform="translate(142 92)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#fbbf24" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="3.30s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#026AA7" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.18" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#ffffff">Tr</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">Trello</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#fbbf24" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="1.3s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#fbbf24" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="3.30s" repeatCount="indefinite"/></rect>
     </g>
     <g transform="translate(14 132)">
       <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="#091822" stroke="#1c424d" stroke-width="1" shape-rendering="crispEdges"/>
+      <path d="M 4 0 H 116 V 2 H 118 V 4 H 120 V 28 H 118 V 30 H 116 V 32 H 4 V 30 H 2 V 28 H 0 V 4 H 2 V 2 H 4 Z" fill="none" stroke="#fbbf24" stroke-width="1" opacity="0" shape-rendering="crispEdges"><animate attributeName="opacity" values="0;0.7;0;0" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="3.52s" repeatCount="indefinite"/></path>
       <rect x="4" y="1" width="112" height="1" fill="#285d6b" opacity="0.6" shape-rendering="crispEdges"/>
       <rect x="7" y="6" width="20" height="20" rx="2" fill="#0052CC" shape-rendering="crispEdges"/><rect x="7" y="6" width="20" height="2" fill="#ffffff" opacity="0.18" shape-rendering="crispEdges"/>
       <text x="17" y="19.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#ffffff">Jr</text>
       <text x="34" y="20" font-size="11.5" font-weight="600" fill="#ecfdf5">Jira</text>
-      <rect x="110" y="14.5" width="3" height="3" fill="#fbbf24" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" begin="1.6s" repeatCount="indefinite"/></rect>
+      <rect x="110" y="14.5" width="3" height="3" fill="#fbbf24" shape-rendering="crispEdges"><animate attributeName="opacity" values="0.25;1;0.25;0.25" keyTimes="0;0.14;0.34;1" dur="5.0s" begin="3.52s" repeatCount="indefinite"/></rect>
     </g>
 
-    <!-- Mini Pixel Koi Pond Diorama in lower Col 3 -->
+    <!-- Lively Mini Pixel Koi Pond Diorama in lower Col 3 -->
     <g transform="translate(14 178)">
       <path d="M 4 0 H 244 V 2 H 246 V 4 H 248 V 60 H 246 V 62 H 244 V 64 H 4 V 62 H 2 V 60 H 0 V 4 H 2 V 2 H 4 Z" fill="#071822" stroke="#18434a" stroke-width="1" shape-rendering="crispEdges"/>
-      <!-- Water shimmer lines -->
-      <g shape-rendering="crispEdges" fill="#18434a">
-        <rect x="14" y="16" width="28" height="2" opacity="0.6"/>
-        <rect x="196" y="48" width="34" height="2" opacity="0.6"/>
-        <rect x="74" y="52" width="22" height="2" opacity="0.45"/>
+      <!-- Animated Water shimmer lines -->
+      <g shape-rendering="crispEdges" fill="#1e5560">
+        <rect x="14" y="16" width="28" height="2" opacity="0.65"><animate attributeName="x" values="14;26;14" dur="5.4s" repeatCount="indefinite"/></rect>
+        <rect x="196" y="48" width="34" height="2" opacity="0.65"><animate attributeName="x" values="196;178;196" dur="6.0s" repeatCount="indefinite"/></rect>
+        <rect x="74" y="52" width="22" height="2" opacity="0.5"><animate attributeName="x" values="74;92;74" dur="4.8s" repeatCount="indefinite"/></rect>
       </g>
-      <!-- Lily pads + tiny white flower -->
+      <!-- Expanding pixel water ripple around left lily pad -->
+      <rect x="14" y="31" width="30" height="14" fill="none" stroke="#225f6a" stroke-width="1" shape-rendering="crispEdges">
+        <animate attributeName="opacity" values="0.65;0" dur="3.4s" repeatCount="indefinite"/>
+        <animate attributeName="x" values="18;10" dur="3.4s" repeatCount="indefinite"/>
+        <animate attributeName="width" values="22;38" dur="3.4s" repeatCount="indefinite"/>
+      </rect>
+      <!-- Bobbing Lily pads + tiny white flower -->
       <g shape-rendering="crispEdges">
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 -1;0 0" dur="4.0s" repeatCount="indefinite"/>
         <rect x="18" y="34" width="22" height="8" fill="#15803d"/>
         <rect x="20" y="32" width="18" height="6" fill="#22c55e"/>
-        <rect x="32" y="35" width="6" height="2" fill="#071822"/>
+        <rect x="32" y="35" width="6" height="2" fill="#071722"/>
         <rect x="24" y="29" width="6" height="4" fill="#fdf2f8"/>
         <rect x="26" y="30" width="2" height="2" fill="#fef08a"/>
-
+      </g>
+      <g shape-rendering="crispEdges">
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 1;0 0" dur="4.4s" repeatCount="indefinite"/>
         <rect x="196" y="16" width="24" height="8" fill="#15803d"/>
         <rect x="198" y="14" width="20" height="6" fill="#22c55e"/>
-        <rect x="198" y="17" width="5" height="2" fill="#071822"/>
+        <rect x="198" y="17" width="5" height="2" fill="#071722"/>
         <rect x="210" y="12" width="6" height="3" fill="#86efac" opacity="0.7"/>
       </g>
-      <!-- Swimming mini pixel Koi fish -->
+      <!-- Swimming Koi Fish #1 (orange-white) with wagging tail & bubble -->
       <g shape-rendering="crispEdges">
-        <animateTransform attributeName="transform" type="translate" values="88 26;134 24;88 26" dur="7.5s" repeatCount="indefinite"/>
-        <rect x="0" y="3" width="3" height="4" fill="#fdba74"/>
+        <animateTransform attributeName="transform" type="translate" values="72 24;142 20;72 24" dur="8.0s" repeatCount="indefinite"/>
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;-1.5 0.6;0 0;-1.5 -0.6;0 0" dur="0.85s" repeatCount="indefinite"/>
+          <rect x="0" y="3" width="3" height="4" fill="#fdba74"/>
+        </g>
         <rect x="3" y="2" width="10" height="6" fill="#fb923c"/>
         <rect x="6" y="3" width="3" height="4" fill="#f8fafc"/>
         <rect x="10" y="2" width="3" height="3" fill="#ef4444"/>
         <rect x="13" y="3" width="3" height="4" fill="#f8fafc"/>
         <rect x="14" y="4" width="2" height="1" fill="#071722"/>
+        <rect x="17" y="2" width="2" height="2" fill="#bae6fd">
+          <animate attributeName="y" values="3;-3" dur="1.8s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.85;0" dur="1.8s" repeatCount="indefinite"/>
+        </rect>
       </g>
-      <!-- Soft drifting firefly inside mini pond -->
+      <!-- Swimming Koi Fish #2 (golden) gliding calmly below -->
+      <g shape-rendering="crispEdges">
+        <animateTransform attributeName="transform" type="translate" values="148 42;84 44;148 42" dur="9.2s" repeatCount="indefinite"/>
+        <rect x="0" y="2" width="2" height="3" fill="#f8fafc"/>
+        <rect x="1" y="2" width="2" height="1" fill="#071722"/>
+        <rect x="2" y="1" width="9" height="5" fill="#fbbf24"/>
+        <rect x="6" y="2" width="3" height="3" fill="#f59e0b"/>
+        <rect x="11" y="2" width="3" height="3" fill="#fde68a">
+          <animate attributeName="y" values="2;1.5;2.5;2" dur="0.8s" repeatCount="indefinite"/>
+        </rect>
+      </g>
+      <!-- Soft dancing fireflies inside mini pond -->
       <rect x="150" y="14" width="3" height="3" fill="#fef08a" filter="url(#fireflyGlow)">
-        <animate attributeName="opacity" values="0.2;0.95;0.2" dur="3.2s" repeatCount="indefinite"/>
+        <animate attributeName="x" values="150;166;150" dur="5.5s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="14;10;14" dur="3.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.2;0.95;0.2" dur="2.8s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="58" y="18" width="2" height="2" fill="#86efac" filter="url(#fireflyGlow)">
+        <animate attributeName="y" values="22;12;22" dur="4.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.25;0.9;0.25" dur="3.0s" repeatCount="indefinite"/>
       </rect>
     </g>
   </g>
