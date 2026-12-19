@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/pixel-pets.svg" alt="Pixel Pets Playground" width="100%" />
+  <img src="./assets/pixel-ecosystem.svg" alt="Pixel Ecosystem Meadow" width="100%" />
 </p>
 
 ## 📊 GitHub Activity
