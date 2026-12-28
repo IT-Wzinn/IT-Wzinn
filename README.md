@@ -1,56 +1,93 @@
 <p align="center">
-  <a href="https://profilyze.vercel.app/?u=2hjaito&c=nZJLb6MwFIX_SnS6dRHmFfBuVEVtpFHmIXU2oy4cMMENxQx20qAo_31kB0iqaWdRFlzJuj7n87n3iD0YJdhp0YEhqJ65NAoE6w3YEVvZFGBoO6GFAUHDXwQYtkp-V00BgvIAFvsEZW-rl5wIKrDAHhXyBcwn6Nxf1Brs9xHS6jkZggPYbZAGHiXowaI48zICDZZEBKZvrZMRB-vrCsPXx9mPx293s1_L1YM1V409lY0RHQhewVLfJ8hVrexjbkr3gcB6-ycyuHeqHt0pDb3IucdJ4KXOPfjI_ctytljdL1eLxc_l6v5d_-SNfxqKdUlHf49OBEbk1ZmAUn8kuKVB6sUOgUb-xCBz1YCcCwNnz3zPMSnpraxrPWgFsTc_R5lQK6rBwohAWfP0jaAeFO1MsNe5KmwibW8qZ9YqbTad0H9qPBFseAtGL_lp0wm-HRKc-8P44iwZxhdc4LXhNkBXri4Ojynr8x7UfC1qMBS8n009_4Y7f3-4PM-Fa70pyyyJ_Es4eyle9TjpeeiFDjQJqJf8H3S8OIW-kabara9Qx45PUA5bMVHmqjGdXI-gUWbpLGcUD-vwIefV1RE1N3IvTX-FOjTtjDzP_RPIYVaEcYjT0-kv">
-    <img src="./assets/banner.svg" alt="LU QUOC VINH banner" width="100%" />
-  </a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg">
+  <img src="./profile/cards/header-light.svg" alt="WZINN — AI Engineer building intelligent systems &amp; sleek web products, Ho Chi Minh City, Vietnam" width="100%">
+</picture>
 </p>
 
 <p align="center">
-  <img src="./assets/pixel-ecosystem.svg" alt="Pixel Ecosystem Meadow" width="100%" />
-</p>
-
-## 📊 GitHub Activity
-
-<p align="center">
-  <img src="./assets/github-activity.svg" alt="IT-Wzinn GitHub Activity &amp; Engineering Metrics" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg">
+  <img src="./profile/cards/about-light.svg" alt="About — git log timeline" width="100%">
+</picture>
 </p>
 
 <p align="center">
-  <img src="./assets/contrib-snake.gif" alt="IT-Wzinn Contribution Snake" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg">
+  <img src="./profile/cards/stack-light.svg" alt="Tech Stack — 16 tools" width="100%">
+</picture>
 </p>
 
 <p align="center">
-  <img src="./assets/divider.svg" alt="" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg">
+  <img src="./profile/cards/stats-light.svg" alt="GitHub Stats — stacked block towers" width="49%">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg">
+  <img src="./profile/cards/languages-light.svg" alt="Languages — 10x10 share grid" width="49%">
+</picture>
 </p>
 
-## 💻 Tech Stack
-
 <p align="center">
-  <img src="./assets/tech-stack.svg" alt="IT-Wzinn Core Tech Stack &amp; Engineering Toolkit" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg">
+  <img src="./profile/cards/streak-light.svg" alt="Contribution Streak — full year graph" width="100%">
+</picture>
 </p>
 
 <p align="center">
-  <img src="./assets/divider.svg" alt="" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/projects-heading-dark.svg">
+  <img src="./profile/cards/projects-heading-light.svg" alt="Selected Projects" width="100%">
+</picture>
 </p>
 
-## 📌 Pinned Repositories
-
-<!-- PINNED_REPOS:START -->
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <a href="https://github.com/IT-Wzinn/Gather-Space">
-        <img src="./assets/pins/Gather-Space.svg" alt="Gather-Space" width="100%" />
-      </a>
-    </td>
-    <td width="50%" align="center">
-      <a href="https://github.com/IT-Wzinn/Vending-Machine-Prototype">
-        <img src="./assets/pins/Vending-Machine-Prototype.svg" alt="Vending-Machine-Prototype" width="100%" />
-      </a>
-    </td>
-  </tr>
-</table>
-<!-- PINNED_REPOS:END -->
+<p align="center">
+  <a href="https://github.com/IT-Wzinn/Gather-Space"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-1-dark.svg">
+    <img src="./profile/cards/project-1-light.svg" alt="Gather-Space — Gather Town prototype built for interactive virtual spaces." width="49%">
+  </picture></a>
+  <a href="https://github.com/IT-Wzinn/Vending-Machine-Prototype"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-2-dark.svg">
+    <img src="./profile/cards/project-2-light.svg" alt="Vending-Machine-Prototype — Modular vending machine simulation and workflow prototype." width="49%">
+  </picture></a>
+</p>
 
 <p align="center">
-  <img src="./assets/footer-wave.gif" alt="Lu Quoc Vinh — AI Engineer" width="100%" />
+  <a href="https://github.com/IT-Wzinn"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg">
+    <img src="./profile/cards/project-3-light.svg" alt="neural-pipeline-lab — Sample slot — auto-replaced with your real pinned or top repo once fetched." width="49%">
+  </picture></a>
+  <a href="https://github.com/IT-Wzinn"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-4-dark.svg">
+    <img src="./profile/cards/project-4-light.svg" alt="agent-workspace-kit — Sample slot — auto-replaced with your real pinned or top repo once fetched." width="49%">
+  </picture></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/IT-Wzinn"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-1-dark.svg">
+    <img src="./profile/cards/link-1-light.svg" alt="GitHub (@IT-Wzinn)" width="23%">
+  </picture></a>
+  <a href="https://www.linkedin.com/in/lu-quoc-vinh-25271b353/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-2-dark.svg">
+    <img src="./profile/cards/link-2-light.svg" alt="LinkedIn (lu-quoc-vinh)" width="23%">
+  </picture></a>
+  <a href="mailto:vinh762873@gmail.com"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-3-dark.svg">
+    <img src="./profile/cards/link-3-light.svg" alt="Email (vinh762873@gmail.com)" width="23%">
+  </picture></a>
+  <a href="https://myportfolio.vercel.app"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-4-dark.svg">
+    <img src="./profile/cards/link-4-light.svg" alt="Portfolio (myportfolio.vercel.app)" width="23%">
+  </picture></a>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/footer-dark.svg">
+  <img src="./profile/cards/footer-light.svg" alt="git push origin main — Everything up-to-date" width="100%">
+</picture>
 </p>

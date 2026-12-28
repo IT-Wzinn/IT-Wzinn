@@ -1,0 +1,135 @@
+{
+  "username": "IT-Wzinn",
+  "displayName": "WZINN",
+  "fullName": "Lu Quoc Vinh",
+  "role": "AI Engineer building intelligent systems & sleek web products",
+  "location": "Ho Chi Minh City, Vietnam",
+  "avatar": {
+    "path": "profile/avatar.jpg",
+    "gridSize": 40,
+    "crop": {
+      "left": 0.24,
+      "top": 0.14,
+      "width": 0.60,
+      "height": 0.44
+    },
+    "backgroundThreshold": 0.14
+  },
+  "commits": [
+    {
+      "message": "feat: rebuild github profile as animated amber svg cards",
+      "date": "today",
+      "ref": "HEAD -> main"
+    },
+    {
+      "message": "chore: deep dive into llm agents & deep learning pipelines",
+      "date": "this week"
+    },
+    {
+      "message": "ship: gather-space & vending-machine prototypes",
+      "date": "last month"
+    },
+    {
+      "message": "init: started coding & ai engineering journey",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "Python", "slug": "python" },
+    { "name": "PyTorch", "slug": "pytorch" },
+    { "name": "TensorFlow", "slug": "tensorflow" },
+    { "name": "Keras", "slug": "keras" },
+    { "name": "scikit-learn", "slug": "scikitlearn" },
+    { "name": "NumPy", "slug": "numpy" },
+    { "name": "Pandas", "slug": "pandas" },
+    { "name": "SciPy", "slug": "scipy" },
+    { "name": "TypeScript", "slug": "typescript" },
+    { "name": "JavaScript", "slug": "javascript" },
+    { "name": "Java", "slug": "openjdk" },
+    { "name": "C++", "slug": "cplusplus" },
+    { "name": "PostgreSQL", "slug": "postgresql" },
+    { "name": "MySQL", "slug": "mysql" },
+    { "name": "Docker", "slug": "docker" },
+    { "name": "Git", "slug": "git" }
+  ],
+  "projects": {
+    "maxCards": 4,
+    "seeded": [
+      {
+        "name": "Gather-Space",
+        "url": "https://github.com/IT-Wzinn/Gather-Space",
+        "description": "Gather Town prototype built for interactive virtual spaces.",
+        "language": "JavaScript",
+        "tags": ["realtime", "canvas", "web"]
+      },
+      {
+        "name": "Vending-Machine-Prototype",
+        "url": "https://github.com/IT-Wzinn/Vending-Machine-Prototype",
+        "description": "Modular vending machine simulation and workflow prototype.",
+        "language": "Java",
+        "tags": ["oop", "java", "prototype"]
+      }
+    ]
+  },
+  "links": [
+    {
+      "label": "GitHub",
+      "handle": "@IT-Wzinn",
+      "url": "https://github.com/IT-Wzinn",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "lu-quoc-vinh",
+      "url": "https://www.linkedin.com/in/lu-quoc-vinh-25271b353/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "handle": "vinh762873@gmail.com",
+      "url": "mailto:vinh762873@gmail.com",
+      "icon": "gmail"
+    },
+    {
+      "label": "Portfolio",
+      "handle": "myportfolio.vercel.app",
+      "url": "https://myportfolio.vercel.app",
+      "icon": "globe"
+    }
+  ],
+  "palette": {
+    "light": {
+      "card": "#FCF8F2",
+      "surface": "#F6EFE4",
+      "border": "#E8DCC8",
+      "text": "#1F1810",
+      "muted": "#756450",
+      "shimmer": "#FFF7DE",
+      "accent": "#D97706",
+      "squares": ["#F1E8DA", "#F8DCA8", "#F0B04C", "#D97706", "#92400E"],
+      "portrait": ["#F5EDE1", "#FBE4B4", "#F5C76B", "#E89B25", "#C97009", "#8C4706", "#4A2304"],
+      "badgeBg": "#F5E6CC",
+      "badgeText": "#92400E"
+    },
+    "dark": {
+      "card": "#12100D",
+      "surface": "#191510",
+      "border": "#2B241B",
+      "text": "#FAF4EA",
+      "muted": "#A89882",
+      "shimmer": "#FFF3C4",
+      "accent": "#E08B12",
+      "squares": ["#1E1A14", "#4A2F0B", "#9A5B0A", "#E08B12", "#FFC857"],
+      "portrait": ["#1B1712", "#35230C", "#633C0B", "#9C5C0A", "#D1820E", "#F4B038", "#FFE29A"],
+      "badgeBg": "#2A1E0E",
+      "badgeText": "#FFC857"
+    }
+  },
+  "animation": {
+    "durationSeconds": 12,
+    "buildSeconds": 2.5,
+    "holdSeconds": 8.0,
+    "clearSeconds": 1.5,
+    "squareRadius": 3
+  }
+}
