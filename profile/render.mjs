@@ -691,8 +691,8 @@ function renderCornerPixels(width, height, p) {
 
 function renderCardLabel(x, y, label, p) {
   return `<g transform="translate(${fmt(x)} ${fmt(y)})">
-    <rect x="0" y="2" width="10" height="10" rx="2.5" fill="${p.accent}"/>
-    <text x="18" y="11" font-size="12" font-weight="700" letter-spacing="1.6" fill="${p.muted}">${esc(label)}</text>
+    <rect x="0" y="2" width="11" height="11" rx="2.8" fill="${p.accent}"/>
+    <text x="20" y="12" font-size="13.5" font-weight="700" letter-spacing="1.6" fill="${p.muted}">${esc(label)}</text>
   </g>`;
 }
 
@@ -908,9 +908,9 @@ async function renderHeaderCard(config, avatar, theme, embedder) {
       <rect class="scan-beam" x="${pOriginX}" y="${pOriginY}" width="${fmt(pTotal)}" height="28" fill="url(#scan-grad)" opacity="0"/>
     </g>
 
-    <g transform="translate(${gOriginX} 56)">
-      <rect x="0" y="2" width="10" height="10" rx="2.5" fill="${p.squares[4]}" class="cursor-sq"/>
-      <text x="18" y="11" font-size="12" font-weight="700" letter-spacing="1.8" fill="${p.muted}">${esc(topTag)}</text>
+    <g transform="translate(${gOriginX} 54)">
+      <rect x="0" y="2" width="11" height="11" rx="2.8" fill="${p.squares[4]}" class="cursor-sq"/>
+      <text x="20" y="12" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="${p.muted}">${esc(topTag)}</text>
     </g>
 
     <rect x="${gOriginX - 10}" y="${gOriginY - 10}" width="${fmt(gWidth + 20)}" height="${fmt(gHeight + 20)}" rx="12" fill="${p.surface}" stroke="${p.border}" stroke-width="1"/>
@@ -920,12 +920,12 @@ async function renderHeaderCard(config, avatar, theme, embedder) {
       <rect class="shimmer-rect" x="${gOriginX - 100}" y="${gOriginY - 10}" width="180" height="${fmt(gHeight + 20)}" fill="url(#shimmer-grad)" opacity="0"/>
     </g>
 
-    <text x="${gOriginX}" y="${gOriginY + gHeight + 52}" font-size="18.5" font-weight="700" fill="${p.text}" class="anim-fade">${esc(role)}</text>
+    <text x="${gOriginX}" y="${gOriginY + gHeight + 54}" font-size="21" font-weight="700" fill="${p.text}" class="anim-fade">${esc(role)}</text>
 
-    <g transform="translate(${gOriginX} ${gOriginY + gHeight + 70})" class="anim-fade">
-      ${getIconMarkup('pin', 16, 0, 2, p.accent)}
-      <text x="24" y="15" font-size="14" font-weight="400" fill="${p.muted}">${esc(location)}</text>
-      <rect x="${24 + Math.round(location.length * 8.35) - 10}" y="4" width="8" height="12" rx="1.8" fill="${p.accent}" class="cursor-sq"/>
+    <g transform="translate(${gOriginX} ${gOriginY + gHeight + 74})" class="anim-fade">
+      ${getIconMarkup('pin', 18, 0, 1, p.accent)}
+      <text x="26" y="16" font-size="16" font-weight="400" fill="${p.muted}">${esc(location)}</text>
+      <rect x="${26 + Math.round(location.length * 9.5) - 10}" y="3.5" width="8" height="14" rx="1.8" fill="${p.accent}" class="cursor-sq"/>
     </g>
   `;
 
@@ -966,20 +966,20 @@ async function renderAboutCard(config, theme, embedder) {
     textParts.push(hash, c.message, c.date, refText);
 
     const nodeFill = isHead ? p.squares[4] : p.squares[3 - Math.min(2, idx)];
-    const refBadgeX = 160 + Math.round(c.message.length * 8.9) + 12;
-    const refBadgeW = Math.round(refText.length * 6.9) + 18;
+    const refBadgeX = 168 + Math.round(c.message.length * 10.2) + 12;
+    const refBadgeW = Math.round(refText.length * 7.5) + 20;
 
     rows.push(`<g class="anim-fade" style="animation-delay:${delay}s">
       ${isHead ? `<rect x="${railX - 10}" y="${y - 10}" width="20" height="20" rx="5" fill="none" stroke="${p.accent}" stroke-width="1.6" class="halo-ring" opacity="0"/>
       <rect x="${railX - 10}" y="${y - 10}" width="20" height="20" rx="5" fill="${p.accent}" opacity="0.22"/>` : ''}
       <rect x="${railX - 6}" y="${y - 6}" width="12" height="12" rx="3" fill="${nodeFill}" stroke="${p.card}" stroke-width="2" class="sq anim-pop" style="animation-delay:${delay}s"/>
-      <text x="86" y="${y + 5}" font-size="14" font-weight="700" fill="${p.accent}">${hash}</text>
-      <text x="160" y="${y + 5}" font-size="14.8" font-weight="${isHead ? '700' : '400'}" fill="${p.text}">${esc(c.message)}</text>
+      <text x="86" y="${y + 6}" font-size="16" font-weight="700" fill="${p.accent}">${hash}</text>
+      <text x="168" y="${y + 6}" font-size="17" font-weight="${isHead ? '700' : '400'}" fill="${p.text}">${esc(c.message)}</text>
       ${refText ? `<g transform="translate(${fmt(refBadgeX)} ${y - 12})" class="glow-pulse">
-        <rect width="${fmt(refBadgeW)}" height="23" rx="6" fill="${p.badgeBg}" stroke="${p.accent}" stroke-opacity="0.45" stroke-width="1"/>
-        <text x="9" y="15.5" font-size="11.5" font-weight="700" fill="${p.badgeText}">${esc(refText)}</text>
+        <rect width="${fmt(refBadgeW)}" height="25" rx="6" fill="${p.badgeBg}" stroke="${p.accent}" stroke-opacity="0.45" stroke-width="1"/>
+        <text x="10" y="17" font-size="12.5" font-weight="700" fill="${p.badgeText}">${esc(refText)}</text>
       </g>` : ''}
-      <text x="${W - 44}" y="${y + 5}" text-anchor="end" font-size="13" fill="${p.muted}">${esc(c.date)}</text>
+      <text x="${W - 44}" y="${y + 6}" text-anchor="end" font-size="14.5" fill="${p.muted}">${esc(c.date)}</text>
       ${idx < commits.length - 1 ? `<line x1="86" y1="${y + 26}" x2="${W - 44}" y2="${y + 26}" stroke="${p.border}" stroke-width="1" stroke-dasharray="3 5" opacity="0.7"/>` : ''}
     </g>`);
   });
@@ -997,7 +997,7 @@ async function renderAboutCard(config, theme, embedder) {
   const body = `
     ${renderCornerPixels(W, H, p)}
     ${renderCardLabel(38, 30, 'ABOUT', p)}
-    <text x="${W - 44}" y="41" text-anchor="end" font-size="12" fill="${p.muted}">git log --graph --oneline</text>
+    <text x="${W - 44}" y="42" text-anchor="end" font-size="13.5" fill="${p.muted}">git log --graph --oneline</text>
     <line x1="38" y1="56" x2="${W - 44}" y2="56" stroke="${p.border}" stroke-width="1"/>
 
     <line x1="${railX}" y1="${startY}" x2="${railX}" y2="${lineEndY}" stroke="${p.squares[2]}" stroke-width="3" stroke-linecap="round" stroke-dasharray="240" class="anim-draw"/>
@@ -1044,20 +1044,20 @@ async function renderStackCard(config, theme, embedder) {
 
     const iconColor = theme === 'dark' ? p.text : p.text;
     const accentDot = p.squares[row === 0 ? 3 : 4];
-    const iconSvg = getIconMarkup(tool.slug, 34, x + (tileW - 34) / 2, y + 20, iconColor);
+    const iconSvg = getIconMarkup(tool.slug, 38, x + (tileW - 38) / 2, y + 17, iconColor);
 
     return `<g class="anim-flip" style="animation-delay:${delay}s">
       <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="11" fill="${p.surface}" stroke="${p.border}" stroke-width="1.2"/>
       <rect x="${x + tileW - 14}" y="${y + 10}" width="5" height="5" rx="1.4" fill="${accentDot}" class="beacon" style="animation-delay:${(idx * 0.16).toFixed(2)}s"/>
       ${iconSvg}
-      <text x="${x + tileW / 2}" y="${y + 82}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${p.text}">${esc(tool.name)}</text>
+      <text x="${x + tileW / 2}" y="${y + 85}" text-anchor="middle" font-size="14.2" font-weight="700" fill="${p.text}">${esc(tool.name)}</text>
     </g>`;
   });
 
   const body = `
     ${renderCornerPixels(W, H, p)}
     ${renderCardLabel(38, 30, 'TECH STACK', p)}
-    <text x="${W - 44}" y="41" text-anchor="end" font-size="12" fill="${p.muted}">${tools.length} tools · 2 x 8</text>
+    <text x="${W - 44}" y="42" text-anchor="end" font-size="13.5" fill="${p.muted}">${tools.length} tools · 2 x 8</text>
     <line x1="38" y1="56" x2="${W - 44}" y2="56" stroke="${p.border}" stroke-width="1"/>
     ${tiles.join('')}
   `;
@@ -1139,20 +1139,20 @@ async function renderStatsCard(config, data, theme, embedder) {
     const labelTopY = baseY - blocks * blockH - Math.max(0, blocks - 1) * blockGap - 14;
     const valDelay = (idx * 0.1 + blocks * 0.045).toFixed(2);
     towers.push(
-      `<text x="${cx + blockW / 2}" y="${fmt(labelTopY)}" text-anchor="middle" font-size="14" font-weight="700" fill="${p.text}" class="anim-fade" style="animation-delay:${valDelay}s">${esc(valStr)}</text>`
+      `<text x="${cx + blockW / 2}" y="${fmt(labelTopY)}" text-anchor="middle" font-size="16.5" font-weight="700" fill="${p.text}" class="anim-fade" style="animation-delay:${valDelay}s">${esc(valStr)}</text>`
     );
     towers.push(
-      `<text x="${cx + blockW / 2}" y="${baseY + 26}" text-anchor="middle" font-size="12" font-weight="700" fill="${p.muted}">${esc(m.label)}</text>`
+      `<text x="${cx + blockW / 2}" y="${baseY + 28}" text-anchor="middle" font-size="14" font-weight="700" fill="${p.muted}">${esc(m.label)}</text>`
     );
   });
 
   const body = `
     ${renderCornerPixels(W, H, p)}
     ${renderCardLabel(32, 28, 'STATS', p)}
-    ${isSample ? renderSampleBadge(W - 122, 24, p) : `<text x="${W - 34}" y="39" text-anchor="end" font-size="11.5" fill="${p.muted}">${data.followers} followers</text>`}
+    ${isSample ? renderSampleBadge(W - 122, 24, p) : `<text x="${W - 34}" y="40" text-anchor="end" font-size="13" fill="${p.muted}">${data.followers} followers</text>`}
     <line x1="32" y1="56" x2="${W - 34}" y2="56" stroke="${p.border}" stroke-width="1"/>
     ${towers.join('')}
-    <text x="32" y="${H - 16}" font-size="10.5" fill="${p.muted}" opacity="0.85">log scale · public activity${isSample ? '' : ` · ${data.followers} followers`}</text>
+    <text x="32" y="${H - 15}" font-size="12" fill="${p.muted}" opacity="0.85">log scale · public activity${isSample ? '' : ` · ${data.followers} followers`}</text>
   `;
 
   const statsExtraCss = `
@@ -1233,21 +1233,21 @@ async function renderLanguagesCard(config, data, theme, embedder) {
     const delay = (0.1 + idx * 0.07).toFixed(2);
     return `<g class="anim-fade" style="animation-delay:${delay}s">
       <rect x="${legendX}" y="${y}" width="11" height="11" rx="2.8" fill="${color}" class="beacon" style="animation-delay:${(idx * 0.28).toFixed(2)}s"/>
-      <text x="${legendX + 20}" y="${y + 10}" font-size="13" font-weight="700" fill="${p.text}">${esc(item.name)}</text>
-      <text x="${W - 36}" y="${y + 10}" text-anchor="end" font-size="12.5" font-weight="700" fill="${p.muted}">${pctStr}</text>
-      <rect x="${legendX + 20}" y="${y + 17}" width="260" height="4" rx="2" fill="${p.squares[0]}"/>
-      <rect x="${legendX + 20}" y="${y + 17}" width="${barW}" height="4" rx="2" fill="${color}" class="anim-bar" style="animation-delay:${delay}s"/>
+      <text x="${legendX + 20}" y="${y + 11}" font-size="15" font-weight="700" fill="${p.text}">${esc(item.name)}</text>
+      <text x="${W - 36}" y="${y + 11}" text-anchor="end" font-size="14.5" font-weight="700" fill="${p.muted}">${pctStr}</text>
+      <rect x="${legendX + 20}" y="${y + 18}" width="260" height="4.5" rx="2.2" fill="${p.squares[0]}"/>
+      <rect x="${legendX + 20}" y="${y + 18}" width="${barW}" height="4.5" rx="2.2" fill="${color}" class="anim-bar" style="animation-delay:${delay}s"/>
     </g>`;
   });
 
   const body = `
     ${renderCornerPixels(W, H, p)}
     ${renderCardLabel(32, 28, 'LANGUAGES', p)}
-    ${isSample ? renderSampleBadge(W - 122, 24, p) : `<text x="${W - 36}" y="39" text-anchor="end" font-size="11.5" fill="${p.muted}">1 square = 1%</text>`}
+    ${isSample ? renderSampleBadge(W - 122, 24, p) : `<text x="${W - 36}" y="40" text-anchor="end" font-size="13" fill="${p.muted}">1 square = 1%</text>`}
     <line x1="32" y1="56" x2="${W - 34}" y2="56" stroke="${p.border}" stroke-width="1"/>
     ${rects.join('')}
     ${legendRows.join('')}
-    <text x="36" y="${H - 16}" font-size="10.5" fill="${p.muted}" opacity="0.85">10x10 share grid${isSample ? '' : ' · bytes across public repos'}</text>
+    <text x="36" y="${H - 15}" font-size="12" fill="${p.muted}" opacity="0.85">10x10 share grid${isSample ? '' : ' · bytes across public repos'}</text>
   `;
 
   const fontCss = await embedder.createFontCss(textParts.join(''));
@@ -1299,7 +1299,7 @@ async function renderStreakCard(config, data, theme, embedder) {
         const label = months[m];
         textParts.push(label);
         monthLabels.push(
-          `<text x="${gX + wIdx * (cell + gap)}" y="${gY - 12}" font-size="10.5" fill="${p.muted}">${label}</text>`
+          `<text x="${gX + wIdx * (cell + gap)}" y="${gY - 12}" font-size="12" fill="${p.muted}">${label}</text>`
         );
       }
     }
@@ -1361,7 +1361,7 @@ async function renderStreakCard(config, data, theme, embedder) {
   const body = `
     ${renderCornerPixels(W, H, p)}
     ${renderCardLabel(38, 30, 'STREAK', p)}
-    ${isSample ? renderSampleBadge(W - 128, 24, p) : `<text x="${W - 44}" y="41" text-anchor="end" font-size="12" fill="${p.muted}">${esc(yearRange)}</text>`}
+    ${isSample ? renderSampleBadge(W - 128, 24, p) : `<text x="${W - 44}" y="42" text-anchor="end" font-size="13" fill="${p.muted}">${esc(yearRange)}</text>`}
     <line x1="38" y1="56" x2="${W - 44}" y2="56" stroke="${p.border}" stroke-width="1"/>
 
     ${monthLabels.join('')}
@@ -1370,37 +1370,37 @@ async function renderStreakCard(config, data, theme, embedder) {
     <rect x="${gX}" y="${gY - 2}" width="28" height="${7 * (cell + gap) + 2}" rx="4" fill="${p.shimmer}" class="scan-beam" opacity="0"/>
 
     <g transform="translate(${fmt(Math.max(gX, legendX))} ${legendY})">
-      <text x="0" y="10" font-size="10.5" fill="${p.muted}">Less</text>
-      ${p.squares.map((c, i) => `<rect x="${34 + i * 15}" y="0" width="11" height="11" rx="2.4" fill="${c}"/>`).join('')}
-      <text x="114" y="10" font-size="10.5" fill="${p.muted}">More</text>
+      <text x="0" y="10" font-size="12" fill="${p.muted}">Less</text>
+      ${p.squares.map((c, i) => `<rect x="${38 + i * 15}" y="0" width="11" height="11" rx="2.4" fill="${c}"/>`).join('')}
+      <text x="118" y="10" font-size="12" fill="${p.muted}">More</text>
     </g>
 
-    <text x="${gX}" y="${legendY + 10}" font-size="10.5" fill="${p.muted}">Highlighted: longest streak (${esc(longRange)})</text>
+    <text x="${gX}" y="${legendY + 10}" font-size="12" fill="${p.muted}">Highlighted: longest streak (${esc(longRange)})</text>
 
     <line x1="${panelX - 28}" y1="80" x2="${panelX - 28}" y2="${H - 36}" stroke="${p.border}" stroke-width="1"/>
 
     <g transform="translate(${panelX} 86)">
       <rect width="364" height="62" rx="10" fill="${p.surface}" stroke="${p.border}" stroke-width="1"/>
       <rect x="14" y="16" width="6" height="30" rx="2" fill="${p.squares[2]}" class="glow-pulse" style="animation-delay:0s"/>
-      <text x="32" y="29" font-size="11.5" font-weight="700" fill="${p.muted}">Total Contributions</text>
-      <text x="32" y="48" font-size="10.5" fill="${p.muted}">${esc(yearRange)}</text>
-      <text x="346" y="39" text-anchor="end" font-size="22" font-weight="700" fill="${p.text}">${esc(totalStr)}</text>
+      <text x="32" y="28" font-size="13.5" font-weight="700" fill="${p.muted}">Total Contributions</text>
+      <text x="32" y="48" font-size="11.5" fill="${p.muted}">${esc(yearRange)}</text>
+      <text x="348" y="40" text-anchor="end" font-size="25" font-weight="700" fill="${p.text}">${esc(totalStr)}</text>
     </g>
 
     <g transform="translate(${panelX} 158)">
       <rect width="364" height="62" rx="10" fill="${p.surface}" stroke="${p.border}" stroke-width="1"/>
       <rect x="14" y="16" width="6" height="30" rx="2" fill="${p.squares[3]}" class="glow-pulse" style="animation-delay:0.55s"/>
-      <text x="32" y="29" font-size="11.5" font-weight="700" fill="${p.muted}">Current Streak</text>
-      <text x="32" y="48" font-size="10.5" fill="${p.muted}">${esc(curRange)}</text>
-      <text x="346" y="39" text-anchor="end" font-size="22" font-weight="700" fill="${p.text}">${esc(curStr)}</text>
+      <text x="32" y="28" font-size="13.5" font-weight="700" fill="${p.muted}">Current Streak</text>
+      <text x="32" y="48" font-size="11.5" fill="${p.muted}">${esc(curRange)}</text>
+      <text x="348" y="40" text-anchor="end" font-size="25" font-weight="700" fill="${p.text}">${esc(curStr)}</text>
     </g>
 
     <g transform="translate(${panelX} 230)">
       <rect width="364" height="62" rx="10" fill="${p.badgeBg}" stroke="${p.accent}" stroke-opacity="0.55" stroke-width="1.2"/>
       <rect x="14" y="16" width="6" height="30" rx="2" fill="${p.squares[4]}" class="glow-pulse" style="animation-delay:1.1s"/>
-      <text x="32" y="29" font-size="11.5" font-weight="700" fill="${p.badgeText}">Longest Streak</text>
-      <text x="32" y="48" font-size="10.5" fill="${p.muted}">${esc(longRange)}</text>
-      <text x="346" y="39" text-anchor="end" font-size="22" font-weight="700" fill="${p.badgeText}">${esc(longStr)}</text>
+      <text x="32" y="28" font-size="13.5" font-weight="700" fill="${p.badgeText}">Longest Streak</text>
+      <text x="32" y="48" font-size="11.5" fill="${p.muted}">${esc(longRange)}</text>
+      <text x="348" y="40" text-anchor="end" font-size="25" font-weight="700" fill="${p.badgeText}">${esc(longStr)}</text>
     </g>
   `;
 
@@ -1436,7 +1436,7 @@ async function renderProjectsHeading(config, count, theme, embedder) {
   const body = `
     ${projEmbers}
     ${renderCardLabel(38, 33, 'PROJECTS', p)}
-    <text x="${W - 134}" y="45" text-anchor="end" font-size="12" fill="${p.muted}">${esc(rightText)}</text>
+    <text x="${W - 134}" y="46" text-anchor="end" font-size="13.5" fill="${p.muted}">${esc(rightText)}</text>
     ${trail}
   `;
   const fontCss = await embedder.createFontCss(`PROJECTS ${rightText}`);
@@ -1458,18 +1458,18 @@ async function renderProjectCard(config, project, index, theme, embedder) {
   const W = 630;
   const H = 206;
   const langColor = p.squares[2 + (index % 3)];
-  const descLines = wrapText(project.description, 64, 2);
+  const descLines = wrapText(project.description, 54, 2);
   const tags = (project.tags || []).slice(0, 3);
 
   const tagMarkup = [];
   let cursorX = W - 32;
   for (let i = tags.length - 1; i >= 0; i -= 1) {
     const tag = String(tags[i]);
-    const tw = Math.max(48, Math.round(tag.length * 7.6 + 20));
+    const tw = Math.max(54, Math.round(tag.length * 8.4 + 22));
     cursorX -= tw;
     tagMarkup.push(`<g transform="translate(${cursorX} 152)">
-      <rect width="${tw}" height="24" rx="6" fill="${p.surface}" stroke="${p.border}" stroke-width="1"/>
-      <text x="${tw / 2}" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="${p.muted}">${esc(tag)}</text>
+      <rect width="${tw}" height="26" rx="6" fill="${p.surface}" stroke="${p.border}" stroke-width="1"/>
+      <text x="${tw / 2}" y="17.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="${p.muted}">${esc(tag)}</text>
     </g>`);
     cursorX -= 8;
   }
@@ -1485,19 +1485,19 @@ async function renderProjectCard(config, project, index, theme, embedder) {
   const body = `
     ${accentBar}
     ${project.isSample ? renderSampleBadge(W - 150, 18, p) : ''}
-    <text x="${W - 32}" y="34" text-anchor="end" font-size="16" font-weight="700" fill="${p.accent}" class="nudge" style="animation-delay:${(index * 0.35).toFixed(2)}s">↗</text>
+    <text x="${W - 32}" y="35" text-anchor="end" font-size="18" font-weight="700" fill="${p.accent}" class="nudge" style="animation-delay:${(index * 0.35).toFixed(2)}s">↗</text>
 
-    <g transform="translate(32 48)">
-      ${getIconMarkup('repo', 20, 0, 0, p.accent)}
-      <text x="30" y="16" font-size="18" font-weight="700" fill="${p.text}" class="anim-fade" style="animation-delay:${(index * 0.06).toFixed(2)}s">${esc(project.name)}</text>
+    <g transform="translate(32 46)">
+      ${getIconMarkup('repo', 22, 0, 0, p.accent)}
+      <text x="32" y="18" font-size="20.5" font-weight="700" fill="${p.text}" class="anim-fade" style="animation-delay:${(index * 0.06).toFixed(2)}s">${esc(project.name)}</text>
     </g>
 
-    ${descLines.map((line, i) => `<text x="32" y="${96 + i * 24}" font-size="13.5" fill="${p.muted}" class="anim-fade" style="animation-delay:${(0.1 + index * 0.06).toFixed(2)}s">${esc(line)}</text>`).join('')}
+    ${descLines.map((line, i) => `<text x="32" y="${96 + i * 25}" font-size="15.5" fill="${p.muted}" class="anim-fade" style="animation-delay:${(0.1 + index * 0.06).toFixed(2)}s">${esc(line)}</text>`).join('')}
 
     <line x1="32" y1="138" x2="${W - 32}" y2="138" stroke="${p.border}" stroke-width="1"/>
-    <g transform="translate(32 158)">
-      <rect width="11" height="11" rx="2.8" fill="${langColor}" class="glow-pulse" style="animation-delay:${(index * 0.4).toFixed(2)}s"/>
-      <text x="19" y="10" font-size="12.5" font-weight="700" fill="${p.text}">${esc(project.language || 'Code')}</text>
+    <g transform="translate(32 159)">
+      <rect width="12" height="12" rx="3" fill="${langColor}" class="glow-pulse" style="animation-delay:${(index * 0.4).toFixed(2)}s"/>
+      <text x="20" y="11" font-size="14.5" font-weight="700" fill="${p.text}">${esc(project.language || 'Code')}</text>
     </g>
     ${tagMarkup.join('')}
   `;
@@ -1526,8 +1526,8 @@ async function renderLinkCard(config, link, index, theme, embedder) {
     <g class="anim-fade" style="animation-delay:${delay}s">
       <rect x="20" y="22" width="52" height="52" rx="12" fill="${p.badgeBg}" stroke="${p.accent}" stroke-opacity="0.45" stroke-width="1.2" class="glow-pulse" style="animation-delay:${(index * 0.35).toFixed(2)}s"/>
       ${getIconMarkup(link.icon, 24, 34, 36, p.badgeText)}
-      <text x="88" y="45" font-size="16" font-weight="700" fill="${p.text}">${esc(link.label)}</text>
-      <text x="88" y="65" font-size="11.2" fill="${p.muted}">${esc(handle)}</text>
+      <text x="86" y="44" font-size="18.5" font-weight="700" fill="${p.text}">${esc(link.label)}</text>
+      <text x="86" y="66" font-size="12.4" fill="${p.muted}">${esc(handle)}</text>
       <rect x="${W - 26}" y="18" width="7" height="7" rx="1.8" fill="${p.squares[4]}" class="beacon" style="animation-delay:${(index * 0.25).toFixed(2)}s"/>
       <rect x="${W - 26}" y="28" width="7" height="7" rx="1.8" fill="${p.squares[2]}" class="beacon" style="animation-delay:${(index * 0.25 + 0.4).toFixed(2)}s"/>
     </g>
@@ -1552,7 +1552,7 @@ async function renderFooterCard(config, theme, embedder) {
   const dur = config.animation.durationSeconds;
   const W = 1280;
   const H = 112;
-  const barCount = 28;
+  const barCount = 24;
   const sq = 16;
   const gap = 6;
   const barW = barCount * sq + (barCount - 1) * gap;
@@ -1563,8 +1563,8 @@ async function renderFooterCard(config, theme, embedder) {
   const activeBar = [];
   for (let i = 0; i < barCount; i += 1) {
     const x = barX + i * (sq + gap);
-    const delay = (i * 0.055).toFixed(3);
-    const shade = i < 6 ? p.squares[1] : i < 14 ? p.squares[2] : i < 23 ? p.squares[3] : p.squares[4];
+    const delay = (i * 0.06).toFixed(3);
+    const shade = i < 5 ? p.squares[1] : i < 12 ? p.squares[2] : i < 19 ? p.squares[3] : p.squares[4];
     baseBar.push(`<rect x="${x}" y="${barY}" width="${sq}" height="${sq}" rx="3.2" fill="${p.squares[0]}"/>`);
     activeBar.push(`<rect x="${x}" y="${barY}" width="${sq}" height="${sq}" rx="3.2" fill="${shade}" class="sq anim-pop" style="animation-delay:${delay}s"/>`);
   }
@@ -1595,12 +1595,12 @@ async function renderFooterCard(config, theme, embedder) {
 
   const body = `
     ${footerEmbers}
-    <text x="38" y="61" font-size="14" font-weight="700" fill="${p.text}">${esc(cmd)}</text>
-    <rect x="${38 + Math.round(cmd.length * 8.15) - 4}" y="49" width="7" height="13" rx="1.6" fill="${p.accent}" class="term-cur"/>
+    <text x="38" y="61" font-size="16" font-weight="700" fill="${p.text}">${esc(cmd)}</text>
+    <rect x="${38 + Math.round(cmd.length * 9.5) - 2}" y="48" width="8" height="15" rx="1.8" fill="${p.accent}" class="term-cur"/>
     ${baseBar.join('')}
     ${activeBar.join('')}
     <rect x="${barX}" y="${barY - 1}" width="44" height="${sq + 2}" rx="4" fill="${p.shimmer}" class="comet-dot" opacity="0"/>
-    <text x="${W - 38}" y="61" text-anchor="end" font-size="14" font-weight="700" fill="${p.accent}" class="anim-fade glow-pulse" style="animation-delay:0.85s">${esc(done)}</text>
+    <text x="${W - 38}" y="61" text-anchor="end" font-size="16" font-weight="700" fill="${p.accent}" class="anim-fade glow-pulse" style="animation-delay:0.85s">${esc(done)}</text>
   `;
 
   return wrapSvg({
@@ -1628,9 +1628,9 @@ async function renderMarqueeCard(config, theme, embedder) {
   const H = 44;
   const viewX = 104;
   const viewW = W - viewX - 18;
-  const fontSize = 11.4;
+  const fontSize = 12.2;
   const charW = fontSize * 0.6;
-  const itemGap = 24;
+  const itemGap = 22;
   const sepW = 6;
 
   const trackParts = [];
@@ -1677,7 +1677,7 @@ async function renderMarqueeCard(config, theme, embedder) {
     <g transform="translate(14 10)">
       <rect width="74" height="24" rx="6" fill="${p.badgeBg}" stroke="${p.accent}" stroke-opacity="0.48" stroke-width="1"/>
       <rect x="10" y="8.5" width="7" height="7" rx="1.8" fill="${p.accent}" class="live-dot"/>
-      <text x="24" y="16" font-size="11" font-weight="700" letter-spacing="1.2" fill="${p.badgeText}">${esc(badge)}</text>
+      <text x="24" y="16.5" font-size="12" font-weight="700" letter-spacing="1.2" fill="${p.badgeText}">${esc(badge)}</text>
     </g>
 
     <g clip-path="url(#mq-clip)">
@@ -1815,7 +1815,11 @@ function generateReadme(config, projects, links) {
   return `<p align="center">
 ${buildPictureTag('header', `${config.displayName} — ${config.role}, ${config.location}`, '100%')}
 </p>
-${marqueeBlock}${divBlock(1)}
+${marqueeBlock}
+<p align="center">
+${linksRow}
+</p>
+${divBlock(1)}
 <p align="center">
 ${buildPictureTag('about', 'About — git log timeline', '100%')}
 </p>
@@ -1838,10 +1842,6 @@ ${buildPictureTag('projects-heading', 'Selected Projects', '100%')}
 </p>
 
 ${projectPairs.join('\n\n')}
-
-<p align="center">
-${linksRow}
-</p>
 ${divBlock(1)}
 <p align="center">
 ${buildPictureTag('footer', 'git push origin main — Everything up-to-date', '100%')}

@@ -42,9 +42,9 @@
       <rect class="scan-beam" x="48" y="43" width="334.6" height="28" fill="url(#scan-grad)" opacity="0"/>
     </g>
 
-    <g transform="translate(434 56)">
-      <rect x="0" y="2" width="10" height="10" rx="2.5" fill="#FFC857" class="cursor-sq"/>
-      <text x="18" y="11" font-size="12" font-weight="700" letter-spacing="1.8" fill="#A89882">IT-Wzinn // PROFILE</text>
+    <g transform="translate(434 54)">
+      <rect x="0" y="2" width="11" height="11" rx="2.8" fill="#FFC857" class="cursor-sq"/>
+      <text x="20" y="12" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="#A89882">IT-Wzinn // PROFILE</text>
     </g>
 
     <rect x="424" y="94" width="791" height="180" rx="12" fill="#191510" stroke="#2B241B" stroke-width="1"/>
@@ -54,12 +54,12 @@
       <rect class="shimmer-rect" x="334" y="94" width="180" height="180" fill="url(#shimmer-grad)" opacity="0"/>
     </g>
 
-    <text x="434" y="316" font-size="18.5" font-weight="700" fill="#FAF4EA" class="anim-fade">AI Engineer building intelligent systems &amp; sleek web products</text>
+    <text x="434" y="318" font-size="21" font-weight="700" fill="#FAF4EA" class="anim-fade">AI Engineer building intelligent systems &amp; sleek web products</text>
 
-    <g transform="translate(434 334)" class="anim-fade">
-      <g transform="translate(0 2) scale(0.6667)" stroke="#E08B12" fill="none"><path d="M12 21.5s-6.5-5.8-6.5-11a6.5 6.5 0 1 1 13 0c0 5.2-6.5 11-6.5 11z" stroke-width="1.8" stroke-linejoin="round" fill="none"/><circle cx="12" cy="10.2" r="2.2" stroke-width="1.8" fill="none"/></g>
-      <text x="24" y="15" font-size="14" font-weight="400" fill="#A89882">Ho Chi Minh City, Vietnam</text>
-      <rect x="223" y="4" width="8" height="12" rx="1.8" fill="#E08B12" class="cursor-sq"/>
+    <g transform="translate(434 338)" class="anim-fade">
+      <g transform="translate(0 1) scale(0.7500)" stroke="#E08B12" fill="none"><path d="M12 21.5s-6.5-5.8-6.5-11a6.5 6.5 0 1 1 13 0c0 5.2-6.5 11-6.5 11z" stroke-width="1.8" stroke-linejoin="round" fill="none"/><circle cx="12" cy="10.2" r="2.2" stroke-width="1.8" fill="none"/></g>
+      <text x="26" y="16" font-size="16" font-weight="400" fill="#A89882">Ho Chi Minh City, Vietnam</text>
+      <rect x="254" y="3.5" width="8" height="14" rx="1.8" fill="#E08B12" class="cursor-sq"/>
     </g>
   
 </svg>

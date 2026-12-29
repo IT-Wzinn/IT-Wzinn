@@ -13,6 +13,25 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/IT-Wzinn"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-1-dark.svg">
+    <img src="./profile/cards/link-1-light.svg" alt="GitHub (@IT-Wzinn)" width="23%">
+  </picture></a>
+  <a href="https://www.linkedin.com/in/lu-quoc-vinh-25271b353/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-2-dark.svg">
+    <img src="./profile/cards/link-2-light.svg" alt="LinkedIn (lu-quoc-vinh)" width="23%">
+  </picture></a>
+  <a href="mailto:vinh762873@gmail.com"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-3-dark.svg">
+    <img src="./profile/cards/link-3-light.svg" alt="Email (vinh762873@gmail.com)" width="23%">
+  </picture></a>
+  <a href="https://myportfolio.vercel.app"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-4-dark.svg">
+    <img src="./profile/cards/link-4-light.svg" alt="Portfolio (myportfolio.vercel.app)" width="23%">
+  </picture></a>
+</p>
+
+<p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/divider-1-dark.svg">
   <img src="./profile/cards/divider-1-light.svg" alt="" width="100%">
@@ -91,32 +110,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/IT-Wzinn/IT-Wzinn"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg">
-    <img src="./profile/cards/project-3-light.svg" alt="IT-Wzinn — Public JavaScript repository maintained by IT-Wzinn." width="49%">
-  </picture></a>
-  <a href="https://github.com/IT-Wzinn/Git-Github"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-4-dark.svg">
-    <img src="./profile/cards/project-4-light.svg" alt="Git-Github — Built with ❤️ as part of a self-study journey Git &amp; Github." width="49%">
-  </picture></a>
-</p>
-
-<p align="center">
   <a href="https://github.com/IT-Wzinn"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-1-dark.svg">
-    <img src="./profile/cards/link-1-light.svg" alt="GitHub (@IT-Wzinn)" width="23%">
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg">
+    <img src="./profile/cards/project-3-light.svg" alt="neural-pipeline-lab — Sample slot — auto-replaced with your real pinned or top repo once fetched." width="49%">
   </picture></a>
-  <a href="https://www.linkedin.com/in/lu-quoc-vinh-25271b353/"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-2-dark.svg">
-    <img src="./profile/cards/link-2-light.svg" alt="LinkedIn (lu-quoc-vinh)" width="23%">
-  </picture></a>
-  <a href="mailto:vinh762873@gmail.com"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-3-dark.svg">
-    <img src="./profile/cards/link-3-light.svg" alt="Email (vinh762873@gmail.com)" width="23%">
-  </picture></a>
-  <a href="https://myportfolio.vercel.app"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-4-dark.svg">
-    <img src="./profile/cards/link-4-light.svg" alt="Portfolio (myportfolio.vercel.app)" width="23%">
+  <a href="https://github.com/IT-Wzinn"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-4-dark.svg">
+    <img src="./profile/cards/project-4-light.svg" alt="agent-workspace-kit — Sample slot — auto-replaced with your real pinned or top repo once fetched." width="49%">
   </picture></a>
 </p>
 

@@ -95,9 +95,9 @@ body {
 }
 
 .topbar-inner {
-  max-width: 1040px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 12px 20px;
+  padding: 13px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -108,7 +108,7 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--muted);
@@ -157,12 +157,12 @@ body {
 .shell {
   position: relative;
   z-index: 1;
-  max-width: 1040px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 28px 20px 64px;
+  padding: 28px 22px 68px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 /* CARD + SPOTLIGHT */
@@ -220,14 +220,14 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--muted);
 }
 
 .card-meta {
-  font-size: 11.5px;
+  font-size: 12.8px;
   color: var(--muted);
 }
 
@@ -254,17 +254,17 @@ body {
 
 .card-foot {
   margin-top: 16px;
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 
 /* 1. HEADER */
 .header-card {
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
-  gap: 32px;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 34px;
   align-items: center;
-  padding: 28px;
+  padding: 30px;
 }
 
 .portrait-frame {
@@ -340,7 +340,7 @@ body {
 
 .role {
   margin: 0;
-  font-size: clamp(16px, 2vw, 19px);
+  font-size: clamp(18px, 2.2vw, 22px);
   font-weight: 700;
   line-height: 1.4;
 }
@@ -350,7 +350,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--muted);
 }
 
@@ -402,7 +402,7 @@ body {
   width: max-content;
   gap: 28px;
   align-items: center;
-  font-size: 11.5px;
+  font-size: 12.8px;
   font-weight: 700;
   letter-spacing: 0.08em;
   animation: marqueeScroll 28s linear infinite;
@@ -545,7 +545,7 @@ body {
 }
 
 .git-hash {
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 700;
   color: var(--accent);
 }
@@ -558,20 +558,20 @@ body {
   min-width: 0;
 }
 
-.git-msg { font-size: 13.8px; }
+.git-msg { font-size: 15.5px; }
 .git-row.head .git-msg { font-weight: 700; }
 
 .git-ref {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  padding: 2px 9px;
+  padding: 3px 10px;
   border-radius: 6px;
   background: var(--badge-bg);
   color: var(--badge-text);
   border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
-.git-date { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.git-date { font-size: 13.5px; color: var(--muted); white-space: nowrap; }
 
 /* 4. TECH STACK */
 .stack-grid {
@@ -619,9 +619,9 @@ body {
   transform: scale(1.4);
 }
 
-.stack-tile svg { width: 30px; height: 30px; color: var(--text); transition: color 0.2s ease, transform 0.2s ease; }
+.stack-tile svg { width: 34px; height: 34px; color: var(--text); transition: color 0.2s ease, transform 0.2s ease; }
 .stack-tile:hover svg { color: var(--badge-text); transform: translateZ(12px) scale(1.08); }
-.stack-name { font-size: 11px; font-weight: 700; text-align: center; }
+.stack-name { font-size: 12.5px; font-weight: 700; text-align: center; }
 
 /* 5. PAIR GRID (STATS + LANG) */
 .pair-grid {
@@ -647,7 +647,7 @@ body {
 }
 
 .tower-val {
-  font-size: 13.5px;
+  font-size: 15.5px;
   font-weight: 700;
   transition: color 0.2s ease, transform 0.2s ease;
 }
@@ -677,7 +677,7 @@ body {
 
 .tower:hover .tower-val { color: var(--badge-text); transform: translateY(-2px) scale(1.08); }
 .tower:hover .t-block.filled { filter: brightness(1.28); transform: scaleX(1.08); }
-.tower-label { font-size: 11px; font-weight: 700; color: var(--muted); }
+.tower-label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
 
 /* LANGUAGES */
 .lang-layout {
@@ -720,7 +720,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 
@@ -824,10 +824,10 @@ body {
 }
 
 .metric-box:hover { transform: translateX(3px); }
-.metric-k { font-size: 11px; font-weight: 700; color: var(--muted); }
+.metric-k { font-size: 12.5px; font-weight: 700; color: var(--muted); }
 .metric-box.long .metric-k { color: var(--badge-text); }
-.metric-sub { font-size: 9.5px; color: var(--muted); margin-top: 3px; }
-.metric-v { font-size: 18px; font-weight: 700; white-space: nowrap; }
+.metric-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.metric-v { font-size: 21px; font-weight: 700; white-space: nowrap; }
 .metric-box.long .metric-v { color: var(--badge-text); }
 
 /* 7. PROJECTS */
@@ -874,8 +874,8 @@ body {
 
 .project-card:hover .proj-arrow { transform: translate(4px, -4px); }
 
-.proj-name { margin: 0; font-size: 17px; font-weight: 700; }
-.proj-desc { margin: 0; font-size: 12.8px; line-height: 1.55; color: var(--muted); flex: 1; }
+.proj-name { margin: 0; font-size: 19px; font-weight: 700; }
+.proj-desc { margin: 0; font-size: 14.2px; line-height: 1.55; color: var(--muted); flex: 1; }
 
 .proj-foot {
   padding-top: 12px;
@@ -887,17 +887,17 @@ body {
   flex-wrap: wrap;
 }
 
-.proj-lang { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+.proj-lang { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; }
 .proj-lang-sq { width: 10px; height: 10px; border-radius: 2.5px; background: var(--sq-3); }
 .proj-tags { display: flex; gap: 6px; flex-wrap: wrap; }
 .tag-pill {
-  font-size: 10.5px;
+  font-size: 11.8px;
   font-weight: 700;
   color: var(--muted);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 3px 8px;
+  padding: 4px 9px;
 }
 
 /* 8. LINKS */
@@ -941,9 +941,9 @@ body {
   flex-shrink: 0;
 }
 
-.link-icon-box svg { width: 20px; height: 20px; }
-.link-label { font-size: 14px; font-weight: 700; }
-.link-handle { font-size: 10.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.link-icon-box svg { width: 22px; height: 22px; }
+.link-label { font-size: 15.5px; font-weight: 700; }
+.link-handle { font-size: 11.8px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* 9. FOOTER */
 .footer-card {
@@ -958,7 +958,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -987,7 +987,7 @@ body {
 
 .footer-done {
   font: inherit;
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 700;
   color: var(--accent);
   background: none;

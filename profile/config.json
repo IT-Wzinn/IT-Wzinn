@@ -151,15 +151,15 @@
     "squareRadius": 3,
     "cascade": {
       "header": 0.0,
-      "marquee": 0.15,
-      "about": 0.25,
-      "stack": 0.4,
-      "stats": 0.55,
-      "languages": 0.55,
-      "streak": 0.7,
-      "projects": 0.85,
-      "links": 1.0,
-      "footer": 1.15
+      "marquee": 0.12,
+      "links": 0.22,
+      "about": 0.34,
+      "stack": 0.48,
+      "stats": 0.62,
+      "languages": 0.62,
+      "streak": 0.76,
+      "projects": 0.9,
+      "footer": 1.08
     }
   }
 }
