@@ -659,15 +659,80 @@ function getCascade(config, key) {
   return Number(config.animation?.cascade?.[key] ?? 0);
 }
 
-function wrapSvg({ width, height, title, fontCss, css, defs = '', body, p, rx = 16 }) {
+function renderNeuralConstellation(width, height, p, seed = 7701, count = 12) {
+  const rand = seededRand(seed);
+  const pts = [];
+  for (let i = 0; i < count; i += 1) {
+    // Keep nodes primarily along the left/right edges so center content stays ultra-legible
+    const onLeft = i % 2 === 0;
+    const x = onLeft ? 16 + rand() * 88 : width - 16 - rand() * 98;
+    const y = 18 + rand() * (height - 36);
+    pts.push([x, y]);
+  }
+  const lines = [];
+  for (let i = 0; i < pts.length; i += 1) {
+    for (let j = i + 1; j < pts.length; j += 1) {
+      const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]);
+      if (d < 115) {
+        lines.push(`<line x1="${fmt(pts[i][0])}" y1="${fmt(pts[i][1])}" x2="${fmt(pts[j][0])}" y2="${fmt(pts[j][1])}" stroke="${p.accent}" stroke-opacity="0.16" stroke-width="0.9"/>`);
+      }
+    }
+  }
+  const dots = pts.map(([x, y], i) => {
+    const s = 3 + (i % 2);
+    return `<rect x="${fmt(x - s / 2)}" y="${fmt(y - s / 2)}" width="${s}" height="${s}" rx="1" fill="${i % 3 === 0 ? p.squares[4] : p.squares[2]}" opacity="0.48" class="twinkle" style="animation-delay:${(i * 0.27).toFixed(2)}s"/>`;
+  });
+  return `<g opacity="0.9">${lines.join('')}${dots.join('')}</g>`;
+}
+
+function wrapSvg({ width, height, title, fontCss, css, defs = '', body, p, rx = 16, richBg = false }) {
+  const auroraOp1 = richBg ? 0.14 : 0.08;
+  const auroraOp2 = richBg ? 0.1 : 0.055;
+  const dotOp = richBg ? 0.28 : 0.17;
+  const hollow = height >= 100
+    ? `<g opacity="0.22">
+        <rect x="14" y="${height - 30}" width="12" height="12" rx="3" fill="none" stroke="${p.accent}" stroke-width="1"/>
+        <rect x="${width - 36}" y="${height - 34}" width="16" height="16" rx="3.5" fill="none" stroke="${p.squares[3]}" stroke-width="1"/>
+        <rect x="${width - 52}" y="18" width="9" height="9" rx="2.2" fill="none" stroke="${p.squares[2]}" stroke-width="0.9"/>
+      </g>`
+    : '';
+  const extraBg = richBg ? renderNeuralConstellation(width, height, p, 7701 + width, 16) : '';
+  const bgAnim = `
+    @keyframes svgOrbA{0%,100%{transform:translate(0,0);}50%{transform:translate(26px,14px);}}
+    @keyframes svgOrbB{0%,100%{transform:translate(0,0);}50%{transform:translate(-22px,-16px);}}
+    .svg-orb-a{animation:svgOrbA 18s ease-in-out infinite;}
+    .svg-orb-b{animation:svgOrbB 22s ease-in-out infinite;}
+  `.replace(/\s+/g, ' ').trim();
+
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}">
   <title>${esc(title)}</title>
   <defs>
+    <clipPath id="card-bg-clip">
+      <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="${rx - 0.5}"/>
+    </clipPath>
+    <pattern id="card-dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.1" fill="${p.accent}" fill-opacity="${dotOp}"/>
+    </pattern>
+    <radialGradient id="card-aurora-a" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="${p.squares[3]}" stop-opacity="${auroraOp1}"/>
+      <stop offset="100%" stop-color="${p.squares[3]}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="card-aurora-b" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="${p.squares[4]}" stop-opacity="${auroraOp2}"/>
+      <stop offset="100%" stop-color="${p.squares[4]}" stop-opacity="0"/>
+    </radialGradient>
     ${defs}
-    <style>${fontCss}${css}</style>
+    <style>${fontCss}${bgAnim}${css}</style>
   </defs>
   <rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="${rx}" fill="${p.card}" stroke="${p.border}" stroke-width="1.5"/>
+  <g clip-path="url(#card-bg-clip)">
+    <rect x="0" y="0" width="${width}" height="${height}" fill="url(#card-dot-grid)"/>
+    <ellipse class="svg-orb-a" cx="${fmt(width * 0.14)}" cy="${fmt(height * 0.12)}" rx="${fmt(Math.max(180, width * 0.3))}" ry="${fmt(Math.max(90, height * 0.62))}" fill="url(#card-aurora-a)"/>
+    <ellipse class="svg-orb-b" cx="${fmt(width * 0.88)}" cy="${fmt(height * 0.88)}" rx="${fmt(Math.max(170, width * 0.28))}" ry="${fmt(Math.max(90, height * 0.6))}" fill="url(#card-aurora-b)"/>
+    ${hollow}
+    ${extraBg}
+  </g>
   ${body}
 </svg>`;
 }
@@ -913,6 +978,12 @@ async function renderHeaderCard(config, avatar, theme, embedder) {
       <text x="20" y="12" font-size="13.5" font-weight="700" letter-spacing="1.8" fill="${p.muted}">${esc(topTag)}</text>
     </g>
 
+    <g transform="translate(${W - 210} 44)">
+      <rect width="168" height="28" rx="8" fill="${p.badgeBg}" stroke="${p.accent}" stroke-opacity="0.55" stroke-width="1.1"/>
+      <rect x="11" y="10.5" width="7" height="7" rx="1.8" fill="${p.accent}" class="cursor-sq"/>
+      <text x="26" y="18.5" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="${p.badgeText}">INTERACTIVE ↗</text>
+    </g>
+
     <rect x="${gOriginX - 10}" y="${gOriginY - 10}" width="${fmt(gWidth + 20)}" height="${fmt(gHeight + 20)}" rx="12" fill="${p.surface}" stroke="${p.border}" stroke-width="1"/>
     <g>${nameRects.join('')}</g>
     <g>${letterRectsOnly.join('')}</g>
@@ -929,7 +1000,7 @@ async function renderHeaderCard(config, avatar, theme, embedder) {
     </g>
   `;
 
-  const textUsed = `${topTag}${role}${location}`;
+  const textUsed = `${topTag}${role}${location}INTERACTIVE ↗`;
   const fontCss = await embedder.createFontCss(textUsed);
   return wrapSvg({
     width: W,
@@ -940,6 +1011,7 @@ async function renderHeaderCard(config, avatar, theme, embedder) {
     defs,
     body,
     p,
+    richBg: true,
   });
 }
 
@@ -1812,8 +1884,12 @@ function generateReadme(config, projects, links) {
     ? `\n<p align="center">\n${buildPictureTag('marquee', `Live status — ${(config.marquee?.items || []).join(', ')}`, '100%')}\n</p>\n`
     : '';
 
+  const liveSiteUrl = config.links?.find((l) => l.label.toLowerCase() === 'portfolio')?.url || 'https://it-wzinn.vercel.app';
+
   return `<p align="center">
-${buildPictureTag('header', `${config.displayName} — ${config.role}, ${config.location}`, '100%')}
+  <a href="${liveSiteUrl}">
+    ${buildPictureTag('header', `${config.displayName} — ${config.role}, ${config.location} (click for interactive version)`, '100%').replace(/\n/g, '\n    ')}
+  </a>
 </p>
 ${marqueeBlock}
 <p align="center">

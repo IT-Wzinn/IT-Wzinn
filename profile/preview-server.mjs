@@ -25,13 +25,13 @@ function buildReadmeHtml(theme) {
 
   return `
     <div class="readme-sheet sheet-${theme}">
-      <div class="row">${card('header', 'WZINN Header', '100%')}</div>
+      <div class="row"><a href="https://it-wzinn.vercel.app" target="_blank" rel="noreferrer" style="display:block;text-decoration:none;">${card('header', 'WZINN Header', '100%')}</a></div>
       <div class="row tight">${card('marquee', 'Telemetry Marquee', '100%')}</div>
       <div class="row quad">
         ${card('link-1', 'GitHub', '23%', 'https://github.com/IT-Wzinn')}
         ${card('link-2', 'LinkedIn', '23%', 'https://www.linkedin.com/in/lu-quoc-vinh-25271b353/')}
         ${card('link-3', 'Email', '23%', 'mailto:vinh762873@gmail.com')}
-        ${card('link-4', 'Portfolio', '23%', 'https://myportfolio.vercel.app')}
+        ${card('link-4', 'Portfolio', '23%', 'https://it-wzinn.vercel.app')}
       </div>
       <div class="row div-row">${card('divider-1', '', '100%')}</div>
       <div class="row">${card('about', 'About git log', '100%')}</div>

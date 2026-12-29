@@ -1,14 +1,16 @@
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg">
-  <img src="./profile/cards/header-light.svg" alt="WZINN — AI Engineer building intelligent systems &amp; sleek web products, Ho Chi Minh City, Vietnam" width="100%">
-</picture>
+  <a href="https://it-wzinn.vercel.app">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg">
+      <img src="./profile/cards/header-light.svg" alt="WZINN — AI Engineer building intelligent systems &amp; sleek web products, Ho Chi Minh City, Vietnam (click for interactive version)" width="100%">
+    </picture>
+  </a>
 </p>
 
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/marquee-dark.svg">
-  <img src="./profile/cards/marquee-light.svg" alt="Live status — STATUS: BUILDING AI SYSTEMS, HO CHI MINH CITY, VIETNAM, PYTORCH · LLM AGENTS · FULL-STACK, OPEN TO COLLABORATE, IT-WZINN // LIVE PROFILE" width="100%">
+  <img src="./profile/cards/marquee-light.svg" alt="Live status — STATUS: BUILDING AI SYSTEMS, HO CHI MINH CITY, VIETNAM, PYTORCH · LLM AGENTS · FULL-STACK, CLICK HEADER FOR INTERACTIVE MODE ↗, IT-WZINN.VERCEL.APP" width="100%">
 </picture>
 </p>
 
@@ -25,9 +27,9 @@
     <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-3-dark.svg">
     <img src="./profile/cards/link-3-light.svg" alt="Email (vinh762873@gmail.com)" width="23%">
   </picture></a>
-  <a href="https://myportfolio.vercel.app"><picture>
+  <a href="https://it-wzinn.vercel.app"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-4-dark.svg">
-    <img src="./profile/cards/link-4-light.svg" alt="Portfolio (myportfolio.vercel.app)" width="23%">
+    <img src="./profile/cards/link-4-light.svg" alt="Portfolio (it-wzinn.vercel.app)" width="23%">
   </picture></a>
 </p>
 
@@ -110,13 +112,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/IT-Wzinn/IT-Wzinn"><picture>
+  <a href="https://github.com/IT-Wzinn"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg">
-    <img src="./profile/cards/project-3-light.svg" alt="IT-Wzinn — Public JavaScript repository maintained by IT-Wzinn." width="49%">
+    <img src="./profile/cards/project-3-light.svg" alt="neural-pipeline-lab — Sample slot — auto-replaced with your real pinned or top repo once fetched." width="49%">
   </picture></a>
-  <a href="https://github.com/IT-Wzinn/Git-Github"><picture>
+  <a href="https://github.com/IT-Wzinn"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-4-dark.svg">
-    <img src="./profile/cards/project-4-light.svg" alt="Git-Github — Built with ❤️ as part of a self-study journey Git &amp; Github." width="49%">
+    <img src="./profile/cards/project-4-light.svg" alt="agent-workspace-kit — Sample slot — auto-replaced with your real pinned or top repo once fetched." width="49%">
   </picture></a>
 </p>
 
