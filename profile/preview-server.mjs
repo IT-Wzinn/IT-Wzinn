@@ -53,7 +53,7 @@ function buildReadmeHtml(theme) {
         ${card('project-3', 'Project 3', '49%', 'https://github.com/IT-Wzinn')}
         ${card('project-4', 'Project 4', '49%', 'https://github.com/IT-Wzinn')}
       </div>
-      <div class="row div-row">${card('divider-1', '', '100%')}</div>
+      <div class="row div-row">${card('divider-5', '', '100%')}</div>
       <div class="row">${card('footer', 'Footer', '100%')}</div>
     </div>
   `;
