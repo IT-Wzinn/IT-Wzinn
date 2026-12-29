@@ -112,13 +112,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/IT-Wzinn"><picture>
+  <a href="https://github.com/IT-Wzinn/IT-Wzinn"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg">
-    <img src="./profile/cards/project-3-light.svg" alt="neural-pipeline-lab — Sample slot — auto-replaced with your real pinned or top repo once fetched." width="49%">
+    <img src="./profile/cards/project-3-light.svg" alt="IT-Wzinn — Public JavaScript repository maintained by IT-Wzinn." width="49%">
   </picture></a>
-  <a href="https://github.com/IT-Wzinn"><picture>
+  <a href="https://github.com/IT-Wzinn/Git-Github"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-4-dark.svg">
-    <img src="./profile/cards/project-4-light.svg" alt="agent-workspace-kit — Sample slot — auto-replaced with your real pinned or top repo once fetched." width="49%">
+    <img src="./profile/cards/project-4-light.svg" alt="Git-Github — Built with ❤️ as part of a self-study journey Git &amp; Github." width="49%">
   </picture></a>
 </p>
 
