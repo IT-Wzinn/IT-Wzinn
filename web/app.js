@@ -550,43 +550,182 @@ function wireSpotlights() {
   });
 }
 
+function wireBackgroundTorch() {
+  const torch = document.getElementById('bg-grid-torch');
+  if (!torch || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let rafId = 0;
+  let tx = window.innerWidth * 0.5;
+  let ty = window.innerHeight * 0.35;
+
+  const paint = () => {
+    rafId = 0;
+    torch.style.setProperty('--bg-mx', `${tx}px`);
+    torch.style.setProperty('--bg-my', `${ty}px`);
+  };
+
+  window.addEventListener('pointermove', (ev) => {
+    tx = ev.clientX;
+    ty = ev.clientY;
+    torch.classList.add('active');
+    if (!rafId) rafId = requestAnimationFrame(paint);
+  }, { passive: true });
+
+  document.addEventListener('pointerleave', () => {
+    torch.classList.remove('active');
+  });
+}
+
+function wireScrollParallax() {
+  const motes = Array.from(document.querySelectorAll('#parallax-motes .h-sq'));
+  if (motes.length === 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let rafId = 0;
+
+  const update = () => {
+    rafId = 0;
+    const sy = window.scrollY || 0;
+    for (const m of motes) {
+      const f = Number(m.dataset.factor || 0);
+      const baseRot = Number(m.dataset.rot || 0);
+      const dy = sy * f;
+      const rot = baseRot + sy * f * 0.08;
+      m.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`;
+    }
+  };
+
+  update();
+  window.addEventListener('scroll', () => {
+    if (!rafId) rafId = requestAnimationFrame(update);
+  }, { passive: true });
+}
+
 function startEmbers() {
   const canvas = document.getElementById('ember-canvas');
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const ctx = canvas.getContext('2d');
   let w = 0;
   let h = 0;
+  let dpr = 1;
+  let mouse = { x: -9999, y: -9999, active: false };
+
   const resize = () => {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.width = `${w}px`;
+    canvas.style.height = `${h}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
   resize();
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', resize, { passive: true });
 
-  const motes = Array.from({ length: 28 }, () => ({
-    x: Math.random() * w,
+  window.addEventListener('pointermove', (ev) => {
+    mouse.x = ev.clientX;
+    mouse.y = ev.clientY;
+    mouse.active = true;
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { mouse.active = false; });
+
+  // Bias neural nodes toward empty left/right outer margins on wide viewports
+  const spawnNodeX = () => {
+    if (w > 1280 && Math.random() < 0.65) {
+      const margin = Math.max(120, (w - 1140) * 0.5 + 30);
+      return Math.random() < 0.5 ? Math.random() * margin : w - Math.random() * margin;
+    }
+    return Math.random() * w;
+  };
+
+  const nodeCount = w > 1280 ? 44 : 26;
+  const nodes = Array.from({ length: nodeCount }, () => ({
+    x: spawnNodeX(),
     y: Math.random() * h,
-    size: 2 + Math.random() * 2.5,
-    vy: 0.16 + Math.random() * 0.34,
-    vx: (Math.random() - 0.5) * 0.16,
-    alpha: 0.12 + Math.random() * 0.34,
+    size: 2 + Math.random() * 2,
+    vx: (Math.random() - 0.5) * 0.28,
+    vy: (Math.random() - 0.5) * 0.24,
+    alpha: 0.22 + Math.random() * 0.34,
   }));
 
+  const embers = Array.from({ length: 24 }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    size: 2 + Math.random() * 2.2,
+    vy: 0.16 + Math.random() * 0.32,
+    vx: (Math.random() - 0.5) * 0.16,
+    alpha: 0.14 + Math.random() * 0.34,
+  }));
+
+  let running = true;
+  document.addEventListener('visibilitychange', () => {
+    running = !document.hidden;
+    if (running) requestAnimationFrame(tick);
+  });
+
   function tick() {
+    if (!running) return;
     ctx.clearRect(0, 0, w, h);
-    const color = state.theme === 'dark' ? '#ffc857' : '#d97706';
-    ctx.fillStyle = color;
-    for (const m of motes) {
+    const isDark = state.theme === 'dark';
+    const nodeColor = isDark ? '255, 200, 87' : '180, 83, 9';
+    const lineBase = isDark ? 0.12 : 0.11;
+    const lineHot = isDark ? 0.38 : 0.32;
+
+    // 1. Update & connect neural constellation nodes
+    for (let i = 0; i < nodes.length; i += 1) {
+      const a = nodes[i];
+      a.x += a.vx;
+      a.y += a.vy;
+      if (a.x < -12) a.x = w + 12;
+      if (a.x > w + 12) a.x = -12;
+      if (a.y < -12) a.y = h + 12;
+      if (a.y > h + 12) a.y = -12;
+
+      for (let j = i + 1; j < nodes.length; j += 1) {
+        const b = nodes[j];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist < 125) {
+          const nearCursor = mouse.active && Math.hypot((a.x + b.x) * 0.5 - mouse.x, (a.y + b.y) * 0.5 - mouse.y) < 190;
+          const alpha = (1 - dist / 125) * (nearCursor ? lineHot : lineBase);
+          ctx.strokeStyle = `rgba(${nodeColor}, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = nearCursor ? 1.1 : 0.75;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+
+      if (mouse.active) {
+        const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+        if (md < 190) {
+          const alpha = (1 - md / 190) * lineHot;
+          ctx.strokeStyle = `rgba(${nodeColor}, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
+      }
+
+      ctx.fillStyle = `rgba(${nodeColor}, ${a.alpha.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.roundRect(a.x - a.size * 0.5, a.y - a.size * 0.5, a.size, a.size, 0.7);
+      ctx.fill();
+    }
+
+    // 2. Soft rising golden embers
+    for (const m of embers) {
       m.y -= m.vy;
       m.x += m.vx;
       if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
       if (m.x < -10) m.x = w + 10;
       if (m.x > w + 10) m.x = -10;
-      ctx.globalAlpha = m.alpha;
+      ctx.fillStyle = `rgba(${nodeColor}, ${m.alpha.toFixed(3)})`;
       ctx.beginPath();
       ctx.roundRect(m.x, m.y, m.size, m.size, 0.8);
       ctx.fill();
     }
+
     requestAnimationFrame(tick);
   }
   tick();
@@ -618,6 +757,8 @@ async function init() {
   buildLinks();
   buildFooterPushBar();
   wireSpotlights();
+  wireBackgroundTorch();
+  wireScrollParallax();
 
   setTheme(initialTheme);
   document.getElementById('theme-toggle').addEventListener('click', () => {

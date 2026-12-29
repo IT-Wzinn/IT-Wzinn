@@ -11,7 +11,42 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <canvas id="ember-canvas" aria-hidden="true"></canvas>
+  <!-- Layered Cyber Amber Ambient Background -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-aurora">
+      <span class="aurora-orb orb-1"></span>
+      <span class="aurora-orb orb-2"></span>
+      <span class="aurora-orb orb-3"></span>
+    </div>
+    <div class="bg-grid-base"></div>
+    <div class="bg-grid-torch" id="bg-grid-torch"></div>
+
+    <div class="side-circuits side-left">
+      <div class="v-trace t1"><span class="v-node top"></span><span class="v-node bot"></span><span class="v-pkt down"></span></div>
+      <div class="v-trace t2"><span class="v-node mid"></span><span class="v-pkt up"></span></div>
+      <div class="v-trace t3"><span class="v-node top"></span><span class="v-node mid-low"></span><span class="v-pkt down slow"></span></div>
+    </div>
+    <div class="side-circuits side-right">
+      <div class="v-trace t1"><span class="v-node top"></span><span class="v-node bot"></span><span class="v-pkt up"></span></div>
+      <div class="v-trace t2"><span class="v-node mid"></span><span class="v-pkt down"></span></div>
+      <div class="v-trace t3"><span class="v-node top"></span><span class="v-node mid-low"></span><span class="v-pkt up slow"></span></div>
+    </div>
+
+    <div class="parallax-motes" id="parallax-motes">
+      <span class="h-sq sq-l1" data-factor="-0.09" data-rot="14"></span>
+      <span class="h-sq sq-l2" data-factor="0.06" data-rot="-18"></span>
+      <span class="h-sq sq-l3" data-factor="-0.13" data-rot="22"></span>
+      <span class="h-sq sq-l4" data-factor="0.1" data-rot="-10"></span>
+      <span class="h-sq sq-l5" data-factor="-0.05" data-rot="8"></span>
+      <span class="h-sq sq-r1" data-factor="0.08" data-rot="-16"></span>
+      <span class="h-sq sq-r2" data-factor="-0.11" data-rot="20"></span>
+      <span class="h-sq sq-r3" data-factor="0.14" data-rot="-12"></span>
+      <span class="h-sq sq-r4" data-factor="-0.07" data-rot="12"></span>
+      <span class="h-sq sq-r5" data-factor="0.05" data-rot="-24"></span>
+    </div>
+
+    <canvas id="ember-canvas"></canvas>
+  </div>
 
   <header class="topbar">
     <div class="topbar-inner">
