@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="26" viewBox="0 0 1280 26" aria-hidden="true">
+  <defs>
+    <linearGradient id="pkt-r" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D97706" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#92400E" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#FFF7DE" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="pkt-l" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#D97706" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#92400E" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#FFF7DE" stop-opacity="1"/>
+    </linearGradient>
+    <style>@keyframes busRight{ 0%{transform:translateX(0);opacity:0;} 10%{opacity:0.95;} 88%{opacity:0.95;} 100%{transform:translateX(1136px);opacity:0;} } @keyframes busLeft{ 0%{transform:translateX(0);opacity:0;} 10%{opacity:0.88;} 88%{opacity:0.88;} 100%{transform:translateX(-1136px);opacity:0;} } @keyframes beaconPulse{ 0%,70%,100%{opacity:0.4;transform:scale(1);} 20%{opacity:1;transform:scale(1.32);} 42%{opacity:0.5;transform:scale(1);} } @keyframes softGlow{ 0%,100%{opacity:0.7;} 50%{opacity:1;} } .bus-r{animation:busRight 4.44s linear infinite;animation-delay:0.90s;} .bus-l{animation:busLeft 4.86s linear infinite;animation-delay:2.40s;} .beacon{transform-box:fill-box;transform-origin:center;animation:beaconPulse 2.8s ease-in-out infinite;} .glow-pulse{animation:softGlow 2.4s ease-in-out infinite;} @media (prefers-reduced-motion:reduce){ *{animation:none !important;} .bus-pkt{opacity:0 !important;} }</style>
+  </defs>
+  
+    <line x1="56" y1="13" x2="1224" y2="13" stroke="#E8DCC8" stroke-width="1.2" stroke-dasharray="4 6"/>
+    <polyline points="74,13 196,13 208,9 272,9 284,13" fill="none" stroke="#F8DCA8" stroke-width="1.1" opacity="0.72"/>
+    <polyline points="1206,13 1084,13 1072,9 1008,9 996,13" fill="none" stroke="#F8DCA8" stroke-width="1.1" opacity="0.72"/>
+    <rect x="53" y="10" width="6" height="6" rx="1.6" fill="#D97706" class="beacon" style="animation-delay:0.90s"/>
+    <rect x="636" y="9" width="8" height="8" rx="2" fill="#FCF8F2" stroke="#D97706" stroke-width="1.3" class="glow-pulse"/>
+    <rect x="1221" y="10" width="6" height="6" rx="1.6" fill="#D97706" class="beacon" style="animation-delay:2.40s"/>
+  
+  <rect x="56" y="11.5" width="32" height="3" rx="1.5" fill="url(#pkt-r)" class="bus-pkt bus-r" opacity="0"/>
+  <rect x="1192" y="11.5" width="32" height="3" rx="1.5" fill="url(#pkt-l)" class="bus-pkt bus-l" opacity="0"/>
+</svg>

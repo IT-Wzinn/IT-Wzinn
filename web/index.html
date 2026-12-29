@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WZINN — Interactive Cyber Amber Profile</title>
+  <meta name="description" content="Interactive GitHub profile of Lu Quoc Vinh (IT-Wzinn) — AI Engineer building intelligent systems & sleek web products." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="ember-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="brand-label">IT-WZINN // INTERACTIVE</span>
+      </div>
+      <div class="topbar-actions">
+        <a id="github-top-link" class="pill-link" href="https://github.com/IT-Wzinn" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle light or dark theme">
+          <span class="theme-icon" id="theme-icon">☀</span>
+          <span id="theme-label">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- 1. HEADER -->
+    <section class="card spotlight-card header-card" data-spotlight>
+      <div class="header-left">
+        <div class="portrait-frame" id="portrait-frame" title="Move cursor across the portrait">
+          <div class="portrait-grid" id="portrait-grid" aria-label="Interactive pixel portrait"></div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="eyebrow">
+          <span class="pulse-sq"></span>
+          <span id="header-tag">IT-Wzinn // PROFILE</span>
+        </div>
+        <div class="wordmark-shell" id="wordmark-shell" title="Move cursor across the letters">
+          <div class="wordmark-grid" id="wordmark-grid" aria-label="WZINN pixel wordmark"></div>
+        </div>
+        <h1 class="role" id="role-text"></h1>
+        <p class="location-line">
+          <svg class="pin-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 21.5s-6.5-5.8-6.5-11a6.5 6.5 0 1 1 13 0c0 5.2-6.5 11-6.5 11z" stroke-linejoin="round" />
+            <circle cx="12" cy="10.2" r="2.2" />
+          </svg>
+          <span id="location-text"></span>
+          <span class="term-cursor" aria-hidden="true"></span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. MARQUEE -->
+    <section class="card marquee-card" aria-label="Live status telemetry">
+      <div class="marquee-badge"><span class="live-sq"></span><span id="marquee-badge-text">LIVE</span></div>
+      <div class="marquee-viewport">
+        <div class="marquee-track" id="marquee-track"></div>
+      </div>
+    </section>
+
+    <div class="bus-divider" aria-hidden="true"><span class="bus-node"></span><span class="bus-pkt pkt-r"></span><span class="bus-pkt pkt-l"></span><span class="bus-mid"></span><span class="bus-node"></span></div>
+
+    <!-- 3. ABOUT -->
+    <section class="card spotlight-card" data-spotlight>
+      <div class="card-head">
+        <div class="card-title"><span class="title-sq"></span>ABOUT</div>
+        <div class="card-meta">git log --graph --oneline</div>
+      </div>
+      <div class="git-log" id="git-log"></div>
+    </section>
+
+    <div class="bus-divider alt" aria-hidden="true"><span class="bus-node"></span><span class="bus-pkt pkt-r"></span><span class="bus-pkt pkt-l"></span><span class="bus-mid"></span><span class="bus-node"></span></div>
+
+    <!-- 4. STACK -->
+    <section class="card spotlight-card" data-spotlight>
+      <div class="card-head">
+        <div class="card-title"><span class="title-sq"></span>TECH STACK</div>
+        <div class="card-meta" id="stack-meta">16 tools · hover tiles</div>
+      </div>
+      <div class="stack-grid" id="stack-grid"></div>
+    </section>
+
+    <div class="bus-divider" aria-hidden="true"><span class="bus-node"></span><span class="bus-pkt pkt-r"></span><span class="bus-pkt pkt-l"></span><span class="bus-mid"></span><span class="bus-node"></span></div>
+
+    <!-- 5. STATS + LANGUAGES -->
+    <div class="pair-grid">
+      <section class="card spotlight-card" data-spotlight>
+        <div class="card-head">
+          <div class="card-title"><span class="title-sq"></span>STATS</div>
+          <div class="card-meta" id="stats-meta"></div>
+        </div>
+        <div class="stats-towers" id="stats-towers"></div>
+        <div class="card-foot" id="stats-foot">log scale · hover towers</div>
+      </section>
+
+      <section class="card spotlight-card" data-spotlight>
+        <div class="card-head">
+          <div class="card-title"><span class="title-sq"></span>LANGUAGES</div>
+          <div class="card-meta" id="lang-meta"></div>
+        </div>
+        <div class="lang-layout">
+          <div class="lang-grid" id="lang-grid" aria-label="10x10 language share grid"></div>
+          <div class="lang-legend" id="lang-legend"></div>
+        </div>
+        <div class="card-foot">1 square = 1% · hover legend to isolate</div>
+      </section>
+    </div>
+
+    <!-- 6. STREAK -->
+    <section class="card spotlight-card" data-spotlight>
+      <div class="card-head">
+        <div class="card-title"><span class="title-sq"></span>STREAK</div>
+        <div class="card-meta" id="streak-meta"></div>
+      </div>
+      <div class="streak-layout">
+        <div class="calendar-wrap">
+          <div class="month-row" id="month-row"></div>
+          <div class="heatmap-grid" id="heatmap-grid" aria-label="Contribution calendar"></div>
+          <div class="heatmap-legend">
+            <span id="streak-hint">Hover any day for exact count</span>
+            <div class="scale-legend">
+              <span>Less</span>
+              <span class="scale-sq" data-lvl="0"></span>
+              <span class="scale-sq" data-lvl="1"></span>
+              <span class="scale-sq" data-lvl="2"></span>
+              <span class="scale-sq" data-lvl="3"></span>
+              <span class="scale-sq" data-lvl="4"></span>
+              <span>More</span>
+            </div>
+          </div>
+        </div>
+        <div class="streak-metrics" id="streak-metrics"></div>
+      </div>
+    </section>
+
+    <div class="bus-divider alt" aria-hidden="true"><span class="bus-node"></span><span class="bus-pkt pkt-r"></span><span class="bus-pkt pkt-l"></span><span class="bus-mid"></span><span class="bus-node"></span></div>
+
+    <!-- 7. PROJECTS -->
+    <section class="card spotlight-card projects-heading" data-spotlight>
+      <div class="card-title"><span class="title-sq"></span>PROJECTS</div>
+      <div class="card-meta" id="projects-meta">4 selected repositories</div>
+    </section>
+
+    <div class="projects-grid" id="projects-grid"></div>
+
+    <!-- 8. LINKS -->
+    <div class="links-grid" id="links-grid"></div>
+
+    <div class="bus-divider" aria-hidden="true"><span class="bus-node"></span><span class="bus-pkt pkt-r"></span><span class="bus-pkt pkt-l"></span><span class="bus-mid"></span><span class="bus-node"></span></div>
+
+    <!-- 9. FOOTER -->
+    <footer class="card spotlight-card footer-card" data-spotlight>
+      <div class="footer-cmd">
+        <span>$ git push origin main</span>
+        <span class="term-cursor" aria-hidden="true"></span>
+      </div>
+      <div class="push-bar" id="push-bar" role="button" tabindex="0" title="Click to replay push animation"></div>
+      <button id="push-replay" class="footer-done" type="button">Everything up-to-date</button>
+    </footer>
+  </main>
+
+  <div id="heatmap-tooltip" class="tooltip" role="tooltip" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

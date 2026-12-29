@@ -7,6 +7,20 @@
 
 <p align="center">
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/marquee-dark.svg">
+  <img src="./profile/cards/marquee-light.svg" alt="Live status — STATUS: BUILDING AI SYSTEMS, HO CHI MINH CITY, VIETNAM, PYTORCH · LLM AGENTS · FULL-STACK, OPEN TO COLLABORATE, IT-WZINN // LIVE PROFILE" width="100%">
+</picture>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/divider-1-dark.svg">
+  <img src="./profile/cards/divider-1-light.svg" alt="" width="100%">
+</picture>
+</p>
+
+<p align="center">
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg">
   <img src="./profile/cards/about-light.svg" alt="About — git log timeline" width="100%">
 </picture>
@@ -14,8 +28,22 @@
 
 <p align="center">
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/divider-2-dark.svg">
+  <img src="./profile/cards/divider-2-light.svg" alt="" width="100%">
+</picture>
+</p>
+
+<p align="center">
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg">
   <img src="./profile/cards/stack-light.svg" alt="Tech Stack — 16 tools" width="100%">
+</picture>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/divider-3-dark.svg">
+  <img src="./profile/cards/divider-3-light.svg" alt="" width="100%">
 </picture>
 </p>
 
@@ -34,6 +62,13 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg">
   <img src="./profile/cards/streak-light.svg" alt="Contribution Streak — full year graph" width="100%">
+</picture>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/divider-4-dark.svg">
+  <img src="./profile/cards/divider-4-light.svg" alt="" width="100%">
 </picture>
 </p>
 
@@ -83,6 +118,13 @@
     <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-4-dark.svg">
     <img src="./profile/cards/link-4-light.svg" alt="Portfolio (myportfolio.vercel.app)" width="23%">
   </picture></a>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/divider-1-dark.svg">
+  <img src="./profile/cards/divider-1-light.svg" alt="" width="100%">
+</picture>
 </p>
 
 <p align="center">

@@ -508,51 +508,53 @@ class FontEmbedder {
   }
 }
 
-function buildLoopCss(durationSec, extraCss = '') {
-  // 12s cinematic loop with lively ambient motion during hold + crisp reduced-motion fallback
+function buildLoopCss(durationSec, extraCss = '', phaseOffset = 0) {
+  // 12s cinematic loop shifted by cascade phaseOffset so frame 0% stays readable while clear->build cascades top-to-bottom
+  const shift = Math.min(10, Math.max(0, (phaseOffset / durationSec) * 100));
+  const k = (pct) => fmt(Math.min(99.5, pct + shift));
   return `
     text{font-family:'JBMono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
     .sq{transform-box:fill-box;transform-origin:center;}
     .bar-grow{transform-box:fill-box;transform-origin:left center;}
     @keyframes popWave{
-      0%,64%{opacity:1;transform:scale(1);}
-      71%{opacity:0.06;transform:scale(0.5);}
-      78%{opacity:0.06;transform:scale(0.5);}
-      85%{opacity:1;transform:scale(1.12);}
-      90%,100%{opacity:1;transform:scale(1);}
+      0%,${k(54)}%{opacity:1;transform:scale(1);}
+      ${k(61)}%{opacity:0.06;transform:scale(0.5);}
+      ${k(68)}%{opacity:0.06;transform:scale(0.5);}
+      ${k(75)}%{opacity:1;transform:scale(1.12);}
+      ${k(80)}%,100%{opacity:1;transform:scale(1);}
     }
     @keyframes flipTile{
-      0%,64%{opacity:1;transform:scaleX(1) scaleY(1);}
-      71%{opacity:0.05;transform:scaleX(0.08) scaleY(0.88);}
-      78%{opacity:0.05;transform:scaleX(0.08) scaleY(0.88);}
-      85%{opacity:1;transform:scaleX(1.06) scaleY(1.02);}
-      90%,100%{opacity:1;transform:scaleX(1) scaleY(1);}
+      0%,${k(54)}%{opacity:1;transform:scaleX(1) scaleY(1);}
+      ${k(61)}%{opacity:0.05;transform:scaleX(0.08) scaleY(0.88);}
+      ${k(68)}%{opacity:0.05;transform:scaleX(0.08) scaleY(0.88);}
+      ${k(75)}%{opacity:1;transform:scaleX(1.06) scaleY(1.02);}
+      ${k(80)}%,100%{opacity:1;transform:scaleX(1) scaleY(1);}
     }
     @keyframes fadeWave{
-      0%,64%{opacity:1;}
-      72%{opacity:0;}
-      79%{opacity:0;}
-      88%,100%{opacity:1;}
+      0%,${k(54)}%{opacity:1;}
+      ${k(62)}%{opacity:0;}
+      ${k(69)}%{opacity:0;}
+      ${k(78)}%,100%{opacity:1;}
     }
     @keyframes drawLine{
-      0%,64%{stroke-dashoffset:0;opacity:1;}
-      72%{stroke-dashoffset:240;opacity:0;}
-      79%{stroke-dashoffset:240;opacity:0;}
-      92%,100%{stroke-dashoffset:0;opacity:1;}
+      0%,${k(54)}%{stroke-dashoffset:0;opacity:1;}
+      ${k(62)}%{stroke-dashoffset:240;opacity:0;}
+      ${k(69)}%{stroke-dashoffset:240;opacity:0;}
+      ${k(82)}%,100%{stroke-dashoffset:0;opacity:1;}
     }
     @keyframes dropBlock{
-      0%,64%{opacity:1;transform:translateY(0) scale(1);}
-      72%{opacity:0;transform:translateY(-14px) scale(0.75);}
-      79%{opacity:0;transform:translateY(-22px) scale(0.75);}
-      86%{opacity:1;transform:translateY(2px) scale(1.05);}
-      90%,100%{opacity:1;transform:translateY(0) scale(1);}
+      0%,${k(54)}%{opacity:1;transform:translateY(0) scale(1);}
+      ${k(62)}%{opacity:0;transform:translateY(-14px) scale(0.75);}
+      ${k(69)}%{opacity:0;transform:translateY(-22px) scale(0.75);}
+      ${k(76)}%{opacity:1;transform:translateY(2px) scale(1.05);}
+      ${k(80)}%,100%{opacity:1;transform:translateY(0) scale(1);}
     }
     @keyframes barFill{
-      0%,64%{transform:scaleX(1);opacity:1;}
-      72%{transform:scaleX(0);opacity:0;}
-      79%{transform:scaleX(0);opacity:0;}
-      89%{transform:scaleX(1.02);opacity:1;}
-      93%,100%{transform:scaleX(1);opacity:1;}
+      0%,${k(54)}%{transform:scaleX(1);opacity:1;}
+      ${k(62)}%{transform:scaleX(0);opacity:0;}
+      ${k(69)}%{transform:scaleX(0);opacity:0;}
+      ${k(79)}%{transform:scaleX(1.02);opacity:1;}
+      ${k(83)}%,100%{transform:scaleX(1);opacity:1;}
     }
     @keyframes beaconPulse{
       0%,70%,100%{opacity:0.35;transform:scale(1);}
@@ -576,6 +578,34 @@ function buildLoopCss(durationSec, extraCss = '') {
       70%{transform:scale(1.7);opacity:0;}
       100%{transform:scale(1.7);opacity:0;}
     }
+    @keyframes emberFloatA{
+      0%{transform:translate(0,10px) scale(0.7);opacity:0;}
+      18%{opacity:0.52;}
+      55%{transform:translate(4px,-14px) scale(1);opacity:0.42;}
+      85%{opacity:0.18;}
+      100%{transform:translate(-3px,-34px) scale(0.6);opacity:0;}
+    }
+    @keyframes emberFloatB{
+      0%{transform:translate(0,8px) scale(0.75);opacity:0;}
+      22%{opacity:0.44;}
+      60%{transform:translate(-5px,-16px) scale(1.05);opacity:0.34;}
+      88%{opacity:0.14;}
+      100%{transform:translate(3px,-32px) scale(0.65);opacity:0;}
+    }
+    @keyframes auraPulse{
+      0%,100%{stroke-opacity:0.3;}
+      50%{stroke-opacity:0.92;}
+    }
+    @keyframes glintPulse{
+      0%,36%,100%{opacity:0;transform:scale(0.6);}
+      48%{opacity:0.95;transform:scale(1.18);}
+      60%{opacity:0.25;transform:scale(0.95);}
+      70%{opacity:0;transform:scale(0.6);}
+    }
+    @keyframes cornerDrift{
+      0%,100%{transform:translate(0,0);opacity:0.45;}
+      50%{transform:translate(2px,-2.5px);opacity:0.95;}
+    }
     .anim-pop{animation:popWave ${durationSec}s cubic-bezier(0.22,1,0.36,1) infinite;}
     .anim-flip{transform-box:fill-box;transform-origin:center;animation:flipTile ${durationSec}s cubic-bezier(0.22,1,0.36,1) infinite;}
     .anim-fade{animation:fadeWave ${durationSec}s ease-in-out infinite;}
@@ -587,13 +617,46 @@ function buildLoopCss(durationSec, extraCss = '') {
     .nudge{transform-box:fill-box;transform-origin:center;animation:arrowNudge 2.2s ease-in-out infinite;}
     .glow-pulse{animation:softGlow 2.4s ease-in-out infinite;}
     .halo-ring{transform-box:fill-box;transform-origin:center;animation:haloRing 2.4s cubic-bezier(0.2,0.8,0.2,1) infinite;}
+    .ember-a{transform-box:fill-box;transform-origin:center;animation:emberFloatA 6.8s ease-in-out infinite;}
+    .ember-b{transform-box:fill-box;transform-origin:center;animation:emberFloatB 8.2s ease-in-out infinite;}
+    .aura-frame{animation:auraPulse 5s ease-in-out infinite;}
+    .glint{transform-box:fill-box;transform-origin:center;animation:glintPulse 4.2s ease-in-out infinite;}
+    .corner-drift{transform-box:fill-box;transform-origin:center;animation:cornerDrift 4.4s ease-in-out infinite;}
     ${extraCss}
     @media (prefers-reduced-motion:reduce){
       *{animation:none !important;transition:none !important;}
       .sq,.anim-pop,.anim-flip,.anim-fade,.anim-drop,.anim-draw,.anim-bar,.name-on,.streak-hot,.beacon,.twinkle,.nudge,.glow-pulse{opacity:1 !important;transform:none !important;stroke-dashoffset:0 !important;}
-      .shimmer-rect,.signal-dot,.scan-beam,.halo-ring,.comet-dot{opacity:0 !important;}
+      .shimmer-rect,.signal-dot,.scan-beam,.halo-ring,.comet-dot,.ember-a,.ember-b,.glint,.bus-pkt{opacity:0 !important;}
+      .marquee-track-a{transform:none !important;}
+      .marquee-track-b{display:none !important;}
     }
   `.replace(/\s+/g, ' ').trim();
+}
+
+function renderEmbers(zones, p, seed, enabled = true) {
+  if (!enabled) return '';
+  const rand = seededRand(seed);
+  const colors = [p.squares[2], p.squares[3], p.shimmer];
+  const out = [];
+  for (const z of zones) {
+    for (let i = 0; i < z.count; i += 1) {
+      const x = z.x + rand() * z.w;
+      const y = z.y + rand() * z.h;
+      const sz = 2 + Math.floor(rand() * 3);
+      const fill = colors[Math.floor(rand() * colors.length)];
+      const cls = i % 2 === 0 ? 'ember-a' : 'ember-b';
+      const dur = (5.6 + rand() * 3.8).toFixed(2);
+      const delay = (rand() * 5.2).toFixed(2);
+      out.push(
+        `<rect x="${fmt(x)}" y="${fmt(y)}" width="${sz}" height="${sz}" rx="0.9" fill="${fill}" class="${cls}" style="animation-duration:${dur}s;animation-delay:${delay}s" opacity="0"/>`
+      );
+    }
+  }
+  return `<g>${out.join('')}</g>`;
+}
+
+function getCascade(config, key) {
+  return Number(config.animation?.cascade?.[key] ?? 0);
 }
 
 function wrapSvg({ width, height, title, fontCss, css, defs = '', body, p, rx = 16 }) {
@@ -810,10 +873,37 @@ async function renderHeaderCard(config, avatar, theme, embedder) {
     .cursor-sq{animation:cursorBlink 1.15s steps(1) infinite;}
   `;
 
+  const livingGlints = [
+    { c: 12, r: 19, delay: '0.2s', dur: '4.2s', sz: 5.5 },
+    { c: 23, r: 20, delay: '0.35s', dur: '4.2s', sz: 5.5 },
+    { c: 18, r: 8, delay: '1.6s', dur: '4.8s', sz: 6 },
+    { c: 26, r: 13, delay: '2.7s', dur: '4.6s', sz: 5.5 },
+    { c: 11, r: 12, delay: '3.4s', dur: '5.0s', sz: 5 },
+  ].map((g) => `<rect x="${fmt(pOriginX + g.c * (pCell + pGap) + (pCell - g.sz) / 2)}" y="${fmt(pOriginY + g.r * (pCell + pGap) + (pCell - g.sz) / 2)}" width="${g.sz}" height="${g.sz}" rx="1.6" fill="${p.shimmer}" class="glint" style="animation-delay:${g.delay};animation-duration:${g.dur}" opacity="0"/>`).join('');
+
+  const pFrameX = pOriginX - pFramePad;
+  const pFrameY = pOriginY - pFramePad;
+  const pFrameS = pTotal + pFramePad * 2;
+  const portraitCornerMotes = [
+    { x: pFrameX - 7, y: pFrameY + 8, d: '0s', c: p.squares[3] },
+    { x: pFrameX + pFrameS + 2, y: pFrameY + 12, d: '1.1s', c: p.squares[4] },
+    { x: pFrameX - 6, y: pFrameY + pFrameS - 14, d: '2.2s', c: p.squares[2] },
+    { x: pFrameX + pFrameS + 3, y: pFrameY + pFrameS - 10, d: '3.1s', c: p.squares[3] },
+  ].map((m) => `<rect x="${fmt(m.x)}" y="${fmt(m.y)}" width="5" height="5" rx="1.4" fill="${m.c}" class="corner-drift" style="animation-delay:${m.d}"/>`).join('');
+
+  const headerEmbers = renderEmbers([
+    { x: 12, y: 50, w: 24, h: 320, count: 5 },
+    { x: 400, y: 40, w: 24, h: 340, count: 5 },
+    { x: 1200, y: 60, w: 62, h: 310, count: 6 },
+  ], p, 9101, config.embers?.enabled !== false);
+
   const body = `
+    ${headerEmbers}
     ${renderCornerPixels(W, H, p)}
-    <rect x="${pOriginX - pFramePad}" y="${pOriginY - pFramePad}" width="${fmt(pTotal + pFramePad * 2)}" height="${fmt(pTotal + pFramePad * 2)}" rx="12" fill="url(#portrait-glow)" stroke="${p.border}" stroke-width="1.2"/>
+    <rect x="${pFrameX}" y="${pFrameY}" width="${fmt(pFrameS)}" height="${fmt(pFrameS)}" rx="12" fill="url(#portrait-glow)" stroke="${p.accent}" stroke-width="1.3" class="aura-frame"/>
+    ${portraitCornerMotes}
     <g>${portraitRects.join('')}</g>
+    <g>${livingGlints}</g>
     <g clip-path="url(#portrait-clip)">
       <rect class="scan-beam" x="${pOriginX}" y="${pOriginY}" width="${fmt(pTotal)}" height="28" fill="url(#scan-grad)" opacity="0"/>
     </g>
@@ -846,7 +936,7 @@ async function renderHeaderCard(config, avatar, theme, embedder) {
     height: H,
     title: `${name} — ${role}`,
     fontCss,
-    css: buildLoopCss(dur, extraCss),
+    css: buildLoopCss(dur, extraCss, getCascade(config, 'header')),
     defs,
     body,
     p,
@@ -921,7 +1011,7 @@ async function renderAboutCard(config, theme, embedder) {
     height: H,
     title: 'About — git log graph',
     fontCss,
-    css: buildLoopCss(dur, aboutExtraCss),
+    css: buildLoopCss(dur, aboutExtraCss, getCascade(config, 'about')),
     body,
     p,
   });
@@ -978,7 +1068,7 @@ async function renderStackCard(config, theme, embedder) {
     height: H,
     title: 'Tech Stack — 16 tools',
     fontCss,
-    css: buildLoopCss(dur),
+    css: buildLoopCss(dur, '', getCascade(config, 'stack')),
     body,
     p,
   });
@@ -1088,7 +1178,7 @@ async function renderStatsCard(config, data, theme, embedder) {
     height: H,
     title: 'GitHub Stats — stacked block towers',
     fontCss,
-    css: buildLoopCss(dur, statsExtraCss),
+    css: buildLoopCss(dur, statsExtraCss, getCascade(config, 'stats')),
     body,
     p,
   });
@@ -1166,7 +1256,7 @@ async function renderLanguagesCard(config, data, theme, embedder) {
     height: H,
     title: 'Languages — 10x10 grid',
     fontCss,
-    css: buildLoopCss(dur),
+    css: buildLoopCss(dur, '', getCascade(config, 'languages')),
     body,
     p,
   });
@@ -1320,7 +1410,7 @@ async function renderStreakCard(config, data, theme, embedder) {
     height: H,
     title: `Contribution Streak — ${totalStr} total, ${longStr} longest`,
     fontCss,
-    css: buildLoopCss(dur, extraCss),
+    css: buildLoopCss(dur, extraCss, getCascade(config, 'streak')),
     body,
     p,
   });
@@ -1339,7 +1429,12 @@ async function renderProjectsHeading(config, count, theme, embedder) {
     return `<rect x="${W - 110 + i * 16}" y="34" width="11" height="11" rx="2.6" fill="${c}" class="beacon" style="animation-delay:${delay}s"/>`;
   }).join('');
 
+  const projEmbers = renderEmbers([
+    { x: 220, y: 26, w: 790, h: 40, count: 10 },
+  ], p, 9202, config.embers?.enabled !== false);
+
   const body = `
+    ${projEmbers}
     ${renderCardLabel(38, 33, 'PROJECTS', p)}
     <text x="${W - 134}" y="45" text-anchor="end" font-size="12" fill="${p.muted}">${esc(rightText)}</text>
     ${trail}
@@ -1350,7 +1445,7 @@ async function renderProjectsHeading(config, count, theme, embedder) {
     height: H,
     title: 'Projects',
     fontCss,
-    css: buildLoopCss(dur),
+    css: buildLoopCss(dur, '', getCascade(config, 'projects')),
     body,
     p,
   });
@@ -1412,7 +1507,7 @@ async function renderProjectCard(config, project, index, theme, embedder) {
     height: H,
     title: `${project.name} — ${project.description}`,
     fontCss,
-    css: buildLoopCss(dur),
+    css: buildLoopCss(dur, '', getCascade(config, 'projects')),
     body,
     p,
   });
@@ -1444,7 +1539,7 @@ async function renderLinkCard(config, link, index, theme, embedder) {
     height: H,
     title: `${link.label} — ${link.handle}`,
     fontCss,
-    css: buildLoopCss(dur),
+    css: buildLoopCss(dur, '', getCascade(config, 'links')),
     body,
     p,
     rx: 14,
@@ -1493,9 +1588,15 @@ async function renderFooterCard(config, theme, embedder) {
     .term-cur{animation:termBlink 1.1s steps(1) infinite;}
   `;
 
+  const footerEmbers = renderEmbers([
+    { x: 248, y: 26, w: 96, h: 68, count: 6 },
+    { x: 938, y: 26, w: 102, h: 68, count: 6 },
+  ], p, 9303, config.embers?.enabled !== false);
+
   const body = `
+    ${footerEmbers}
     <text x="38" y="61" font-size="14" font-weight="700" fill="${p.text}">${esc(cmd)}</text>
-    <rect x="${38 + cmd.length * 8.4 + 6}" y="49" width="7" height="13" rx="1.6" fill="${p.accent}" class="term-cur"/>
+    <rect x="${38 + Math.round(cmd.length * 8.15) - 4}" y="49" width="7" height="13" rx="1.6" fill="${p.accent}" class="term-cur"/>
     ${baseBar.join('')}
     ${activeBar.join('')}
     <rect x="${barX}" y="${barY - 1}" width="44" height="${sq + 2}" rx="4" fill="${p.shimmer}" class="comet-dot" opacity="0"/>
@@ -1507,10 +1608,179 @@ async function renderFooterCard(config, theme, embedder) {
     height: H,
     title: 'git push origin main — Everything up-to-date',
     fontCss,
-    css: buildLoopCss(dur, footerExtraCss),
+    css: buildLoopCss(dur, footerExtraCss, getCascade(config, 'footer')),
     body,
     p,
   });
+}
+
+// ---------- 10. TELEMETRY MARQUEE STRIP (1280 x 44) ----------
+async function renderMarqueeCard(config, theme, embedder) {
+  const p = config.palette[theme];
+  const dur = config.animation.durationSeconds;
+  const speed = Number(config.marquee?.speedSeconds || 24);
+  const badge = String(config.marquee?.badge || 'LIVE');
+  const items = config.marquee?.items?.length
+    ? config.marquee.items
+    : ['STATUS: BUILDING AI SYSTEMS', config.location.toUpperCase(), `${config.displayName} // PROFILE`];
+
+  const W = 1280;
+  const H = 44;
+  const viewX = 104;
+  const viewW = W - viewX - 18;
+  const fontSize = 11.4;
+  const charW = fontSize * 0.6;
+  const itemGap = 24;
+  const sepW = 6;
+
+  const trackParts = [];
+  let cursor = 16;
+  for (const item of items) {
+    const label = String(item);
+    trackParts.push(`<text x="${fmt(cursor)}" y="26.2" font-size="${fontSize}" font-weight="700" letter-spacing="0.6" fill="${p.text}">${esc(label)}</text>`);
+    cursor += label.length * (charW + 0.6) + itemGap * 0.5;
+    trackParts.push(`<rect x="${fmt(cursor)}" y="19.5" width="${sepW}" height="${sepW}" rx="1.6" fill="${p.accent}"/>`);
+    cursor += sepW + itemGap * 0.5;
+  }
+  const trackW = Math.max(viewW, Math.ceil(cursor - 16));
+  const trackMarkup = trackParts.join('');
+
+  const extraCss = `
+    @keyframes marqueeScroll{
+      0%{transform:translateX(0);}
+      100%{transform:translateX(-${trackW}px);}
+    }
+    .marquee-track-a{animation:marqueeScroll ${speed}s linear infinite;}
+    .marquee-track-b{animation:marqueeScroll ${speed}s linear infinite;}
+    @keyframes liveBlink{
+      0%,48%,100%{opacity:1;}
+      52%,92%{opacity:0.2;}
+    }
+    .live-dot{animation:liveBlink 1.4s steps(1) infinite;}
+  `;
+
+  const defs = `
+    <clipPath id="mq-clip">
+      <rect x="${viewX}" y="4" width="${viewW}" height="${H - 8}" rx="4"/>
+    </clipPath>
+    <linearGradient id="mq-fade-left" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${p.card}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="${p.card}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mq-fade-right" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${p.card}" stop-opacity="0"/>
+      <stop offset="100%" stop-color="${p.card}" stop-opacity="1"/>
+    </linearGradient>
+  `;
+
+  const body = `
+    <g transform="translate(14 10)">
+      <rect width="74" height="24" rx="6" fill="${p.badgeBg}" stroke="${p.accent}" stroke-opacity="0.48" stroke-width="1"/>
+      <rect x="10" y="8.5" width="7" height="7" rx="1.8" fill="${p.accent}" class="live-dot"/>
+      <text x="24" y="16" font-size="11" font-weight="700" letter-spacing="1.2" fill="${p.badgeText}">${esc(badge)}</text>
+    </g>
+
+    <g clip-path="url(#mq-clip)">
+      <g transform="translate(${viewX} 0)">
+        <g class="marquee-track-a">${trackMarkup}</g>
+        <g class="marquee-track-b" transform="translate(${trackW} 0)">${trackMarkup}</g>
+      </g>
+      <rect x="${viewX}" y="4" width="16" height="${H - 8}" fill="url(#mq-fade-left)"/>
+      <rect x="${viewX + viewW - 24}" y="4" width="24" height="${H - 8}" fill="url(#mq-fade-right)"/>
+    </g>
+  `;
+
+  const fontCss = await embedder.createFontCss(`${badge}${items.join('')}`);
+  return wrapSvg({
+    width: W,
+    height: H,
+    title: `Status telemetry — ${items.join(' · ')}`,
+    fontCss,
+    css: buildLoopCss(dur, extraCss, getCascade(config, 'marquee')),
+    defs,
+    body,
+    p,
+    rx: 12,
+  });
+}
+
+// ---------- 11. DATA BUS DIVIDERS (transparent 1280 x 26) ----------
+function renderDividerCard(config, variant, theme) {
+  const p = config.palette[theme];
+  const W = 1280;
+  const H = 26;
+  const midY = 13;
+  const leftX = 56;
+  const centerX = 640;
+  const rightX = 1224;
+  const speedA = (3.8 + variant * 0.32).toFixed(2);
+  const speedB = (4.3 + variant * 0.28).toFixed(2);
+  const delayA = (variant * 0.45).toFixed(2);
+  const delayB = (variant * 0.65 + 1.1).toFixed(2);
+  const pktW = 20 + (variant % 3) * 6;
+
+  const bracketOffset = 140 + (variant % 2) * 70;
+  const stepDir = variant % 2 === 0 ? -4 : 4;
+  const traces = `
+    <line x1="${leftX}" y1="${midY}" x2="${rightX}" y2="${midY}" stroke="${p.border}" stroke-width="1.2" stroke-dasharray="4 6"/>
+    <polyline points="${leftX + 18},${midY} ${leftX + bracketOffset},${midY} ${leftX + bracketOffset + 12},${midY + stepDir} ${leftX + bracketOffset + 76},${midY + stepDir} ${leftX + bracketOffset + 88},${midY}" fill="none" stroke="${p.squares[1]}" stroke-width="1.1" opacity="0.72"/>
+    <polyline points="${rightX - 18},${midY} ${rightX - bracketOffset},${midY} ${rightX - bracketOffset - 12},${midY + stepDir} ${rightX - bracketOffset - 76},${midY + stepDir} ${rightX - bracketOffset - 88},${midY}" fill="none" stroke="${p.squares[1]}" stroke-width="1.1" opacity="0.72"/>
+    <rect x="${leftX - 3}" y="${midY - 3}" width="6" height="6" rx="1.6" fill="${p.squares[3]}" class="beacon" style="animation-delay:${delayA}s"/>
+    <rect x="${centerX - 4}" y="${midY - 4}" width="8" height="8" rx="2" fill="${p.card}" stroke="${p.accent}" stroke-width="1.3" class="glow-pulse"/>
+    <rect x="${rightX - 3}" y="${midY - 3}" width="6" height="6" rx="1.6" fill="${p.squares[3]}" class="beacon" style="animation-delay:${delayB}s"/>
+  `;
+
+  const css = `
+    @keyframes busRight{
+      0%{transform:translateX(0);opacity:0;}
+      10%{opacity:0.95;}
+      88%{opacity:0.95;}
+      100%{transform:translateX(${rightX - leftX - pktW}px);opacity:0;}
+    }
+    @keyframes busLeft{
+      0%{transform:translateX(0);opacity:0;}
+      10%{opacity:0.88;}
+      88%{opacity:0.88;}
+      100%{transform:translateX(-${rightX - leftX - pktW}px);opacity:0;}
+    }
+    @keyframes beaconPulse{
+      0%,70%,100%{opacity:0.4;transform:scale(1);}
+      20%{opacity:1;transform:scale(1.32);}
+      42%{opacity:0.5;transform:scale(1);}
+    }
+    @keyframes softGlow{
+      0%,100%{opacity:0.7;}
+      50%{opacity:1;}
+    }
+    .bus-r{animation:busRight ${speedA}s linear infinite;animation-delay:${delayA}s;}
+    .bus-l{animation:busLeft ${speedB}s linear infinite;animation-delay:${delayB}s;}
+    .beacon{transform-box:fill-box;transform-origin:center;animation:beaconPulse 2.8s ease-in-out infinite;}
+    .glow-pulse{animation:softGlow 2.4s ease-in-out infinite;}
+    @media (prefers-reduced-motion:reduce){
+      *{animation:none !important;}
+      .bus-pkt{opacity:0 !important;}
+    }
+  `.replace(/\s+/g, ' ').trim();
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+  <defs>
+    <linearGradient id="pkt-r" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${p.squares[3]}" stop-opacity="0"/>
+      <stop offset="65%" stop-color="${p.squares[4]}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="${p.shimmer}" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="pkt-l" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="${p.squares[3]}" stop-opacity="0"/>
+      <stop offset="65%" stop-color="${p.squares[4]}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="${p.shimmer}" stop-opacity="1"/>
+    </linearGradient>
+    <style>${css}</style>
+  </defs>
+  ${traces}
+  <rect x="${leftX}" y="${midY - 1.5}" width="${pktW}" height="3" rx="1.5" fill="url(#pkt-r)" class="bus-pkt bus-r" opacity="0"/>
+  <rect x="${rightX - pktW}" y="${midY - 1.5}" width="${pktW}" height="3" rx="1.5" fill="url(#pkt-l)" class="bus-pkt bus-l" opacity="0"/>
+</svg>`;
 }
 
 function buildPictureTag(name, alt, width) {
@@ -1534,18 +1804,26 @@ function generateReadme(config, projects, links) {
     `  <a href="${link.url}">${buildPictureTag(`link-${idx + 1}`, `${link.label} (${link.handle})`, '23%').replace(/\n/g, '\n  ')}</a>`
   ).join('\n');
 
+  const divBlock = (n) => config.dividers?.enabled !== false
+    ? `\n<p align="center">\n${buildPictureTag(`divider-${n}`, '', '100%')}\n</p>\n`
+    : '';
+
+  const marqueeBlock = config.marquee?.enabled !== false
+    ? `\n<p align="center">\n${buildPictureTag('marquee', `Live status — ${(config.marquee?.items || []).join(', ')}`, '100%')}\n</p>\n`
+    : '';
+
   return `<p align="center">
 ${buildPictureTag('header', `${config.displayName} — ${config.role}, ${config.location}`, '100%')}
 </p>
-
+${marqueeBlock}${divBlock(1)}
 <p align="center">
 ${buildPictureTag('about', 'About — git log timeline', '100%')}
 </p>
-
+${divBlock(2)}
 <p align="center">
 ${buildPictureTag('stack', 'Tech Stack — 16 tools', '100%')}
 </p>
-
+${divBlock(3)}
 <p align="center">
 ${buildPictureTag('stats', 'GitHub Stats — stacked block towers', '49%')}
 ${buildPictureTag('languages', 'Languages — 10x10 share grid', '49%')}
@@ -1554,7 +1832,7 @@ ${buildPictureTag('languages', 'Languages — 10x10 share grid', '49%')}
 <p align="center">
 ${buildPictureTag('streak', 'Contribution Streak — full year graph', '100%')}
 </p>
-
+${divBlock(4)}
 <p align="center">
 ${buildPictureTag('projects-heading', 'Selected Projects', '100%')}
 </p>
@@ -1564,7 +1842,7 @@ ${projectPairs.join('\n\n')}
 <p align="center">
 ${linksRow}
 </p>
-
+${divBlock(1)}
 <p align="center">
 ${buildPictureTag('footer', 'git push origin main — Everything up-to-date', '100%')}
 </p>
@@ -1611,6 +1889,15 @@ async function main() {
       ['projects-heading', await renderProjectsHeading(config, projects.length, theme, embedder)],
       ['footer', await renderFooterCard(config, theme, embedder)],
     ];
+
+    if (config.marquee?.enabled !== false) {
+      outputs.push(['marquee', await renderMarqueeCard(config, theme, embedder)]);
+    }
+    if (config.dividers?.enabled !== false) {
+      for (let d = 1; d <= 4; d += 1) {
+        outputs.push([`divider-${d}`, renderDividerCard(config, d, theme)]);
+      }
+    }
 
     for (let i = 0; i < projects.length; i += 1) {
       outputs.push([`project-${i + 1}`, await renderProjectCard(config, projects[i], i, theme, embedder)]);

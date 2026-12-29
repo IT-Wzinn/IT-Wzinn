@@ -26,13 +26,18 @@ function buildReadmeHtml(theme) {
   return `
     <div class="readme-sheet sheet-${theme}">
       <div class="row">${card('header', 'WZINN Header', '100%')}</div>
+      <div class="row tight">${card('marquee', 'Telemetry Marquee', '100%')}</div>
+      <div class="row div-row">${card('divider-1', '', '100%')}</div>
       <div class="row">${card('about', 'About git log', '100%')}</div>
+      <div class="row div-row">${card('divider-2', '', '100%')}</div>
       <div class="row">${card('stack', 'Tech Stack', '100%')}</div>
+      <div class="row div-row">${card('divider-3', '', '100%')}</div>
       <div class="row pair">
         ${card('stats', 'GitHub Stats', '49%')}
         ${card('languages', 'Languages', '49%')}
       </div>
       <div class="row">${card('streak', 'Contribution Streak', '100%')}</div>
+      <div class="row div-row">${card('divider-4', '', '100%')}</div>
       <div class="row">${card('projects-heading', 'Projects', '100%')}</div>
       <div class="row pair">
         ${card('project-1', 'Gather-Space', '49%', 'https://github.com/IT-Wzinn/Gather-Space')}
@@ -48,6 +53,7 @@ function buildReadmeHtml(theme) {
         ${card('link-3', 'Email', '23%', 'mailto:vinh762873@gmail.com')}
         ${card('link-4', 'Portfolio', '23%', 'https://myportfolio.vercel.app')}
       </div>
+      <div class="row div-row">${card('divider-1', '', '100%')}</div>
       <div class="row">${card('footer', 'Footer', '100%')}</div>
     </div>
   `;
@@ -59,7 +65,7 @@ function buildPreviewPage() {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>IT-Wzinn — Animated SVG Profile Preview</title>
+  <title>IT-Wzinn — Motion Architecture Preview</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -110,11 +116,13 @@ function buildPreviewPage() {
       border: 1px solid rgba(140,149,159,0.28);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
     .sheet-dark { background: #0d1117; }
     .sheet-light { background: #ffffff; }
     .row { width: 100%; text-align: center; }
+    .row.tight { margin-top: -2px; }
+    .row.div-row { margin: -4px 0; line-height: 0; }
     .row.pair { display: flex; justify-content: space-between; gap: 2%; }
     .row.quad { display: flex; justify-content: space-between; gap: 2%; }
     .hidden { display: none !important; }
@@ -122,7 +130,7 @@ function buildPreviewPage() {
 </head>
 <body class="mode-dark">
   <div class="topbar">
-    <div class="brand"><span>■</span> IT-WZINN · GITHUB README PREVIEW (896px)</div>
+    <div class="brand"><span>■</span> IT-WZINN · MOTION ARCHITECTURE PREVIEW (896px)</div>
     <div class="controls">
       <button id="btn-dark" class="active">Dark</button>
       <button id="btn-light">Light</button>
@@ -190,7 +198,6 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-// Also write static profile/preview.html for convenience
 await fs.writeFile(path.join(__dirname, 'preview.html'), buildPreviewPage(), 'utf8');
 
 server.listen(PORT, '127.0.0.1', () => {

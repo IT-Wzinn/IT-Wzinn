@@ -125,11 +125,41 @@
       "badgeText": "#FFC857"
     }
   },
+  "marquee": {
+    "enabled": true,
+    "speedSeconds": 24,
+    "badge": "LIVE",
+    "items": [
+      "STATUS: BUILDING AI SYSTEMS",
+      "HO CHI MINH CITY, VIETNAM",
+      "PYTORCH · LLM AGENTS · FULL-STACK",
+      "OPEN TO COLLABORATE",
+      "IT-WZINN // LIVE PROFILE"
+    ]
+  },
+  "dividers": {
+    "enabled": true
+  },
+  "embers": {
+    "enabled": true
+  },
   "animation": {
     "durationSeconds": 12,
     "buildSeconds": 2.5,
     "holdSeconds": 8.0,
     "clearSeconds": 1.5,
-    "squareRadius": 3
+    "squareRadius": 3,
+    "cascade": {
+      "header": 0.0,
+      "marquee": 0.15,
+      "about": 0.25,
+      "stack": 0.4,
+      "stats": 0.55,
+      "languages": 0.55,
+      "streak": 0.7,
+      "projects": 0.85,
+      "links": 1.0,
+      "footer": 1.15
+    }
   }
 }

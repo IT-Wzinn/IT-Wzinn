@@ -8,7 +8,6 @@ const CARDS_DIR = path.join(__dirname, 'cards');
 const README_PATH = path.join(ROOT_DIR, 'README.md');
 
 function checkWellFormedXml(xml) {
-  // Lightweight tag-balance & attribute validator for generated SVGs
   const stripped = xml
     .replace(/<\?xml[^>]*\?>/g, '')
     .replace(/<!--[\s\S]*?-->/g, '')
@@ -51,11 +50,15 @@ async function main() {
     const xmlErr = checkWellFormedXml(content);
     if (xmlErr) errors.push(`${file}: ${xmlErr}`);
     if (!content.includes('viewBox="')) errors.push(`${file}: missing viewBox`);
-    if (!content.includes('data:font/woff2;base64,')) errors.push(`${file}: missing embedded base64 JetBrains Mono`);
+
+    // Dividers are pure vector connectors without text nodes
+    const hasText = /<text\b/i.test(content);
+    if (hasText && !content.includes('data:font/woff2;base64,')) {
+      errors.push(`${file}: missing embedded base64 JetBrains Mono`);
+    }
     if (/<script\b/i.test(content)) errors.push(`${file}: contains forbidden <script> tag`);
     if (/:hover\b/i.test(content)) errors.push(`${file}: contains forbidden :hover rule`);
 
-    // Strip standard XML namespaces before scanning for external URLs
     const withoutNs = content
       .replace(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, '')
       .replace(/xmlns:xlink="http:\/\/www\.w3\.org\/1999\/xlink"/g, '');
@@ -72,9 +75,16 @@ async function main() {
   if (!readme.includes('width="23%"')) errors.push('README.md: missing width="23%"');
 
   const imgTags = readme.match(/<img\b[^>]*>/g) || [];
+  let decorativeCount = 0;
   for (const tag of imgTags) {
-    if (!/\balt="[^"]+"/i.test(tag)) {
-      errors.push(`README.md: <img> missing alt text: ${tag}`);
+    const isDivider = /src="\.\/profile\/cards\/divider-\d+-(light|dark)\.svg"/i.test(tag);
+    if (isDivider) {
+      if (!/\balt=""/i.test(tag)) {
+        errors.push(`README.md: divider <img> should use alt="": ${tag}`);
+      }
+      decorativeCount += 1;
+    } else if (!/\balt="[^"]+"/i.test(tag)) {
+      errors.push(`README.md: content <img> missing descriptive alt text: ${tag}`);
     }
   }
 
@@ -84,7 +94,7 @@ async function main() {
     process.exit(1);
   }
 
-  console.log(`Validation PASSED: ${files.length} SVGs (${(totalBytes / 1024).toFixed(1)} KB total), ${imgTags.length} README images with alt text.`);
+  console.log(`Validation PASSED: ${files.length} SVGs (${(totalBytes / 1024).toFixed(1)} KB total), ${imgTags.length} README images (${imgTags.length - decorativeCount} content with alt text, ${decorativeCount} decorative dividers).`);
 }
 
 main().catch((err) => {
